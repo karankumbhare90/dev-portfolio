@@ -16,11 +16,21 @@ export const Navigation: GlobalConfig = {
       tabs: [
         {
           label: 'Main Navigation',
-          fields: [multiUrlPicker('mainLinks', 'Main Navigation Links')],
+          fields: [multiUrlPicker('mainLinks', 'Main Navigation Links', { includeIcon: false })],
+        },
+        {
+          label: 'Top Header Link',
+          fields: [
+            multiUrlPicker('topHeaderLinks', 'Top Header Links (Max 2)', {
+              includeIcon: false,
+              includeButtonStyle: true,
+              maxRows: 2,
+            }),
+          ],
         },
         {
           label: 'Social Media',
-          fields: [multiUrlPicker('socialLinks', 'Social Media Links')],
+          fields: [multiUrlPicker('socialLinks', 'Social Media Links', { includeIcon: true })],
         },
       ],
     },

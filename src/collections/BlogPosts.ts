@@ -1,0 +1,82 @@
+import type { CollectionConfig } from 'payload'
+import {
+  bannerTab,
+  listingContentTab,
+  navigationTab,
+  scriptTab,
+  seoTab,
+} from '@/fields/pageTabs'
+import { HeroBanner } from '@/blocks/HeroBanner'
+
+export const BlogPosts: CollectionConfig = {
+  slug: 'blog-posts',
+  labels: {
+    singular: 'Blog Detail Page',
+    plural: 'Blog Detail Pages',
+  },
+  admin: {
+    useAsTitle: 'title',
+    group: 'Content',
+  },
+  access: {
+    read: () => true,
+  },
+  fields: [
+    {
+      name: 'title',
+      label: 'Title',
+      type: 'text',
+      required: true,
+    },
+    {
+      name: 'slug',
+      label: 'Slug',
+      type: 'text',
+      required: true,
+      unique: true,
+      index: true,
+    },
+    {
+      name: 'publishedDate',
+      label: 'Published Date',
+      type: 'date',
+    },
+    {
+      name: 'excerpt',
+      label: 'Excerpt',
+      type: 'textarea',
+    },
+    {
+      name: 'coverImage',
+      label: 'Cover Image',
+      type: 'upload',
+      relationTo: 'media',
+    },
+    {
+      name: 'content',
+      label: 'Content',
+      type: 'richText',
+    },
+    {
+      type: 'tabs',
+      tabs: [
+        listingContentTab(),
+        bannerTab(),
+        {
+          label: 'Widget',
+          fields: [
+            {
+              name: 'blocks',
+              label: 'Block list',
+              type: 'blocks',
+              blocks: [HeroBanner],
+            },
+          ],
+        },
+        navigationTab(),
+        scriptTab(),
+        seoTab(),
+      ],
+    },
+  ],
+}

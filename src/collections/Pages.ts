@@ -1,0 +1,67 @@
+import type { CollectionConfig } from 'payload'
+import {
+  bannerTab,
+  listingContentTab,
+  navigationTab,
+  scriptTab,
+  seoTab,
+} from '@/fields/pageTabs'
+import { HeroBanner } from '@/blocks/HeroBanner'
+
+export const Pages: CollectionConfig = {
+  slug: 'pages',
+  labels: {
+    singular: 'Page',
+    plural: 'Pages',
+  },
+  admin: {
+    useAsTitle: 'title',
+    group: 'Content',
+  },
+  access: {
+    read: () => true,
+  },
+  fields: [
+    {
+      name: 'title',
+      label: 'Title',
+      type: 'text',
+      required: true,
+    },
+    {
+      name: 'slug',
+      label: 'Slug',
+      type: 'text',
+      required: true,
+      unique: true,
+      index: true,
+    },
+    {
+      name: 'parent',
+      label: 'Parent Page',
+      type: 'relationship',
+      relationTo: 'pages',
+    },
+    {
+      type: 'tabs',
+      tabs: [
+        listingContentTab(),
+        bannerTab(),
+        {
+          label: 'Widget',
+          fields: [
+            {
+              name: 'blocks',
+              label: 'Block list',
+              type: 'blocks',
+              blocks: [HeroBanner],
+            },
+          ],
+        },
+        navigationTab(),
+        scriptTab(),
+        seoTab(),
+      ],
+    },
+  ],
+}

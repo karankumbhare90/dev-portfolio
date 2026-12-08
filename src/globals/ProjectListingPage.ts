@@ -1,0 +1,43 @@
+import type { GlobalConfig } from 'payload'
+import {
+  bannerTab,
+  listingContentTab,
+  navigationTab,
+  scriptTab,
+  seoTab,
+} from '@/fields/pageTabs'
+import { HeroBanner } from '@/blocks/HeroBanner'
+
+export const ProjectListingPage: GlobalConfig = {
+  slug: 'project-listing-page',
+  label: 'Project Listing Page',
+  admin: {
+    group: 'Content',
+  },
+  access: {
+    read: () => true,
+  },
+  fields: [
+    {
+      type: 'tabs',
+      tabs: [
+        listingContentTab(),
+        bannerTab(),
+        {
+          label: 'Widget',
+          fields: [
+            {
+              name: 'blocks',
+              label: 'Block list',
+              type: 'blocks',
+              blocks: [HeroBanner],
+            },
+          ],
+        },
+        navigationTab(),
+        scriptTab(),
+        seoTab(),
+      ],
+    },
+  ],
+}

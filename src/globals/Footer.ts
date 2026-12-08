@@ -39,6 +39,12 @@ export const Footer: GlobalConfig = {
               type: 'text',
               defaultValue: '© 2026 Karan Kumbhare. Built with Next.js.',
             },
+            {
+              name: 'openRoles',
+              label: 'Open Roles',
+              type: 'textarea',
+              defaultValue: 'Available for Frontend roles',
+            },
           ],
         },
         {
@@ -58,7 +64,12 @@ export const Footer: GlobalConfig = {
                 multiUrlPicker('links', 'Links'),
               ],
             },
-            multiUrlPicker('footerLeftLinks', 'Footer Left Links'),
+            {
+              name: 'footerLeftText',
+              label: 'Footer Left Text',
+              type: 'text',
+              defaultValue: 'Tools: React, Next.js, TypeScript, Shopify, Payload CMS',
+            },
             multiUrlPicker('footerRightLinks', 'Footer Right Links'),
           ],
         },

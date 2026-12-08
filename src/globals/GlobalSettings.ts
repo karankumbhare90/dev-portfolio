@@ -154,6 +154,12 @@ export const GlobalSettings: GlobalConfig = {
               label: 'Mobile Number',
               type: 'text',
             },
+            {
+              name: 'shortLocation',
+              label: 'Short Location',
+              type: 'text',
+              defaultValue: 'Surat, Gujarat',
+            },
           ],
         },
       ],

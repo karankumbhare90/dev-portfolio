@@ -23,48 +23,103 @@ export const LUCIDE_ICON_OPTIONS = [
   { label: 'Instagram', value: 'Instagram' },
 ]
 
+export interface MultiUrlPickerOptions {
+  includeIcon?: boolean
+  includeButtonStyle?: boolean
+  maxRows?: number
+}
+
 /**
  * Reusable Multi URL Picker field array:
- * contains label, searchable Lucide icon select, link, linkTitle, and openInNewTab.
+ * supports picking any existing Page, Blog Post, Project, Media, or External URL.
  */
-export function multiUrlPicker(name: string, label: string): Field {
+export function multiUrlPicker(
+  name: string,
+  label: string,
+  options: MultiUrlPickerOptions = { includeIcon: false },
+): Field {
+  const fields: Field[] = [
+    {
+      name: 'label',
+      label: 'Label',
+      type: 'text',
+      required: true,
+    },
+    ...(options.includeIcon === true
+      ? [
+          {
+            name: 'icon',
+            label: 'Icon (Lucide)',
+            type: 'select',
+            options: LUCIDE_ICON_OPTIONS,
+            admin: {
+              isClearable: true,
+            },
+          } satisfies Field,
+        ]
+      : []),
+    {
+      name: 'linkType',
+      label: 'Link Type',
+      type: 'radio',
+      defaultValue: 'internal',
+      options: [
+        { label: 'Internal (Page / Media)', value: 'internal' },
+        { label: 'External URL', value: 'external' },
+      ],
+      admin: {
+        layout: 'horizontal',
+      },
+    },
+    {
+      name: 'internalLink',
+      label: 'Internal Page / Media',
+      type: 'relationship',
+      relationTo: ['pages', 'blog-posts', 'projects', 'media'],
+      admin: {
+        condition: (_, siblingData) => siblingData?.linkType !== 'external',
+      },
+    },
+    {
+      name: 'link',
+      label: 'External URL',
+      type: 'text',
+      admin: {
+        condition: (_, siblingData) => siblingData?.linkType === 'external',
+      },
+    },
+    {
+      name: 'linkTitle',
+      label: 'Link Title',
+      type: 'text',
+    },
+    ...(options.includeButtonStyle === true
+      ? [
+          {
+            name: 'buttonStyle',
+            label: 'Button Style',
+            type: 'select',
+            defaultValue: 'primary',
+            options: [
+              { label: 'Primary', value: 'primary' },
+              { label: 'Secondary', value: 'secondary' },
+            ],
+          } satisfies Field,
+        ]
+      : []),
+    {
+      name: 'openInNewTab',
+      label: 'Open in New Tab',
+      type: 'checkbox',
+      defaultValue: false,
+    },
+  ]
+
   return {
     name,
     label,
     type: 'array',
-    fields: [
-      {
-        name: 'label',
-        label: 'Label',
-        type: 'text',
-        required: true,
-      },
-      {
-        name: 'icon',
-        label: 'Icon (Lucide)',
-        type: 'select',
-        options: LUCIDE_ICON_OPTIONS,
-        admin: {
-          isClearable: true,
-        },
-      },
-      {
-        name: 'link',
-        label: 'Link',
-        type: 'text',
-        required: true,
-      },
-      {
-        name: 'linkTitle',
-        label: 'Link Title',
-        type: 'text',
-      },
-      {
-        name: 'openInNewTab',
-        label: 'Open in New Tab',
-        type: 'checkbox',
-        defaultValue: false,
-      },
-    ],
+    ...(options.maxRows ? { maxRows: options.maxRows } : {}),
+    fields,
   }
 }
