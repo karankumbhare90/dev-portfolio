@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 32" width="120" height="32">
+  <text
+    x="0"
+    y="24"
+    font-family="Inter, system-ui, -apple-system, sans-serif"
+    font-size="24"
+    font-weight="700"
+    letter-spacing="-0.02em"
+    fill="#0F1B2D"
+  >
+    Karan
+  </text>
+  <circle cx="72" cy="21" r="3" fill="#FF5A1F" />
+</svg>

@@ -24,11 +24,15 @@ describe('Website Configuration Globals', () => {
     }
   })
 
-  it('defines Main Navigation and Social Media tabs in Navigation', () => {
+  it('defines Main Navigation, Top Header Link, and Social Media tabs in Navigation', () => {
     const tabsField = Navigation.fields[0]
     expect(tabsField.type).toBe('tabs')
     if (tabsField.type === 'tabs') {
-      expect(tabsField.tabs.map((t) => t.label)).toEqual(['Main Navigation', 'Social Media'])
+      expect(tabsField.tabs.map((t) => t.label)).toEqual([
+        'Main Navigation',
+        'Top Header Link',
+        'Social Media',
+      ])
     }
   })
 

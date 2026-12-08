@@ -69,6 +69,9 @@ export interface Config {
   collections: {
     users: User;
     media: Media;
+    pages: Page;
+    'blog-posts': BlogPost;
+    projects: Project;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -78,6 +81,9 @@ export interface Config {
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    pages: PagesSelect<false> | PagesSelect<true>;
+    'blog-posts': BlogPostsSelect<false> | BlogPostsSelect<true>;
+    projects: ProjectsSelect<false> | ProjectsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -91,11 +97,17 @@ export interface Config {
     'global-settings': GlobalSetting;
     navigation: Navigation;
     footer: Footer;
+    'home-page': HomePage;
+    'blog-landing-page': BlogLandingPage;
+    'project-listing-page': ProjectListingPage;
   };
   globalsSelect: {
     'global-settings': GlobalSettingsSelect<false> | GlobalSettingsSelect<true>;
     navigation: NavigationSelect<false> | NavigationSelect<true>;
     footer: FooterSelect<false> | FooterSelect<true>;
+    'home-page': HomePageSelect<false> | HomePageSelect<true>;
+    'blog-landing-page': BlogLandingPageSelect<false> | BlogLandingPageSelect<true>;
+    'project-listing-page': ProjectListingPageSelect<false> | ProjectListingPageSelect<true>;
   };
   locale: null;
   widgets: {
@@ -173,6 +185,187 @@ export interface Media {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages".
+ */
+export interface Page {
+  id: number;
+  title: string;
+  slug: string;
+  parent?: (number | null) | Page;
+  listingImage?: (number | null) | Media;
+  listingTitle?: string | null;
+  listingSummary?: string | null;
+  displayBannerSection?: boolean | null;
+  bannerTitle?: string | null;
+  bannerDescription?: string | null;
+  blocks?:
+    | {
+        availabilityBadge?: string | null;
+        headline: string;
+        subheadline?: string | null;
+        primaryCtaLabel?: string | null;
+        primaryCtaUrl?: string | null;
+        secondaryCtaLabel?: string | null;
+        image?: (number | null) | Media;
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'heroBanner';
+      }[]
+    | null;
+  navigationTitle?: string | null;
+  hideFromAllNavigation?: boolean | null;
+  hideFromSitemap?: boolean | null;
+  hideFromXmlSitemap?: boolean | null;
+  breadcrumbTitle?: boolean | null;
+  headerScript?: string | null;
+  afterOpeningBodyScript?: string | null;
+  beforeClosingBodyScript?: string | null;
+  webPageTitle?: string | null;
+  webPageDescription?: string | null;
+  metaKeywords?: string | null;
+  noIndex?: boolean | null;
+  noFollow?: boolean | null;
+  ogTitle?: string | null;
+  ogDescription?: string | null;
+  ogImage?: (number | null) | Media;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "blog-posts".
+ */
+export interface BlogPost {
+  id: number;
+  title: string;
+  slug: string;
+  publishedDate?: string | null;
+  excerpt?: string | null;
+  coverImage?: (number | null) | Media;
+  content?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  listingImage?: (number | null) | Media;
+  listingTitle?: string | null;
+  listingSummary?: string | null;
+  displayBannerSection?: boolean | null;
+  bannerTitle?: string | null;
+  bannerDescription?: string | null;
+  blocks?:
+    | {
+        availabilityBadge?: string | null;
+        headline: string;
+        subheadline?: string | null;
+        primaryCtaLabel?: string | null;
+        primaryCtaUrl?: string | null;
+        secondaryCtaLabel?: string | null;
+        image?: (number | null) | Media;
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'heroBanner';
+      }[]
+    | null;
+  navigationTitle?: string | null;
+  hideFromAllNavigation?: boolean | null;
+  hideFromSitemap?: boolean | null;
+  hideFromXmlSitemap?: boolean | null;
+  breadcrumbTitle?: boolean | null;
+  headerScript?: string | null;
+  afterOpeningBodyScript?: string | null;
+  beforeClosingBodyScript?: string | null;
+  webPageTitle?: string | null;
+  webPageDescription?: string | null;
+  metaKeywords?: string | null;
+  noIndex?: boolean | null;
+  noFollow?: boolean | null;
+  ogTitle?: string | null;
+  ogDescription?: string | null;
+  ogImage?: (number | null) | Media;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "projects".
+ */
+export interface Project {
+  id: number;
+  title: string;
+  slug: string;
+  description?: string | null;
+  status: 'Live' | 'Code Only' | 'In Progress';
+  category?: ('React' | 'Next.js' | 'Shopify' | 'Full-Stack' | 'SaaS') | null;
+  techTags?:
+    | {
+        tag: string;
+        id?: string | null;
+      }[]
+    | null;
+  liveUrl?: string | null;
+  githubUrl?: string | null;
+  featured?: boolean | null;
+  year?: string | null;
+  role?: string | null;
+  coverImage?: (number | null) | Media;
+  caseStudy?: {
+    problem?: string | null;
+    whatBuilt?: string | null;
+    techStack?: string | null;
+    whatLearned?: string | null;
+  };
+  listingImage?: (number | null) | Media;
+  listingTitle?: string | null;
+  listingSummary?: string | null;
+  displayBannerSection?: boolean | null;
+  bannerTitle?: string | null;
+  bannerDescription?: string | null;
+  blocks?:
+    | {
+        availabilityBadge?: string | null;
+        headline: string;
+        subheadline?: string | null;
+        primaryCtaLabel?: string | null;
+        primaryCtaUrl?: string | null;
+        secondaryCtaLabel?: string | null;
+        image?: (number | null) | Media;
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'heroBanner';
+      }[]
+    | null;
+  navigationTitle?: string | null;
+  hideFromAllNavigation?: boolean | null;
+  hideFromSitemap?: boolean | null;
+  hideFromXmlSitemap?: boolean | null;
+  breadcrumbTitle?: boolean | null;
+  headerScript?: string | null;
+  afterOpeningBodyScript?: string | null;
+  beforeClosingBodyScript?: string | null;
+  webPageTitle?: string | null;
+  webPageDescription?: string | null;
+  metaKeywords?: string | null;
+  noIndex?: boolean | null;
+  noFollow?: boolean | null;
+  ogTitle?: string | null;
+  ogDescription?: string | null;
+  ogImage?: (number | null) | Media;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -202,6 +395,18 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'media';
         value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'pages';
+        value: number | Page;
+      } | null)
+    | ({
+        relationTo: 'blog-posts';
+        value: number | BlogPost;
+      } | null)
+    | ({
+        relationTo: 'projects';
+        value: number | Project;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -286,6 +491,181 @@ export interface MediaSelect<T extends boolean = true> {
   height?: T;
   focalX?: T;
   focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages_select".
+ */
+export interface PagesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  parent?: T;
+  listingImage?: T;
+  listingTitle?: T;
+  listingSummary?: T;
+  displayBannerSection?: T;
+  bannerTitle?: T;
+  bannerDescription?: T;
+  blocks?:
+    | T
+    | {
+        heroBanner?:
+          | T
+          | {
+              availabilityBadge?: T;
+              headline?: T;
+              subheadline?: T;
+              primaryCtaLabel?: T;
+              primaryCtaUrl?: T;
+              secondaryCtaLabel?: T;
+              image?: T;
+              id?: T;
+              blockName?: T;
+            };
+      };
+  navigationTitle?: T;
+  hideFromAllNavigation?: T;
+  hideFromSitemap?: T;
+  hideFromXmlSitemap?: T;
+  breadcrumbTitle?: T;
+  headerScript?: T;
+  afterOpeningBodyScript?: T;
+  beforeClosingBodyScript?: T;
+  webPageTitle?: T;
+  webPageDescription?: T;
+  metaKeywords?: T;
+  noIndex?: T;
+  noFollow?: T;
+  ogTitle?: T;
+  ogDescription?: T;
+  ogImage?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "blog-posts_select".
+ */
+export interface BlogPostsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  publishedDate?: T;
+  excerpt?: T;
+  coverImage?: T;
+  content?: T;
+  listingImage?: T;
+  listingTitle?: T;
+  listingSummary?: T;
+  displayBannerSection?: T;
+  bannerTitle?: T;
+  bannerDescription?: T;
+  blocks?:
+    | T
+    | {
+        heroBanner?:
+          | T
+          | {
+              availabilityBadge?: T;
+              headline?: T;
+              subheadline?: T;
+              primaryCtaLabel?: T;
+              primaryCtaUrl?: T;
+              secondaryCtaLabel?: T;
+              image?: T;
+              id?: T;
+              blockName?: T;
+            };
+      };
+  navigationTitle?: T;
+  hideFromAllNavigation?: T;
+  hideFromSitemap?: T;
+  hideFromXmlSitemap?: T;
+  breadcrumbTitle?: T;
+  headerScript?: T;
+  afterOpeningBodyScript?: T;
+  beforeClosingBodyScript?: T;
+  webPageTitle?: T;
+  webPageDescription?: T;
+  metaKeywords?: T;
+  noIndex?: T;
+  noFollow?: T;
+  ogTitle?: T;
+  ogDescription?: T;
+  ogImage?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "projects_select".
+ */
+export interface ProjectsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  description?: T;
+  status?: T;
+  category?: T;
+  techTags?:
+    | T
+    | {
+        tag?: T;
+        id?: T;
+      };
+  liveUrl?: T;
+  githubUrl?: T;
+  featured?: T;
+  year?: T;
+  role?: T;
+  coverImage?: T;
+  caseStudy?:
+    | T
+    | {
+        problem?: T;
+        whatBuilt?: T;
+        techStack?: T;
+        whatLearned?: T;
+      };
+  listingImage?: T;
+  listingTitle?: T;
+  listingSummary?: T;
+  displayBannerSection?: T;
+  bannerTitle?: T;
+  bannerDescription?: T;
+  blocks?:
+    | T
+    | {
+        heroBanner?:
+          | T
+          | {
+              availabilityBadge?: T;
+              headline?: T;
+              subheadline?: T;
+              primaryCtaLabel?: T;
+              primaryCtaUrl?: T;
+              secondaryCtaLabel?: T;
+              image?: T;
+              id?: T;
+              blockName?: T;
+            };
+      };
+  navigationTitle?: T;
+  hideFromAllNavigation?: T;
+  hideFromSitemap?: T;
+  hideFromXmlSitemap?: T;
+  breadcrumbTitle?: T;
+  headerScript?: T;
+  afterOpeningBodyScript?: T;
+  beforeClosingBodyScript?: T;
+  webPageTitle?: T;
+  webPageDescription?: T;
+  metaKeywords?: T;
+  noIndex?: T;
+  noFollow?: T;
+  ogTitle?: T;
+  ogDescription?: T;
+  ogImage?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -394,6 +774,7 @@ export interface GlobalSetting {
   emailAddress?: string | null;
   phoneNumber?: string | null;
   mobileNumber?: string | null;
+  shortLocation?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -406,32 +787,54 @@ export interface Navigation {
   mainLinks?:
     | {
         label: string;
-        icon?:
-          | (
-              | 'Github'
-              | 'Linkedin'
-              | 'Code2'
-              | 'Globe'
-              | 'Mail'
-              | 'Phone'
-              | 'MapPin'
-              | 'ExternalLink'
-              | 'ArrowRight'
-              | 'FileText'
-              | 'Briefcase'
-              | 'Folder'
-              | 'Layers'
-              | 'Terminal'
-              | 'Cpu'
-              | 'Zap'
-              | 'Shield'
-              | 'Twitter'
-              | 'Youtube'
-              | 'Instagram'
-            )
-          | null;
-        link: string;
+        linkType?: ('internal' | 'external') | null;
+        internalLink?:
+          | ({
+              relationTo: 'pages';
+              value: number | Page;
+            } | null)
+          | ({
+              relationTo: 'blog-posts';
+              value: number | BlogPost;
+            } | null)
+          | ({
+              relationTo: 'projects';
+              value: number | Project;
+            } | null)
+          | ({
+              relationTo: 'media';
+              value: number | Media;
+            } | null);
+        link?: string | null;
         linkTitle?: string | null;
+        openInNewTab?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  topHeaderLinks?:
+    | {
+        label: string;
+        linkType?: ('internal' | 'external') | null;
+        internalLink?:
+          | ({
+              relationTo: 'pages';
+              value: number | Page;
+            } | null)
+          | ({
+              relationTo: 'blog-posts';
+              value: number | BlogPost;
+            } | null)
+          | ({
+              relationTo: 'projects';
+              value: number | Project;
+            } | null)
+          | ({
+              relationTo: 'media';
+              value: number | Media;
+            } | null);
+        link?: string | null;
+        linkTitle?: string | null;
+        buttonStyle?: ('primary' | 'secondary') | null;
         openInNewTab?: boolean | null;
         id?: string | null;
       }[]
@@ -463,7 +866,25 @@ export interface Navigation {
               | 'Instagram'
             )
           | null;
-        link: string;
+        linkType?: ('internal' | 'external') | null;
+        internalLink?:
+          | ({
+              relationTo: 'pages';
+              value: number | Page;
+            } | null)
+          | ({
+              relationTo: 'blog-posts';
+              value: number | BlogPost;
+            } | null)
+          | ({
+              relationTo: 'projects';
+              value: number | Project;
+            } | null)
+          | ({
+              relationTo: 'media';
+              value: number | Media;
+            } | null);
+        link?: string | null;
         linkTitle?: string | null;
         openInNewTab?: boolean | null;
         id?: string | null;
@@ -482,37 +903,32 @@ export interface Footer {
   title?: string | null;
   description?: string | null;
   copyrightText?: string | null;
+  openRoles?: string | null;
   footerLinks?:
     | {
         heading: string;
         links?:
           | {
               label: string;
-              icon?:
-                | (
-                    | 'Github'
-                    | 'Linkedin'
-                    | 'Code2'
-                    | 'Globe'
-                    | 'Mail'
-                    | 'Phone'
-                    | 'MapPin'
-                    | 'ExternalLink'
-                    | 'ArrowRight'
-                    | 'FileText'
-                    | 'Briefcase'
-                    | 'Folder'
-                    | 'Layers'
-                    | 'Terminal'
-                    | 'Cpu'
-                    | 'Zap'
-                    | 'Shield'
-                    | 'Twitter'
-                    | 'Youtube'
-                    | 'Instagram'
-                  )
-                | null;
-              link: string;
+              linkType?: ('internal' | 'external') | null;
+              internalLink?:
+                | ({
+                    relationTo: 'pages';
+                    value: number | Page;
+                  } | null)
+                | ({
+                    relationTo: 'blog-posts';
+                    value: number | BlogPost;
+                  } | null)
+                | ({
+                    relationTo: 'projects';
+                    value: number | Project;
+                  } | null)
+                | ({
+                    relationTo: 'media';
+                    value: number | Media;
+                  } | null);
+              link?: string | null;
               linkTitle?: string | null;
               openInNewTab?: boolean | null;
               id?: string | null;
@@ -521,72 +937,166 @@ export interface Footer {
         id?: string | null;
       }[]
     | null;
-  footerLeftLinks?:
-    | {
-        label: string;
-        icon?:
-          | (
-              | 'Github'
-              | 'Linkedin'
-              | 'Code2'
-              | 'Globe'
-              | 'Mail'
-              | 'Phone'
-              | 'MapPin'
-              | 'ExternalLink'
-              | 'ArrowRight'
-              | 'FileText'
-              | 'Briefcase'
-              | 'Folder'
-              | 'Layers'
-              | 'Terminal'
-              | 'Cpu'
-              | 'Zap'
-              | 'Shield'
-              | 'Twitter'
-              | 'Youtube'
-              | 'Instagram'
-            )
-          | null;
-        link: string;
-        linkTitle?: string | null;
-        openInNewTab?: boolean | null;
-        id?: string | null;
-      }[]
-    | null;
+  footerLeftText?: string | null;
   footerRightLinks?:
     | {
         label: string;
-        icon?:
-          | (
-              | 'Github'
-              | 'Linkedin'
-              | 'Code2'
-              | 'Globe'
-              | 'Mail'
-              | 'Phone'
-              | 'MapPin'
-              | 'ExternalLink'
-              | 'ArrowRight'
-              | 'FileText'
-              | 'Briefcase'
-              | 'Folder'
-              | 'Layers'
-              | 'Terminal'
-              | 'Cpu'
-              | 'Zap'
-              | 'Shield'
-              | 'Twitter'
-              | 'Youtube'
-              | 'Instagram'
-            )
-          | null;
-        link: string;
+        linkType?: ('internal' | 'external') | null;
+        internalLink?:
+          | ({
+              relationTo: 'pages';
+              value: number | Page;
+            } | null)
+          | ({
+              relationTo: 'blog-posts';
+              value: number | BlogPost;
+            } | null)
+          | ({
+              relationTo: 'projects';
+              value: number | Project;
+            } | null)
+          | ({
+              relationTo: 'media';
+              value: number | Media;
+            } | null);
+        link?: string | null;
         linkTitle?: string | null;
         openInNewTab?: boolean | null;
         id?: string | null;
       }[]
     | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home-page".
+ */
+export interface HomePage {
+  id: number;
+  listingImage?: (number | null) | Media;
+  listingTitle?: string | null;
+  listingSummary?: string | null;
+  blocks?:
+    | {
+        availabilityBadge?: string | null;
+        headline: string;
+        subheadline?: string | null;
+        primaryCtaLabel?: string | null;
+        primaryCtaUrl?: string | null;
+        secondaryCtaLabel?: string | null;
+        image?: (number | null) | Media;
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'heroBanner';
+      }[]
+    | null;
+  navigationTitle?: string | null;
+  hideFromAllNavigation?: boolean | null;
+  hideFromSitemap?: boolean | null;
+  hideFromXmlSitemap?: boolean | null;
+  breadcrumbTitle?: boolean | null;
+  headerScript?: string | null;
+  afterOpeningBodyScript?: string | null;
+  beforeClosingBodyScript?: string | null;
+  webPageTitle?: string | null;
+  webPageDescription?: string | null;
+  metaKeywords?: string | null;
+  noIndex?: boolean | null;
+  noFollow?: boolean | null;
+  ogTitle?: string | null;
+  ogDescription?: string | null;
+  ogImage?: (number | null) | Media;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "blog-landing-page".
+ */
+export interface BlogLandingPage {
+  id: number;
+  listingImage?: (number | null) | Media;
+  listingTitle?: string | null;
+  listingSummary?: string | null;
+  displayBannerSection?: boolean | null;
+  bannerTitle?: string | null;
+  bannerDescription?: string | null;
+  blocks?:
+    | {
+        availabilityBadge?: string | null;
+        headline: string;
+        subheadline?: string | null;
+        primaryCtaLabel?: string | null;
+        primaryCtaUrl?: string | null;
+        secondaryCtaLabel?: string | null;
+        image?: (number | null) | Media;
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'heroBanner';
+      }[]
+    | null;
+  navigationTitle?: string | null;
+  hideFromAllNavigation?: boolean | null;
+  hideFromSitemap?: boolean | null;
+  hideFromXmlSitemap?: boolean | null;
+  breadcrumbTitle?: boolean | null;
+  headerScript?: string | null;
+  afterOpeningBodyScript?: string | null;
+  beforeClosingBodyScript?: string | null;
+  webPageTitle?: string | null;
+  webPageDescription?: string | null;
+  metaKeywords?: string | null;
+  noIndex?: boolean | null;
+  noFollow?: boolean | null;
+  ogTitle?: string | null;
+  ogDescription?: string | null;
+  ogImage?: (number | null) | Media;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "project-listing-page".
+ */
+export interface ProjectListingPage {
+  id: number;
+  listingImage?: (number | null) | Media;
+  listingTitle?: string | null;
+  listingSummary?: string | null;
+  displayBannerSection?: boolean | null;
+  bannerTitle?: string | null;
+  bannerDescription?: string | null;
+  blocks?:
+    | {
+        availabilityBadge?: string | null;
+        headline: string;
+        subheadline?: string | null;
+        primaryCtaLabel?: string | null;
+        primaryCtaUrl?: string | null;
+        secondaryCtaLabel?: string | null;
+        image?: (number | null) | Media;
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'heroBanner';
+      }[]
+    | null;
+  navigationTitle?: string | null;
+  hideFromAllNavigation?: boolean | null;
+  hideFromSitemap?: boolean | null;
+  hideFromXmlSitemap?: boolean | null;
+  breadcrumbTitle?: boolean | null;
+  headerScript?: string | null;
+  afterOpeningBodyScript?: string | null;
+  beforeClosingBodyScript?: string | null;
+  webPageTitle?: string | null;
+  webPageDescription?: string | null;
+  metaKeywords?: string | null;
+  noIndex?: boolean | null;
+  noFollow?: boolean | null;
+  ogTitle?: string | null;
+  ogDescription?: string | null;
+  ogImage?: (number | null) | Media;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -618,6 +1128,7 @@ export interface GlobalSettingsSelect<T extends boolean = true> {
   emailAddress?: T;
   phoneNumber?: T;
   mobileNumber?: T;
+  shortLocation?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -631,9 +1142,22 @@ export interface NavigationSelect<T extends boolean = true> {
     | T
     | {
         label?: T;
-        icon?: T;
+        linkType?: T;
+        internalLink?: T;
         link?: T;
         linkTitle?: T;
+        openInNewTab?: T;
+        id?: T;
+      };
+  topHeaderLinks?:
+    | T
+    | {
+        label?: T;
+        linkType?: T;
+        internalLink?: T;
+        link?: T;
+        linkTitle?: T;
+        buttonStyle?: T;
         openInNewTab?: T;
         id?: T;
       };
@@ -642,6 +1166,8 @@ export interface NavigationSelect<T extends boolean = true> {
     | {
         label?: T;
         icon?: T;
+        linkType?: T;
+        internalLink?: T;
         link?: T;
         linkTitle?: T;
         openInNewTab?: T;
@@ -660,6 +1186,7 @@ export interface FooterSelect<T extends boolean = true> {
   title?: T;
   description?: T;
   copyrightText?: T;
+  openRoles?: T;
   footerLinks?:
     | T
     | {
@@ -668,7 +1195,8 @@ export interface FooterSelect<T extends boolean = true> {
           | T
           | {
               label?: T;
-              icon?: T;
+              linkType?: T;
+              internalLink?: T;
               link?: T;
               linkTitle?: T;
               openInNewTab?: T;
@@ -676,26 +1204,159 @@ export interface FooterSelect<T extends boolean = true> {
             };
         id?: T;
       };
-  footerLeftLinks?:
-    | T
-    | {
-        label?: T;
-        icon?: T;
-        link?: T;
-        linkTitle?: T;
-        openInNewTab?: T;
-        id?: T;
-      };
+  footerLeftText?: T;
   footerRightLinks?:
     | T
     | {
         label?: T;
-        icon?: T;
+        linkType?: T;
+        internalLink?: T;
         link?: T;
         linkTitle?: T;
         openInNewTab?: T;
         id?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home-page_select".
+ */
+export interface HomePageSelect<T extends boolean = true> {
+  listingImage?: T;
+  listingTitle?: T;
+  listingSummary?: T;
+  blocks?:
+    | T
+    | {
+        heroBanner?:
+          | T
+          | {
+              availabilityBadge?: T;
+              headline?: T;
+              subheadline?: T;
+              primaryCtaLabel?: T;
+              primaryCtaUrl?: T;
+              secondaryCtaLabel?: T;
+              image?: T;
+              id?: T;
+              blockName?: T;
+            };
+      };
+  navigationTitle?: T;
+  hideFromAllNavigation?: T;
+  hideFromSitemap?: T;
+  hideFromXmlSitemap?: T;
+  breadcrumbTitle?: T;
+  headerScript?: T;
+  afterOpeningBodyScript?: T;
+  beforeClosingBodyScript?: T;
+  webPageTitle?: T;
+  webPageDescription?: T;
+  metaKeywords?: T;
+  noIndex?: T;
+  noFollow?: T;
+  ogTitle?: T;
+  ogDescription?: T;
+  ogImage?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "blog-landing-page_select".
+ */
+export interface BlogLandingPageSelect<T extends boolean = true> {
+  listingImage?: T;
+  listingTitle?: T;
+  listingSummary?: T;
+  displayBannerSection?: T;
+  bannerTitle?: T;
+  bannerDescription?: T;
+  blocks?:
+    | T
+    | {
+        heroBanner?:
+          | T
+          | {
+              availabilityBadge?: T;
+              headline?: T;
+              subheadline?: T;
+              primaryCtaLabel?: T;
+              primaryCtaUrl?: T;
+              secondaryCtaLabel?: T;
+              image?: T;
+              id?: T;
+              blockName?: T;
+            };
+      };
+  navigationTitle?: T;
+  hideFromAllNavigation?: T;
+  hideFromSitemap?: T;
+  hideFromXmlSitemap?: T;
+  breadcrumbTitle?: T;
+  headerScript?: T;
+  afterOpeningBodyScript?: T;
+  beforeClosingBodyScript?: T;
+  webPageTitle?: T;
+  webPageDescription?: T;
+  metaKeywords?: T;
+  noIndex?: T;
+  noFollow?: T;
+  ogTitle?: T;
+  ogDescription?: T;
+  ogImage?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "project-listing-page_select".
+ */
+export interface ProjectListingPageSelect<T extends boolean = true> {
+  listingImage?: T;
+  listingTitle?: T;
+  listingSummary?: T;
+  displayBannerSection?: T;
+  bannerTitle?: T;
+  bannerDescription?: T;
+  blocks?:
+    | T
+    | {
+        heroBanner?:
+          | T
+          | {
+              availabilityBadge?: T;
+              headline?: T;
+              subheadline?: T;
+              primaryCtaLabel?: T;
+              primaryCtaUrl?: T;
+              secondaryCtaLabel?: T;
+              image?: T;
+              id?: T;
+              blockName?: T;
+            };
+      };
+  navigationTitle?: T;
+  hideFromAllNavigation?: T;
+  hideFromSitemap?: T;
+  hideFromXmlSitemap?: T;
+  breadcrumbTitle?: T;
+  headerScript?: T;
+  afterOpeningBodyScript?: T;
+  beforeClosingBodyScript?: T;
+  webPageTitle?: T;
+  webPageDescription?: T;
+  metaKeywords?: T;
+  noIndex?: T;
+  noFollow?: T;
+  ogTitle?: T;
+  ogDescription?: T;
+  ogImage?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
