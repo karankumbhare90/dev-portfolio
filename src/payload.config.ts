@@ -7,6 +7,9 @@ import sharp from 'sharp'
 
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'
+import { GlobalSettings } from './globals/GlobalSettings'
+import { Navigation } from './globals/Navigation'
+import { Footer } from './globals/Footer'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -19,6 +22,7 @@ export default buildConfig({
     },
   },
   collections: [Users, Media],
+  globals: [GlobalSettings, Navigation, Footer],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {

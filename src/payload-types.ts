@@ -87,8 +87,16 @@ export interface Config {
     defaultIDType: number;
   };
   fallbackLocale: null;
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    'global-settings': GlobalSetting;
+    navigation: Navigation;
+    footer: Footer;
+  };
+  globalsSelect: {
+    'global-settings': GlobalSettingsSelect<false> | GlobalSettingsSelect<true>;
+    navigation: NavigationSelect<false> | NavigationSelect<true>;
+    footer: FooterSelect<false> | FooterSelect<true>;
+  };
   locale: null;
   widgets: {
     collections: CollectionsWidget;
@@ -318,6 +326,379 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "global-settings".
+ */
+export interface GlobalSetting {
+  id: number;
+  siteName: string;
+  logo?: (number | null) | Media;
+  favicon?: (number | null) | Media;
+  llmText?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  metaTitle?: string | null;
+  metaDescription?: string | null;
+  metaKeywords?: string | null;
+  socialSetting?: {
+    ogTitle?: string | null;
+    ogDescription?: string | null;
+    ogImage?: (number | null) | Media;
+  };
+  /**
+   * Injected inside <head> on every page.
+   */
+  headerScript?: string | null;
+  /**
+   * Injected right after the opening <body> tag.
+   */
+  afterOpeningBodyScripts?: string | null;
+  /**
+   * Injected right before the closing </body> tag.
+   */
+  beforeClosingBodyScripts?: string | null;
+  /**
+   * Paste Google Tag Manager script without <script> tag.
+   */
+  googleTagManager?: string | null;
+  companyName?: string | null;
+  address?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  emailAddress?: string | null;
+  phoneNumber?: string | null;
+  mobileNumber?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "navigation".
+ */
+export interface Navigation {
+  id: number;
+  mainLinks?:
+    | {
+        label: string;
+        icon?:
+          | (
+              | 'Github'
+              | 'Linkedin'
+              | 'Code2'
+              | 'Globe'
+              | 'Mail'
+              | 'Phone'
+              | 'MapPin'
+              | 'ExternalLink'
+              | 'ArrowRight'
+              | 'FileText'
+              | 'Briefcase'
+              | 'Folder'
+              | 'Layers'
+              | 'Terminal'
+              | 'Cpu'
+              | 'Zap'
+              | 'Shield'
+              | 'Twitter'
+              | 'Youtube'
+              | 'Instagram'
+            )
+          | null;
+        link: string;
+        linkTitle?: string | null;
+        openInNewTab?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  socialLinks?:
+    | {
+        label: string;
+        icon?:
+          | (
+              | 'Github'
+              | 'Linkedin'
+              | 'Code2'
+              | 'Globe'
+              | 'Mail'
+              | 'Phone'
+              | 'MapPin'
+              | 'ExternalLink'
+              | 'ArrowRight'
+              | 'FileText'
+              | 'Briefcase'
+              | 'Folder'
+              | 'Layers'
+              | 'Terminal'
+              | 'Cpu'
+              | 'Zap'
+              | 'Shield'
+              | 'Twitter'
+              | 'Youtube'
+              | 'Instagram'
+            )
+          | null;
+        link: string;
+        linkTitle?: string | null;
+        openInNewTab?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "footer".
+ */
+export interface Footer {
+  id: number;
+  footerLogo?: (number | null) | Media;
+  title?: string | null;
+  description?: string | null;
+  copyrightText?: string | null;
+  footerLinks?:
+    | {
+        heading: string;
+        links?:
+          | {
+              label: string;
+              icon?:
+                | (
+                    | 'Github'
+                    | 'Linkedin'
+                    | 'Code2'
+                    | 'Globe'
+                    | 'Mail'
+                    | 'Phone'
+                    | 'MapPin'
+                    | 'ExternalLink'
+                    | 'ArrowRight'
+                    | 'FileText'
+                    | 'Briefcase'
+                    | 'Folder'
+                    | 'Layers'
+                    | 'Terminal'
+                    | 'Cpu'
+                    | 'Zap'
+                    | 'Shield'
+                    | 'Twitter'
+                    | 'Youtube'
+                    | 'Instagram'
+                  )
+                | null;
+              link: string;
+              linkTitle?: string | null;
+              openInNewTab?: boolean | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  footerLeftLinks?:
+    | {
+        label: string;
+        icon?:
+          | (
+              | 'Github'
+              | 'Linkedin'
+              | 'Code2'
+              | 'Globe'
+              | 'Mail'
+              | 'Phone'
+              | 'MapPin'
+              | 'ExternalLink'
+              | 'ArrowRight'
+              | 'FileText'
+              | 'Briefcase'
+              | 'Folder'
+              | 'Layers'
+              | 'Terminal'
+              | 'Cpu'
+              | 'Zap'
+              | 'Shield'
+              | 'Twitter'
+              | 'Youtube'
+              | 'Instagram'
+            )
+          | null;
+        link: string;
+        linkTitle?: string | null;
+        openInNewTab?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  footerRightLinks?:
+    | {
+        label: string;
+        icon?:
+          | (
+              | 'Github'
+              | 'Linkedin'
+              | 'Code2'
+              | 'Globe'
+              | 'Mail'
+              | 'Phone'
+              | 'MapPin'
+              | 'ExternalLink'
+              | 'ArrowRight'
+              | 'FileText'
+              | 'Briefcase'
+              | 'Folder'
+              | 'Layers'
+              | 'Terminal'
+              | 'Cpu'
+              | 'Zap'
+              | 'Shield'
+              | 'Twitter'
+              | 'Youtube'
+              | 'Instagram'
+            )
+          | null;
+        link: string;
+        linkTitle?: string | null;
+        openInNewTab?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "global-settings_select".
+ */
+export interface GlobalSettingsSelect<T extends boolean = true> {
+  siteName?: T;
+  logo?: T;
+  favicon?: T;
+  llmText?: T;
+  metaTitle?: T;
+  metaDescription?: T;
+  metaKeywords?: T;
+  socialSetting?:
+    | T
+    | {
+        ogTitle?: T;
+        ogDescription?: T;
+        ogImage?: T;
+      };
+  headerScript?: T;
+  afterOpeningBodyScripts?: T;
+  beforeClosingBodyScripts?: T;
+  googleTagManager?: T;
+  companyName?: T;
+  address?: T;
+  emailAddress?: T;
+  phoneNumber?: T;
+  mobileNumber?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "navigation_select".
+ */
+export interface NavigationSelect<T extends boolean = true> {
+  mainLinks?:
+    | T
+    | {
+        label?: T;
+        icon?: T;
+        link?: T;
+        linkTitle?: T;
+        openInNewTab?: T;
+        id?: T;
+      };
+  socialLinks?:
+    | T
+    | {
+        label?: T;
+        icon?: T;
+        link?: T;
+        linkTitle?: T;
+        openInNewTab?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "footer_select".
+ */
+export interface FooterSelect<T extends boolean = true> {
+  footerLogo?: T;
+  title?: T;
+  description?: T;
+  copyrightText?: T;
+  footerLinks?:
+    | T
+    | {
+        heading?: T;
+        links?:
+          | T
+          | {
+              label?: T;
+              icon?: T;
+              link?: T;
+              linkTitle?: T;
+              openInNewTab?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  footerLeftLinks?:
+    | T
+    | {
+        label?: T;
+        icon?: T;
+        link?: T;
+        linkTitle?: T;
+        openInNewTab?: T;
+        id?: T;
+      };
+  footerRightLinks?:
+    | T
+    | {
+        label?: T;
+        icon?: T;
+        link?: T;
+        linkTitle?: T;
+        openInNewTab?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
