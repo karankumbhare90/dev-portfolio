@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0F1B2D;
+  --color-navy-hover: #1B2F4A;
+  --color-navy-50: #EEF2F7;
+  --color-navy-100: #DCE5EF;
+  --color-navy-200: #B9C9DE;
+  --color-navy-500: #334155;
+  --color-navy-900: #0A1220;
+
+  --color-accent: #FF5A1F;
+  --color-accent-hover: #E64A12;
+  --color-accent-soft: #FFF1EB;
+
+  --color-ink: #0F1B2D;
+  --color-foreground: #1E293B;
+  --color-muted: #64748B;
+  --color-faint: #94A3B8;
+
+  --color-background: #FAF8F5;
+  --color-card: #FFFFFF;
+  --color-border: #E5E0D8;
+  --color-border-strong: #CBD5E1;
+  --color-code-bg: #F8FAFC;
+
+  --color-success: #15803D;
+  --color-success-bg: #F0FDF4;
+  --color-success-border: #BBF7D0;
+
+  --color-warning: #B45309;
+  --color-warning-bg: #FFFBEB;
+  --color-warning-border: #FDE68A;
+
+  --color-destructive: #DC2626;
+  --color-destructive-bg: #FEF2F2;
+  --color-destructive-border: #FECACA;
+
+  --color-info: #0369A1;
+  --color-info-bg: #F0F9FF;
+  --color-info-border: #BAE6FD;
+
+  --color-neutral-badge: #475569;
+  --color-neutral-badge-bg: #F1F5F9;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --breakpoint-3xl: 120rem; /* 1920px */
+  --breakpoint-4xl: 160rem; /* 2560px */
+  --breakpoint-5xl: 240rem; /* 3840px (4K) */
+}
+
+@utility container-app {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 16px;
+  max-width: 1200px;
+
+  @media (min-width: 768px) {
+    padding-inline: 24px;
+  }
+
+  @media (min-width: 1920px) {
+    max-width: 1440px;
+  }
+
+  @media (min-width: 2560px) {
+    max-width: 1680px;
+  }
+
+  @media (min-width: 3840px) {
+    max-width: 1920px;
+  }
+}
+
+@layer base {
+  html {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-size: 14px;
+    line-height: 22px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+@media print {
+  body {
+    background: #FFFFFF;
+    color: #000000;
+    margin: 18mm;
+  }
+}
