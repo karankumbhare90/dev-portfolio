@@ -199,174 +199,208 @@ export interface Page {
   bannerTitle?: string | null;
   bannerDescription?: string | null;
   blocks?:
-    | {
-        availabilityBadge?: string | null;
-        label?: string | null;
-        heading: string;
-        headingSize?: ('h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
-        description?: {
-          root: {
-            type: string;
-            children: {
-              type: any;
-              version: number;
+    | (
+        | {
+            availabilityBadge?: string | null;
+            label?: string | null;
+            heading: string;
+            headingSize?: ('h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+            description?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
               [k: string]: unknown;
-            }[];
-            direction: ('ltr' | 'rtl') | null;
-            format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-            indent: number;
-            version: number;
-          };
-          [k: string]: unknown;
-        } | null;
-        buttons?:
-          | {
-              label: string;
-              linkType?: ('internal' | 'external') | null;
-              internalLink?:
-                | ({
-                    relationTo: 'pages';
-                    value: number | Page;
-                  } | null)
-                | ({
-                    relationTo: 'blog-posts';
-                    value: number | BlogPost;
-                  } | null)
-                | ({
-                    relationTo: 'projects';
-                    value: number | Project;
-                  } | null)
-                | ({
-                    relationTo: 'media';
-                    value: number | Media;
-                  } | null);
-              link?: string | null;
-              linkTitle?: string | null;
-              buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
-              buttonIcon?:
-                | (
-                    | 'Github'
-                    | 'Linkedin'
-                    | 'Code2'
-                    | 'Globe'
-                    | 'Mail'
-                    | 'Phone'
-                    | 'MapPin'
-                    | 'ExternalLink'
-                    | 'ArrowRight'
-                    | 'FileText'
-                    | 'Briefcase'
-                    | 'Folder'
-                    | 'Layers'
-                    | 'Terminal'
-                    | 'Cpu'
-                    | 'Zap'
-                    | 'Shield'
-                    | 'Twitter'
-                    | 'Youtube'
-                    | 'Instagram'
-                    | 'Atom'
-                    | 'Triangle'
-                    | 'Wind'
-                    | 'Braces'
-                    | 'FileCode'
-                    | 'Database'
-                    | 'Server'
-                    | 'ShoppingBag'
-                    | 'GitBranch'
-                    | 'Package'
-                    | 'Palette'
-                    | 'Layout'
-                    | 'Cloud'
-                    | 'Wrench'
-                    | 'Sparkles'
-                    | 'Blocks'
-                    | 'Send'
-                    | 'Code'
-                    | 'HardDrive'
-                    | 'Leaf'
-                    | 'Box'
-                    | 'Figma'
-                    | 'Compass'
-                    | 'FlaskConical'
-                    | 'Network'
-                    | 'Settings'
-                    | 'Workflow'
-                    | 'Rocket'
-                    | 'Lock'
-                  )
-                | null;
-              buttonIconPosition?: ('left' | 'right') | null;
-              openInNewTab?: boolean | null;
-              id?: string | null;
-            }[]
-          | null;
-        fileTitle?: string | null;
-        fileBadge?: string | null;
-        fileCode?: string | null;
-        technologies?:
-          | {
-              techName: string;
-              techIcon?:
-                | (
-                    | 'Github'
-                    | 'Linkedin'
-                    | 'Code2'
-                    | 'Globe'
-                    | 'Mail'
-                    | 'Phone'
-                    | 'MapPin'
-                    | 'ExternalLink'
-                    | 'ArrowRight'
-                    | 'FileText'
-                    | 'Briefcase'
-                    | 'Folder'
-                    | 'Layers'
-                    | 'Terminal'
-                    | 'Cpu'
-                    | 'Zap'
-                    | 'Shield'
-                    | 'Twitter'
-                    | 'Youtube'
-                    | 'Instagram'
-                    | 'Atom'
-                    | 'Triangle'
-                    | 'Wind'
-                    | 'Braces'
-                    | 'FileCode'
-                    | 'Database'
-                    | 'Server'
-                    | 'ShoppingBag'
-                    | 'GitBranch'
-                    | 'Package'
-                    | 'Palette'
-                    | 'Layout'
-                    | 'Cloud'
-                    | 'Wrench'
-                    | 'Sparkles'
-                    | 'Blocks'
-                    | 'Send'
-                    | 'Code'
-                    | 'HardDrive'
-                    | 'Leaf'
-                    | 'Box'
-                    | 'Figma'
-                    | 'Compass'
-                    | 'FlaskConical'
-                    | 'Network'
-                    | 'Settings'
-                    | 'Workflow'
-                    | 'Rocket'
-                    | 'Lock'
-                  )
-                | null;
-              id?: string | null;
-            }[]
-          | null;
-        id?: string | null;
-        blockName?: string | null;
-        blockType: 'heroBanner';
-      }[]
+            } | null;
+            buttons?:
+              | {
+                  label: string;
+                  linkType?: ('internal' | 'external') | null;
+                  internalLink?:
+                    | ({
+                        relationTo: 'pages';
+                        value: number | Page;
+                      } | null)
+                    | ({
+                        relationTo: 'blog-posts';
+                        value: number | BlogPost;
+                      } | null)
+                    | ({
+                        relationTo: 'projects';
+                        value: number | Project;
+                      } | null)
+                    | ({
+                        relationTo: 'media';
+                        value: number | Media;
+                      } | null);
+                  link?: string | null;
+                  linkTitle?: string | null;
+                  buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
+                  buttonIcon?:
+                    | (
+                        | 'Github'
+                        | 'Linkedin'
+                        | 'Code2'
+                        | 'Globe'
+                        | 'Mail'
+                        | 'Phone'
+                        | 'MapPin'
+                        | 'ExternalLink'
+                        | 'ArrowRight'
+                        | 'FileText'
+                        | 'Briefcase'
+                        | 'Folder'
+                        | 'Layers'
+                        | 'Terminal'
+                        | 'Cpu'
+                        | 'Zap'
+                        | 'Shield'
+                        | 'Twitter'
+                        | 'Youtube'
+                        | 'Instagram'
+                        | 'Atom'
+                        | 'Triangle'
+                        | 'Wind'
+                        | 'Braces'
+                        | 'FileCode'
+                        | 'Database'
+                        | 'Server'
+                        | 'ShoppingBag'
+                        | 'GitBranch'
+                        | 'Package'
+                        | 'Palette'
+                        | 'Layout'
+                        | 'Cloud'
+                        | 'Wrench'
+                        | 'Sparkles'
+                        | 'Blocks'
+                        | 'Send'
+                        | 'Code'
+                        | 'HardDrive'
+                        | 'Leaf'
+                        | 'Box'
+                        | 'Figma'
+                        | 'Compass'
+                        | 'FlaskConical'
+                        | 'Network'
+                        | 'Settings'
+                        | 'Workflow'
+                        | 'Rocket'
+                        | 'Lock'
+                      )
+                    | null;
+                  buttonIconPosition?: ('left' | 'right') | null;
+                  openInNewTab?: boolean | null;
+                  id?: string | null;
+                }[]
+              | null;
+            fileTitle?: string | null;
+            fileBadge?: string | null;
+            fileCode?: string | null;
+            technologies?:
+              | {
+                  techName: string;
+                  techIcon?:
+                    | (
+                        | 'Github'
+                        | 'Linkedin'
+                        | 'Code2'
+                        | 'Globe'
+                        | 'Mail'
+                        | 'Phone'
+                        | 'MapPin'
+                        | 'ExternalLink'
+                        | 'ArrowRight'
+                        | 'FileText'
+                        | 'Briefcase'
+                        | 'Folder'
+                        | 'Layers'
+                        | 'Terminal'
+                        | 'Cpu'
+                        | 'Zap'
+                        | 'Shield'
+                        | 'Twitter'
+                        | 'Youtube'
+                        | 'Instagram'
+                        | 'Atom'
+                        | 'Triangle'
+                        | 'Wind'
+                        | 'Braces'
+                        | 'FileCode'
+                        | 'Database'
+                        | 'Server'
+                        | 'ShoppingBag'
+                        | 'GitBranch'
+                        | 'Package'
+                        | 'Palette'
+                        | 'Layout'
+                        | 'Cloud'
+                        | 'Wrench'
+                        | 'Sparkles'
+                        | 'Blocks'
+                        | 'Send'
+                        | 'Code'
+                        | 'HardDrive'
+                        | 'Leaf'
+                        | 'Box'
+                        | 'Figma'
+                        | 'Compass'
+                        | 'FlaskConical'
+                        | 'Network'
+                        | 'Settings'
+                        | 'Workflow'
+                        | 'Rocket'
+                        | 'Lock'
+                      )
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'heroBanner';
+          }
+        | {
+            heading?: string | null;
+            headingSize?: ('h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+            subheading?: string | null;
+            description?: string | null;
+            content?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            cards?:
+              | {
+                  cardHeading: string;
+                  description?: string | null;
+                  content?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'statsCounters';
+          }
+      )[]
     | null;
   navigationTitle?: string | null;
   hideFromAllNavigation?: boolean | null;
@@ -420,174 +454,208 @@ export interface BlogPost {
   bannerTitle?: string | null;
   bannerDescription?: string | null;
   blocks?:
-    | {
-        availabilityBadge?: string | null;
-        label?: string | null;
-        heading: string;
-        headingSize?: ('h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
-        description?: {
-          root: {
-            type: string;
-            children: {
-              type: any;
-              version: number;
+    | (
+        | {
+            availabilityBadge?: string | null;
+            label?: string | null;
+            heading: string;
+            headingSize?: ('h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+            description?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
               [k: string]: unknown;
-            }[];
-            direction: ('ltr' | 'rtl') | null;
-            format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-            indent: number;
-            version: number;
-          };
-          [k: string]: unknown;
-        } | null;
-        buttons?:
-          | {
-              label: string;
-              linkType?: ('internal' | 'external') | null;
-              internalLink?:
-                | ({
-                    relationTo: 'pages';
-                    value: number | Page;
-                  } | null)
-                | ({
-                    relationTo: 'blog-posts';
-                    value: number | BlogPost;
-                  } | null)
-                | ({
-                    relationTo: 'projects';
-                    value: number | Project;
-                  } | null)
-                | ({
-                    relationTo: 'media';
-                    value: number | Media;
-                  } | null);
-              link?: string | null;
-              linkTitle?: string | null;
-              buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
-              buttonIcon?:
-                | (
-                    | 'Github'
-                    | 'Linkedin'
-                    | 'Code2'
-                    | 'Globe'
-                    | 'Mail'
-                    | 'Phone'
-                    | 'MapPin'
-                    | 'ExternalLink'
-                    | 'ArrowRight'
-                    | 'FileText'
-                    | 'Briefcase'
-                    | 'Folder'
-                    | 'Layers'
-                    | 'Terminal'
-                    | 'Cpu'
-                    | 'Zap'
-                    | 'Shield'
-                    | 'Twitter'
-                    | 'Youtube'
-                    | 'Instagram'
-                    | 'Atom'
-                    | 'Triangle'
-                    | 'Wind'
-                    | 'Braces'
-                    | 'FileCode'
-                    | 'Database'
-                    | 'Server'
-                    | 'ShoppingBag'
-                    | 'GitBranch'
-                    | 'Package'
-                    | 'Palette'
-                    | 'Layout'
-                    | 'Cloud'
-                    | 'Wrench'
-                    | 'Sparkles'
-                    | 'Blocks'
-                    | 'Send'
-                    | 'Code'
-                    | 'HardDrive'
-                    | 'Leaf'
-                    | 'Box'
-                    | 'Figma'
-                    | 'Compass'
-                    | 'FlaskConical'
-                    | 'Network'
-                    | 'Settings'
-                    | 'Workflow'
-                    | 'Rocket'
-                    | 'Lock'
-                  )
-                | null;
-              buttonIconPosition?: ('left' | 'right') | null;
-              openInNewTab?: boolean | null;
-              id?: string | null;
-            }[]
-          | null;
-        fileTitle?: string | null;
-        fileBadge?: string | null;
-        fileCode?: string | null;
-        technologies?:
-          | {
-              techName: string;
-              techIcon?:
-                | (
-                    | 'Github'
-                    | 'Linkedin'
-                    | 'Code2'
-                    | 'Globe'
-                    | 'Mail'
-                    | 'Phone'
-                    | 'MapPin'
-                    | 'ExternalLink'
-                    | 'ArrowRight'
-                    | 'FileText'
-                    | 'Briefcase'
-                    | 'Folder'
-                    | 'Layers'
-                    | 'Terminal'
-                    | 'Cpu'
-                    | 'Zap'
-                    | 'Shield'
-                    | 'Twitter'
-                    | 'Youtube'
-                    | 'Instagram'
-                    | 'Atom'
-                    | 'Triangle'
-                    | 'Wind'
-                    | 'Braces'
-                    | 'FileCode'
-                    | 'Database'
-                    | 'Server'
-                    | 'ShoppingBag'
-                    | 'GitBranch'
-                    | 'Package'
-                    | 'Palette'
-                    | 'Layout'
-                    | 'Cloud'
-                    | 'Wrench'
-                    | 'Sparkles'
-                    | 'Blocks'
-                    | 'Send'
-                    | 'Code'
-                    | 'HardDrive'
-                    | 'Leaf'
-                    | 'Box'
-                    | 'Figma'
-                    | 'Compass'
-                    | 'FlaskConical'
-                    | 'Network'
-                    | 'Settings'
-                    | 'Workflow'
-                    | 'Rocket'
-                    | 'Lock'
-                  )
-                | null;
-              id?: string | null;
-            }[]
-          | null;
-        id?: string | null;
-        blockName?: string | null;
-        blockType: 'heroBanner';
-      }[]
+            } | null;
+            buttons?:
+              | {
+                  label: string;
+                  linkType?: ('internal' | 'external') | null;
+                  internalLink?:
+                    | ({
+                        relationTo: 'pages';
+                        value: number | Page;
+                      } | null)
+                    | ({
+                        relationTo: 'blog-posts';
+                        value: number | BlogPost;
+                      } | null)
+                    | ({
+                        relationTo: 'projects';
+                        value: number | Project;
+                      } | null)
+                    | ({
+                        relationTo: 'media';
+                        value: number | Media;
+                      } | null);
+                  link?: string | null;
+                  linkTitle?: string | null;
+                  buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
+                  buttonIcon?:
+                    | (
+                        | 'Github'
+                        | 'Linkedin'
+                        | 'Code2'
+                        | 'Globe'
+                        | 'Mail'
+                        | 'Phone'
+                        | 'MapPin'
+                        | 'ExternalLink'
+                        | 'ArrowRight'
+                        | 'FileText'
+                        | 'Briefcase'
+                        | 'Folder'
+                        | 'Layers'
+                        | 'Terminal'
+                        | 'Cpu'
+                        | 'Zap'
+                        | 'Shield'
+                        | 'Twitter'
+                        | 'Youtube'
+                        | 'Instagram'
+                        | 'Atom'
+                        | 'Triangle'
+                        | 'Wind'
+                        | 'Braces'
+                        | 'FileCode'
+                        | 'Database'
+                        | 'Server'
+                        | 'ShoppingBag'
+                        | 'GitBranch'
+                        | 'Package'
+                        | 'Palette'
+                        | 'Layout'
+                        | 'Cloud'
+                        | 'Wrench'
+                        | 'Sparkles'
+                        | 'Blocks'
+                        | 'Send'
+                        | 'Code'
+                        | 'HardDrive'
+                        | 'Leaf'
+                        | 'Box'
+                        | 'Figma'
+                        | 'Compass'
+                        | 'FlaskConical'
+                        | 'Network'
+                        | 'Settings'
+                        | 'Workflow'
+                        | 'Rocket'
+                        | 'Lock'
+                      )
+                    | null;
+                  buttonIconPosition?: ('left' | 'right') | null;
+                  openInNewTab?: boolean | null;
+                  id?: string | null;
+                }[]
+              | null;
+            fileTitle?: string | null;
+            fileBadge?: string | null;
+            fileCode?: string | null;
+            technologies?:
+              | {
+                  techName: string;
+                  techIcon?:
+                    | (
+                        | 'Github'
+                        | 'Linkedin'
+                        | 'Code2'
+                        | 'Globe'
+                        | 'Mail'
+                        | 'Phone'
+                        | 'MapPin'
+                        | 'ExternalLink'
+                        | 'ArrowRight'
+                        | 'FileText'
+                        | 'Briefcase'
+                        | 'Folder'
+                        | 'Layers'
+                        | 'Terminal'
+                        | 'Cpu'
+                        | 'Zap'
+                        | 'Shield'
+                        | 'Twitter'
+                        | 'Youtube'
+                        | 'Instagram'
+                        | 'Atom'
+                        | 'Triangle'
+                        | 'Wind'
+                        | 'Braces'
+                        | 'FileCode'
+                        | 'Database'
+                        | 'Server'
+                        | 'ShoppingBag'
+                        | 'GitBranch'
+                        | 'Package'
+                        | 'Palette'
+                        | 'Layout'
+                        | 'Cloud'
+                        | 'Wrench'
+                        | 'Sparkles'
+                        | 'Blocks'
+                        | 'Send'
+                        | 'Code'
+                        | 'HardDrive'
+                        | 'Leaf'
+                        | 'Box'
+                        | 'Figma'
+                        | 'Compass'
+                        | 'FlaskConical'
+                        | 'Network'
+                        | 'Settings'
+                        | 'Workflow'
+                        | 'Rocket'
+                        | 'Lock'
+                      )
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'heroBanner';
+          }
+        | {
+            heading?: string | null;
+            headingSize?: ('h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+            subheading?: string | null;
+            description?: string | null;
+            content?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            cards?:
+              | {
+                  cardHeading: string;
+                  description?: string | null;
+                  content?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'statsCounters';
+          }
+      )[]
     | null;
   navigationTitle?: string | null;
   hideFromAllNavigation?: boolean | null;
@@ -644,174 +712,208 @@ export interface Project {
   bannerTitle?: string | null;
   bannerDescription?: string | null;
   blocks?:
-    | {
-        availabilityBadge?: string | null;
-        label?: string | null;
-        heading: string;
-        headingSize?: ('h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
-        description?: {
-          root: {
-            type: string;
-            children: {
-              type: any;
-              version: number;
+    | (
+        | {
+            availabilityBadge?: string | null;
+            label?: string | null;
+            heading: string;
+            headingSize?: ('h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+            description?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
               [k: string]: unknown;
-            }[];
-            direction: ('ltr' | 'rtl') | null;
-            format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-            indent: number;
-            version: number;
-          };
-          [k: string]: unknown;
-        } | null;
-        buttons?:
-          | {
-              label: string;
-              linkType?: ('internal' | 'external') | null;
-              internalLink?:
-                | ({
-                    relationTo: 'pages';
-                    value: number | Page;
-                  } | null)
-                | ({
-                    relationTo: 'blog-posts';
-                    value: number | BlogPost;
-                  } | null)
-                | ({
-                    relationTo: 'projects';
-                    value: number | Project;
-                  } | null)
-                | ({
-                    relationTo: 'media';
-                    value: number | Media;
-                  } | null);
-              link?: string | null;
-              linkTitle?: string | null;
-              buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
-              buttonIcon?:
-                | (
-                    | 'Github'
-                    | 'Linkedin'
-                    | 'Code2'
-                    | 'Globe'
-                    | 'Mail'
-                    | 'Phone'
-                    | 'MapPin'
-                    | 'ExternalLink'
-                    | 'ArrowRight'
-                    | 'FileText'
-                    | 'Briefcase'
-                    | 'Folder'
-                    | 'Layers'
-                    | 'Terminal'
-                    | 'Cpu'
-                    | 'Zap'
-                    | 'Shield'
-                    | 'Twitter'
-                    | 'Youtube'
-                    | 'Instagram'
-                    | 'Atom'
-                    | 'Triangle'
-                    | 'Wind'
-                    | 'Braces'
-                    | 'FileCode'
-                    | 'Database'
-                    | 'Server'
-                    | 'ShoppingBag'
-                    | 'GitBranch'
-                    | 'Package'
-                    | 'Palette'
-                    | 'Layout'
-                    | 'Cloud'
-                    | 'Wrench'
-                    | 'Sparkles'
-                    | 'Blocks'
-                    | 'Send'
-                    | 'Code'
-                    | 'HardDrive'
-                    | 'Leaf'
-                    | 'Box'
-                    | 'Figma'
-                    | 'Compass'
-                    | 'FlaskConical'
-                    | 'Network'
-                    | 'Settings'
-                    | 'Workflow'
-                    | 'Rocket'
-                    | 'Lock'
-                  )
-                | null;
-              buttonIconPosition?: ('left' | 'right') | null;
-              openInNewTab?: boolean | null;
-              id?: string | null;
-            }[]
-          | null;
-        fileTitle?: string | null;
-        fileBadge?: string | null;
-        fileCode?: string | null;
-        technologies?:
-          | {
-              techName: string;
-              techIcon?:
-                | (
-                    | 'Github'
-                    | 'Linkedin'
-                    | 'Code2'
-                    | 'Globe'
-                    | 'Mail'
-                    | 'Phone'
-                    | 'MapPin'
-                    | 'ExternalLink'
-                    | 'ArrowRight'
-                    | 'FileText'
-                    | 'Briefcase'
-                    | 'Folder'
-                    | 'Layers'
-                    | 'Terminal'
-                    | 'Cpu'
-                    | 'Zap'
-                    | 'Shield'
-                    | 'Twitter'
-                    | 'Youtube'
-                    | 'Instagram'
-                    | 'Atom'
-                    | 'Triangle'
-                    | 'Wind'
-                    | 'Braces'
-                    | 'FileCode'
-                    | 'Database'
-                    | 'Server'
-                    | 'ShoppingBag'
-                    | 'GitBranch'
-                    | 'Package'
-                    | 'Palette'
-                    | 'Layout'
-                    | 'Cloud'
-                    | 'Wrench'
-                    | 'Sparkles'
-                    | 'Blocks'
-                    | 'Send'
-                    | 'Code'
-                    | 'HardDrive'
-                    | 'Leaf'
-                    | 'Box'
-                    | 'Figma'
-                    | 'Compass'
-                    | 'FlaskConical'
-                    | 'Network'
-                    | 'Settings'
-                    | 'Workflow'
-                    | 'Rocket'
-                    | 'Lock'
-                  )
-                | null;
-              id?: string | null;
-            }[]
-          | null;
-        id?: string | null;
-        blockName?: string | null;
-        blockType: 'heroBanner';
-      }[]
+            } | null;
+            buttons?:
+              | {
+                  label: string;
+                  linkType?: ('internal' | 'external') | null;
+                  internalLink?:
+                    | ({
+                        relationTo: 'pages';
+                        value: number | Page;
+                      } | null)
+                    | ({
+                        relationTo: 'blog-posts';
+                        value: number | BlogPost;
+                      } | null)
+                    | ({
+                        relationTo: 'projects';
+                        value: number | Project;
+                      } | null)
+                    | ({
+                        relationTo: 'media';
+                        value: number | Media;
+                      } | null);
+                  link?: string | null;
+                  linkTitle?: string | null;
+                  buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
+                  buttonIcon?:
+                    | (
+                        | 'Github'
+                        | 'Linkedin'
+                        | 'Code2'
+                        | 'Globe'
+                        | 'Mail'
+                        | 'Phone'
+                        | 'MapPin'
+                        | 'ExternalLink'
+                        | 'ArrowRight'
+                        | 'FileText'
+                        | 'Briefcase'
+                        | 'Folder'
+                        | 'Layers'
+                        | 'Terminal'
+                        | 'Cpu'
+                        | 'Zap'
+                        | 'Shield'
+                        | 'Twitter'
+                        | 'Youtube'
+                        | 'Instagram'
+                        | 'Atom'
+                        | 'Triangle'
+                        | 'Wind'
+                        | 'Braces'
+                        | 'FileCode'
+                        | 'Database'
+                        | 'Server'
+                        | 'ShoppingBag'
+                        | 'GitBranch'
+                        | 'Package'
+                        | 'Palette'
+                        | 'Layout'
+                        | 'Cloud'
+                        | 'Wrench'
+                        | 'Sparkles'
+                        | 'Blocks'
+                        | 'Send'
+                        | 'Code'
+                        | 'HardDrive'
+                        | 'Leaf'
+                        | 'Box'
+                        | 'Figma'
+                        | 'Compass'
+                        | 'FlaskConical'
+                        | 'Network'
+                        | 'Settings'
+                        | 'Workflow'
+                        | 'Rocket'
+                        | 'Lock'
+                      )
+                    | null;
+                  buttonIconPosition?: ('left' | 'right') | null;
+                  openInNewTab?: boolean | null;
+                  id?: string | null;
+                }[]
+              | null;
+            fileTitle?: string | null;
+            fileBadge?: string | null;
+            fileCode?: string | null;
+            technologies?:
+              | {
+                  techName: string;
+                  techIcon?:
+                    | (
+                        | 'Github'
+                        | 'Linkedin'
+                        | 'Code2'
+                        | 'Globe'
+                        | 'Mail'
+                        | 'Phone'
+                        | 'MapPin'
+                        | 'ExternalLink'
+                        | 'ArrowRight'
+                        | 'FileText'
+                        | 'Briefcase'
+                        | 'Folder'
+                        | 'Layers'
+                        | 'Terminal'
+                        | 'Cpu'
+                        | 'Zap'
+                        | 'Shield'
+                        | 'Twitter'
+                        | 'Youtube'
+                        | 'Instagram'
+                        | 'Atom'
+                        | 'Triangle'
+                        | 'Wind'
+                        | 'Braces'
+                        | 'FileCode'
+                        | 'Database'
+                        | 'Server'
+                        | 'ShoppingBag'
+                        | 'GitBranch'
+                        | 'Package'
+                        | 'Palette'
+                        | 'Layout'
+                        | 'Cloud'
+                        | 'Wrench'
+                        | 'Sparkles'
+                        | 'Blocks'
+                        | 'Send'
+                        | 'Code'
+                        | 'HardDrive'
+                        | 'Leaf'
+                        | 'Box'
+                        | 'Figma'
+                        | 'Compass'
+                        | 'FlaskConical'
+                        | 'Network'
+                        | 'Settings'
+                        | 'Workflow'
+                        | 'Rocket'
+                        | 'Lock'
+                      )
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'heroBanner';
+          }
+        | {
+            heading?: string | null;
+            headingSize?: ('h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+            subheading?: string | null;
+            description?: string | null;
+            content?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            cards?:
+              | {
+                  cardHeading: string;
+                  description?: string | null;
+                  content?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'statsCounters';
+          }
+      )[]
     | null;
   navigationTitle?: string | null;
   hideFromAllNavigation?: boolean | null;
@@ -1012,6 +1114,25 @@ export interface PagesSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        statsCounters?:
+          | T
+          | {
+              heading?: T;
+              headingSize?: T;
+              subheading?: T;
+              description?: T;
+              content?: T;
+              cards?:
+                | T
+                | {
+                    cardHeading?: T;
+                    description?: T;
+                    content?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
       };
   navigationTitle?: T;
   hideFromAllNavigation?: T;
@@ -1082,6 +1203,25 @@ export interface BlogPostsSelect<T extends boolean = true> {
                 | {
                     techName?: T;
                     techIcon?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        statsCounters?:
+          | T
+          | {
+              heading?: T;
+              headingSize?: T;
+              subheading?: T;
+              description?: T;
+              content?: T;
+              cards?:
+                | T
+                | {
+                    cardHeading?: T;
+                    description?: T;
+                    content?: T;
                     id?: T;
                   };
               id?: T;
@@ -1176,6 +1316,25 @@ export interface ProjectsSelect<T extends boolean = true> {
                 | {
                     techName?: T;
                     techIcon?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        statsCounters?:
+          | T
+          | {
+              heading?: T;
+              headingSize?: T;
+              subheading?: T;
+              description?: T;
+              content?: T;
+              cards?:
+                | T
+                | {
+                    cardHeading?: T;
+                    description?: T;
+                    content?: T;
                     id?: T;
                   };
               id?: T;
@@ -1595,174 +1754,208 @@ export interface HomePage {
   listingTitle?: string | null;
   listingSummary?: string | null;
   blocks?:
-    | {
-        availabilityBadge?: string | null;
-        label?: string | null;
-        heading: string;
-        headingSize?: ('h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
-        description?: {
-          root: {
-            type: string;
-            children: {
-              type: any;
-              version: number;
+    | (
+        | {
+            availabilityBadge?: string | null;
+            label?: string | null;
+            heading: string;
+            headingSize?: ('h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+            description?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
               [k: string]: unknown;
-            }[];
-            direction: ('ltr' | 'rtl') | null;
-            format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-            indent: number;
-            version: number;
-          };
-          [k: string]: unknown;
-        } | null;
-        buttons?:
-          | {
-              label: string;
-              linkType?: ('internal' | 'external') | null;
-              internalLink?:
-                | ({
-                    relationTo: 'pages';
-                    value: number | Page;
-                  } | null)
-                | ({
-                    relationTo: 'blog-posts';
-                    value: number | BlogPost;
-                  } | null)
-                | ({
-                    relationTo: 'projects';
-                    value: number | Project;
-                  } | null)
-                | ({
-                    relationTo: 'media';
-                    value: number | Media;
-                  } | null);
-              link?: string | null;
-              linkTitle?: string | null;
-              buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
-              buttonIcon?:
-                | (
-                    | 'Github'
-                    | 'Linkedin'
-                    | 'Code2'
-                    | 'Globe'
-                    | 'Mail'
-                    | 'Phone'
-                    | 'MapPin'
-                    | 'ExternalLink'
-                    | 'ArrowRight'
-                    | 'FileText'
-                    | 'Briefcase'
-                    | 'Folder'
-                    | 'Layers'
-                    | 'Terminal'
-                    | 'Cpu'
-                    | 'Zap'
-                    | 'Shield'
-                    | 'Twitter'
-                    | 'Youtube'
-                    | 'Instagram'
-                    | 'Atom'
-                    | 'Triangle'
-                    | 'Wind'
-                    | 'Braces'
-                    | 'FileCode'
-                    | 'Database'
-                    | 'Server'
-                    | 'ShoppingBag'
-                    | 'GitBranch'
-                    | 'Package'
-                    | 'Palette'
-                    | 'Layout'
-                    | 'Cloud'
-                    | 'Wrench'
-                    | 'Sparkles'
-                    | 'Blocks'
-                    | 'Send'
-                    | 'Code'
-                    | 'HardDrive'
-                    | 'Leaf'
-                    | 'Box'
-                    | 'Figma'
-                    | 'Compass'
-                    | 'FlaskConical'
-                    | 'Network'
-                    | 'Settings'
-                    | 'Workflow'
-                    | 'Rocket'
-                    | 'Lock'
-                  )
-                | null;
-              buttonIconPosition?: ('left' | 'right') | null;
-              openInNewTab?: boolean | null;
-              id?: string | null;
-            }[]
-          | null;
-        fileTitle?: string | null;
-        fileBadge?: string | null;
-        fileCode?: string | null;
-        technologies?:
-          | {
-              techName: string;
-              techIcon?:
-                | (
-                    | 'Github'
-                    | 'Linkedin'
-                    | 'Code2'
-                    | 'Globe'
-                    | 'Mail'
-                    | 'Phone'
-                    | 'MapPin'
-                    | 'ExternalLink'
-                    | 'ArrowRight'
-                    | 'FileText'
-                    | 'Briefcase'
-                    | 'Folder'
-                    | 'Layers'
-                    | 'Terminal'
-                    | 'Cpu'
-                    | 'Zap'
-                    | 'Shield'
-                    | 'Twitter'
-                    | 'Youtube'
-                    | 'Instagram'
-                    | 'Atom'
-                    | 'Triangle'
-                    | 'Wind'
-                    | 'Braces'
-                    | 'FileCode'
-                    | 'Database'
-                    | 'Server'
-                    | 'ShoppingBag'
-                    | 'GitBranch'
-                    | 'Package'
-                    | 'Palette'
-                    | 'Layout'
-                    | 'Cloud'
-                    | 'Wrench'
-                    | 'Sparkles'
-                    | 'Blocks'
-                    | 'Send'
-                    | 'Code'
-                    | 'HardDrive'
-                    | 'Leaf'
-                    | 'Box'
-                    | 'Figma'
-                    | 'Compass'
-                    | 'FlaskConical'
-                    | 'Network'
-                    | 'Settings'
-                    | 'Workflow'
-                    | 'Rocket'
-                    | 'Lock'
-                  )
-                | null;
-              id?: string | null;
-            }[]
-          | null;
-        id?: string | null;
-        blockName?: string | null;
-        blockType: 'heroBanner';
-      }[]
+            } | null;
+            buttons?:
+              | {
+                  label: string;
+                  linkType?: ('internal' | 'external') | null;
+                  internalLink?:
+                    | ({
+                        relationTo: 'pages';
+                        value: number | Page;
+                      } | null)
+                    | ({
+                        relationTo: 'blog-posts';
+                        value: number | BlogPost;
+                      } | null)
+                    | ({
+                        relationTo: 'projects';
+                        value: number | Project;
+                      } | null)
+                    | ({
+                        relationTo: 'media';
+                        value: number | Media;
+                      } | null);
+                  link?: string | null;
+                  linkTitle?: string | null;
+                  buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
+                  buttonIcon?:
+                    | (
+                        | 'Github'
+                        | 'Linkedin'
+                        | 'Code2'
+                        | 'Globe'
+                        | 'Mail'
+                        | 'Phone'
+                        | 'MapPin'
+                        | 'ExternalLink'
+                        | 'ArrowRight'
+                        | 'FileText'
+                        | 'Briefcase'
+                        | 'Folder'
+                        | 'Layers'
+                        | 'Terminal'
+                        | 'Cpu'
+                        | 'Zap'
+                        | 'Shield'
+                        | 'Twitter'
+                        | 'Youtube'
+                        | 'Instagram'
+                        | 'Atom'
+                        | 'Triangle'
+                        | 'Wind'
+                        | 'Braces'
+                        | 'FileCode'
+                        | 'Database'
+                        | 'Server'
+                        | 'ShoppingBag'
+                        | 'GitBranch'
+                        | 'Package'
+                        | 'Palette'
+                        | 'Layout'
+                        | 'Cloud'
+                        | 'Wrench'
+                        | 'Sparkles'
+                        | 'Blocks'
+                        | 'Send'
+                        | 'Code'
+                        | 'HardDrive'
+                        | 'Leaf'
+                        | 'Box'
+                        | 'Figma'
+                        | 'Compass'
+                        | 'FlaskConical'
+                        | 'Network'
+                        | 'Settings'
+                        | 'Workflow'
+                        | 'Rocket'
+                        | 'Lock'
+                      )
+                    | null;
+                  buttonIconPosition?: ('left' | 'right') | null;
+                  openInNewTab?: boolean | null;
+                  id?: string | null;
+                }[]
+              | null;
+            fileTitle?: string | null;
+            fileBadge?: string | null;
+            fileCode?: string | null;
+            technologies?:
+              | {
+                  techName: string;
+                  techIcon?:
+                    | (
+                        | 'Github'
+                        | 'Linkedin'
+                        | 'Code2'
+                        | 'Globe'
+                        | 'Mail'
+                        | 'Phone'
+                        | 'MapPin'
+                        | 'ExternalLink'
+                        | 'ArrowRight'
+                        | 'FileText'
+                        | 'Briefcase'
+                        | 'Folder'
+                        | 'Layers'
+                        | 'Terminal'
+                        | 'Cpu'
+                        | 'Zap'
+                        | 'Shield'
+                        | 'Twitter'
+                        | 'Youtube'
+                        | 'Instagram'
+                        | 'Atom'
+                        | 'Triangle'
+                        | 'Wind'
+                        | 'Braces'
+                        | 'FileCode'
+                        | 'Database'
+                        | 'Server'
+                        | 'ShoppingBag'
+                        | 'GitBranch'
+                        | 'Package'
+                        | 'Palette'
+                        | 'Layout'
+                        | 'Cloud'
+                        | 'Wrench'
+                        | 'Sparkles'
+                        | 'Blocks'
+                        | 'Send'
+                        | 'Code'
+                        | 'HardDrive'
+                        | 'Leaf'
+                        | 'Box'
+                        | 'Figma'
+                        | 'Compass'
+                        | 'FlaskConical'
+                        | 'Network'
+                        | 'Settings'
+                        | 'Workflow'
+                        | 'Rocket'
+                        | 'Lock'
+                      )
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'heroBanner';
+          }
+        | {
+            heading?: string | null;
+            headingSize?: ('h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+            subheading?: string | null;
+            description?: string | null;
+            content?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            cards?:
+              | {
+                  cardHeading: string;
+                  description?: string | null;
+                  content?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'statsCounters';
+          }
+      )[]
     | null;
   navigationTitle?: string | null;
   hideFromAllNavigation?: boolean | null;
@@ -1796,174 +1989,208 @@ export interface BlogLandingPage {
   bannerTitle?: string | null;
   bannerDescription?: string | null;
   blocks?:
-    | {
-        availabilityBadge?: string | null;
-        label?: string | null;
-        heading: string;
-        headingSize?: ('h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
-        description?: {
-          root: {
-            type: string;
-            children: {
-              type: any;
-              version: number;
+    | (
+        | {
+            availabilityBadge?: string | null;
+            label?: string | null;
+            heading: string;
+            headingSize?: ('h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+            description?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
               [k: string]: unknown;
-            }[];
-            direction: ('ltr' | 'rtl') | null;
-            format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-            indent: number;
-            version: number;
-          };
-          [k: string]: unknown;
-        } | null;
-        buttons?:
-          | {
-              label: string;
-              linkType?: ('internal' | 'external') | null;
-              internalLink?:
-                | ({
-                    relationTo: 'pages';
-                    value: number | Page;
-                  } | null)
-                | ({
-                    relationTo: 'blog-posts';
-                    value: number | BlogPost;
-                  } | null)
-                | ({
-                    relationTo: 'projects';
-                    value: number | Project;
-                  } | null)
-                | ({
-                    relationTo: 'media';
-                    value: number | Media;
-                  } | null);
-              link?: string | null;
-              linkTitle?: string | null;
-              buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
-              buttonIcon?:
-                | (
-                    | 'Github'
-                    | 'Linkedin'
-                    | 'Code2'
-                    | 'Globe'
-                    | 'Mail'
-                    | 'Phone'
-                    | 'MapPin'
-                    | 'ExternalLink'
-                    | 'ArrowRight'
-                    | 'FileText'
-                    | 'Briefcase'
-                    | 'Folder'
-                    | 'Layers'
-                    | 'Terminal'
-                    | 'Cpu'
-                    | 'Zap'
-                    | 'Shield'
-                    | 'Twitter'
-                    | 'Youtube'
-                    | 'Instagram'
-                    | 'Atom'
-                    | 'Triangle'
-                    | 'Wind'
-                    | 'Braces'
-                    | 'FileCode'
-                    | 'Database'
-                    | 'Server'
-                    | 'ShoppingBag'
-                    | 'GitBranch'
-                    | 'Package'
-                    | 'Palette'
-                    | 'Layout'
-                    | 'Cloud'
-                    | 'Wrench'
-                    | 'Sparkles'
-                    | 'Blocks'
-                    | 'Send'
-                    | 'Code'
-                    | 'HardDrive'
-                    | 'Leaf'
-                    | 'Box'
-                    | 'Figma'
-                    | 'Compass'
-                    | 'FlaskConical'
-                    | 'Network'
-                    | 'Settings'
-                    | 'Workflow'
-                    | 'Rocket'
-                    | 'Lock'
-                  )
-                | null;
-              buttonIconPosition?: ('left' | 'right') | null;
-              openInNewTab?: boolean | null;
-              id?: string | null;
-            }[]
-          | null;
-        fileTitle?: string | null;
-        fileBadge?: string | null;
-        fileCode?: string | null;
-        technologies?:
-          | {
-              techName: string;
-              techIcon?:
-                | (
-                    | 'Github'
-                    | 'Linkedin'
-                    | 'Code2'
-                    | 'Globe'
-                    | 'Mail'
-                    | 'Phone'
-                    | 'MapPin'
-                    | 'ExternalLink'
-                    | 'ArrowRight'
-                    | 'FileText'
-                    | 'Briefcase'
-                    | 'Folder'
-                    | 'Layers'
-                    | 'Terminal'
-                    | 'Cpu'
-                    | 'Zap'
-                    | 'Shield'
-                    | 'Twitter'
-                    | 'Youtube'
-                    | 'Instagram'
-                    | 'Atom'
-                    | 'Triangle'
-                    | 'Wind'
-                    | 'Braces'
-                    | 'FileCode'
-                    | 'Database'
-                    | 'Server'
-                    | 'ShoppingBag'
-                    | 'GitBranch'
-                    | 'Package'
-                    | 'Palette'
-                    | 'Layout'
-                    | 'Cloud'
-                    | 'Wrench'
-                    | 'Sparkles'
-                    | 'Blocks'
-                    | 'Send'
-                    | 'Code'
-                    | 'HardDrive'
-                    | 'Leaf'
-                    | 'Box'
-                    | 'Figma'
-                    | 'Compass'
-                    | 'FlaskConical'
-                    | 'Network'
-                    | 'Settings'
-                    | 'Workflow'
-                    | 'Rocket'
-                    | 'Lock'
-                  )
-                | null;
-              id?: string | null;
-            }[]
-          | null;
-        id?: string | null;
-        blockName?: string | null;
-        blockType: 'heroBanner';
-      }[]
+            } | null;
+            buttons?:
+              | {
+                  label: string;
+                  linkType?: ('internal' | 'external') | null;
+                  internalLink?:
+                    | ({
+                        relationTo: 'pages';
+                        value: number | Page;
+                      } | null)
+                    | ({
+                        relationTo: 'blog-posts';
+                        value: number | BlogPost;
+                      } | null)
+                    | ({
+                        relationTo: 'projects';
+                        value: number | Project;
+                      } | null)
+                    | ({
+                        relationTo: 'media';
+                        value: number | Media;
+                      } | null);
+                  link?: string | null;
+                  linkTitle?: string | null;
+                  buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
+                  buttonIcon?:
+                    | (
+                        | 'Github'
+                        | 'Linkedin'
+                        | 'Code2'
+                        | 'Globe'
+                        | 'Mail'
+                        | 'Phone'
+                        | 'MapPin'
+                        | 'ExternalLink'
+                        | 'ArrowRight'
+                        | 'FileText'
+                        | 'Briefcase'
+                        | 'Folder'
+                        | 'Layers'
+                        | 'Terminal'
+                        | 'Cpu'
+                        | 'Zap'
+                        | 'Shield'
+                        | 'Twitter'
+                        | 'Youtube'
+                        | 'Instagram'
+                        | 'Atom'
+                        | 'Triangle'
+                        | 'Wind'
+                        | 'Braces'
+                        | 'FileCode'
+                        | 'Database'
+                        | 'Server'
+                        | 'ShoppingBag'
+                        | 'GitBranch'
+                        | 'Package'
+                        | 'Palette'
+                        | 'Layout'
+                        | 'Cloud'
+                        | 'Wrench'
+                        | 'Sparkles'
+                        | 'Blocks'
+                        | 'Send'
+                        | 'Code'
+                        | 'HardDrive'
+                        | 'Leaf'
+                        | 'Box'
+                        | 'Figma'
+                        | 'Compass'
+                        | 'FlaskConical'
+                        | 'Network'
+                        | 'Settings'
+                        | 'Workflow'
+                        | 'Rocket'
+                        | 'Lock'
+                      )
+                    | null;
+                  buttonIconPosition?: ('left' | 'right') | null;
+                  openInNewTab?: boolean | null;
+                  id?: string | null;
+                }[]
+              | null;
+            fileTitle?: string | null;
+            fileBadge?: string | null;
+            fileCode?: string | null;
+            technologies?:
+              | {
+                  techName: string;
+                  techIcon?:
+                    | (
+                        | 'Github'
+                        | 'Linkedin'
+                        | 'Code2'
+                        | 'Globe'
+                        | 'Mail'
+                        | 'Phone'
+                        | 'MapPin'
+                        | 'ExternalLink'
+                        | 'ArrowRight'
+                        | 'FileText'
+                        | 'Briefcase'
+                        | 'Folder'
+                        | 'Layers'
+                        | 'Terminal'
+                        | 'Cpu'
+                        | 'Zap'
+                        | 'Shield'
+                        | 'Twitter'
+                        | 'Youtube'
+                        | 'Instagram'
+                        | 'Atom'
+                        | 'Triangle'
+                        | 'Wind'
+                        | 'Braces'
+                        | 'FileCode'
+                        | 'Database'
+                        | 'Server'
+                        | 'ShoppingBag'
+                        | 'GitBranch'
+                        | 'Package'
+                        | 'Palette'
+                        | 'Layout'
+                        | 'Cloud'
+                        | 'Wrench'
+                        | 'Sparkles'
+                        | 'Blocks'
+                        | 'Send'
+                        | 'Code'
+                        | 'HardDrive'
+                        | 'Leaf'
+                        | 'Box'
+                        | 'Figma'
+                        | 'Compass'
+                        | 'FlaskConical'
+                        | 'Network'
+                        | 'Settings'
+                        | 'Workflow'
+                        | 'Rocket'
+                        | 'Lock'
+                      )
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'heroBanner';
+          }
+        | {
+            heading?: string | null;
+            headingSize?: ('h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+            subheading?: string | null;
+            description?: string | null;
+            content?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            cards?:
+              | {
+                  cardHeading: string;
+                  description?: string | null;
+                  content?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'statsCounters';
+          }
+      )[]
     | null;
   navigationTitle?: string | null;
   hideFromAllNavigation?: boolean | null;
@@ -1997,174 +2224,208 @@ export interface ProjectListingPage {
   bannerTitle?: string | null;
   bannerDescription?: string | null;
   blocks?:
-    | {
-        availabilityBadge?: string | null;
-        label?: string | null;
-        heading: string;
-        headingSize?: ('h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
-        description?: {
-          root: {
-            type: string;
-            children: {
-              type: any;
-              version: number;
+    | (
+        | {
+            availabilityBadge?: string | null;
+            label?: string | null;
+            heading: string;
+            headingSize?: ('h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+            description?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
               [k: string]: unknown;
-            }[];
-            direction: ('ltr' | 'rtl') | null;
-            format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-            indent: number;
-            version: number;
-          };
-          [k: string]: unknown;
-        } | null;
-        buttons?:
-          | {
-              label: string;
-              linkType?: ('internal' | 'external') | null;
-              internalLink?:
-                | ({
-                    relationTo: 'pages';
-                    value: number | Page;
-                  } | null)
-                | ({
-                    relationTo: 'blog-posts';
-                    value: number | BlogPost;
-                  } | null)
-                | ({
-                    relationTo: 'projects';
-                    value: number | Project;
-                  } | null)
-                | ({
-                    relationTo: 'media';
-                    value: number | Media;
-                  } | null);
-              link?: string | null;
-              linkTitle?: string | null;
-              buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
-              buttonIcon?:
-                | (
-                    | 'Github'
-                    | 'Linkedin'
-                    | 'Code2'
-                    | 'Globe'
-                    | 'Mail'
-                    | 'Phone'
-                    | 'MapPin'
-                    | 'ExternalLink'
-                    | 'ArrowRight'
-                    | 'FileText'
-                    | 'Briefcase'
-                    | 'Folder'
-                    | 'Layers'
-                    | 'Terminal'
-                    | 'Cpu'
-                    | 'Zap'
-                    | 'Shield'
-                    | 'Twitter'
-                    | 'Youtube'
-                    | 'Instagram'
-                    | 'Atom'
-                    | 'Triangle'
-                    | 'Wind'
-                    | 'Braces'
-                    | 'FileCode'
-                    | 'Database'
-                    | 'Server'
-                    | 'ShoppingBag'
-                    | 'GitBranch'
-                    | 'Package'
-                    | 'Palette'
-                    | 'Layout'
-                    | 'Cloud'
-                    | 'Wrench'
-                    | 'Sparkles'
-                    | 'Blocks'
-                    | 'Send'
-                    | 'Code'
-                    | 'HardDrive'
-                    | 'Leaf'
-                    | 'Box'
-                    | 'Figma'
-                    | 'Compass'
-                    | 'FlaskConical'
-                    | 'Network'
-                    | 'Settings'
-                    | 'Workflow'
-                    | 'Rocket'
-                    | 'Lock'
-                  )
-                | null;
-              buttonIconPosition?: ('left' | 'right') | null;
-              openInNewTab?: boolean | null;
-              id?: string | null;
-            }[]
-          | null;
-        fileTitle?: string | null;
-        fileBadge?: string | null;
-        fileCode?: string | null;
-        technologies?:
-          | {
-              techName: string;
-              techIcon?:
-                | (
-                    | 'Github'
-                    | 'Linkedin'
-                    | 'Code2'
-                    | 'Globe'
-                    | 'Mail'
-                    | 'Phone'
-                    | 'MapPin'
-                    | 'ExternalLink'
-                    | 'ArrowRight'
-                    | 'FileText'
-                    | 'Briefcase'
-                    | 'Folder'
-                    | 'Layers'
-                    | 'Terminal'
-                    | 'Cpu'
-                    | 'Zap'
-                    | 'Shield'
-                    | 'Twitter'
-                    | 'Youtube'
-                    | 'Instagram'
-                    | 'Atom'
-                    | 'Triangle'
-                    | 'Wind'
-                    | 'Braces'
-                    | 'FileCode'
-                    | 'Database'
-                    | 'Server'
-                    | 'ShoppingBag'
-                    | 'GitBranch'
-                    | 'Package'
-                    | 'Palette'
-                    | 'Layout'
-                    | 'Cloud'
-                    | 'Wrench'
-                    | 'Sparkles'
-                    | 'Blocks'
-                    | 'Send'
-                    | 'Code'
-                    | 'HardDrive'
-                    | 'Leaf'
-                    | 'Box'
-                    | 'Figma'
-                    | 'Compass'
-                    | 'FlaskConical'
-                    | 'Network'
-                    | 'Settings'
-                    | 'Workflow'
-                    | 'Rocket'
-                    | 'Lock'
-                  )
-                | null;
-              id?: string | null;
-            }[]
-          | null;
-        id?: string | null;
-        blockName?: string | null;
-        blockType: 'heroBanner';
-      }[]
+            } | null;
+            buttons?:
+              | {
+                  label: string;
+                  linkType?: ('internal' | 'external') | null;
+                  internalLink?:
+                    | ({
+                        relationTo: 'pages';
+                        value: number | Page;
+                      } | null)
+                    | ({
+                        relationTo: 'blog-posts';
+                        value: number | BlogPost;
+                      } | null)
+                    | ({
+                        relationTo: 'projects';
+                        value: number | Project;
+                      } | null)
+                    | ({
+                        relationTo: 'media';
+                        value: number | Media;
+                      } | null);
+                  link?: string | null;
+                  linkTitle?: string | null;
+                  buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
+                  buttonIcon?:
+                    | (
+                        | 'Github'
+                        | 'Linkedin'
+                        | 'Code2'
+                        | 'Globe'
+                        | 'Mail'
+                        | 'Phone'
+                        | 'MapPin'
+                        | 'ExternalLink'
+                        | 'ArrowRight'
+                        | 'FileText'
+                        | 'Briefcase'
+                        | 'Folder'
+                        | 'Layers'
+                        | 'Terminal'
+                        | 'Cpu'
+                        | 'Zap'
+                        | 'Shield'
+                        | 'Twitter'
+                        | 'Youtube'
+                        | 'Instagram'
+                        | 'Atom'
+                        | 'Triangle'
+                        | 'Wind'
+                        | 'Braces'
+                        | 'FileCode'
+                        | 'Database'
+                        | 'Server'
+                        | 'ShoppingBag'
+                        | 'GitBranch'
+                        | 'Package'
+                        | 'Palette'
+                        | 'Layout'
+                        | 'Cloud'
+                        | 'Wrench'
+                        | 'Sparkles'
+                        | 'Blocks'
+                        | 'Send'
+                        | 'Code'
+                        | 'HardDrive'
+                        | 'Leaf'
+                        | 'Box'
+                        | 'Figma'
+                        | 'Compass'
+                        | 'FlaskConical'
+                        | 'Network'
+                        | 'Settings'
+                        | 'Workflow'
+                        | 'Rocket'
+                        | 'Lock'
+                      )
+                    | null;
+                  buttonIconPosition?: ('left' | 'right') | null;
+                  openInNewTab?: boolean | null;
+                  id?: string | null;
+                }[]
+              | null;
+            fileTitle?: string | null;
+            fileBadge?: string | null;
+            fileCode?: string | null;
+            technologies?:
+              | {
+                  techName: string;
+                  techIcon?:
+                    | (
+                        | 'Github'
+                        | 'Linkedin'
+                        | 'Code2'
+                        | 'Globe'
+                        | 'Mail'
+                        | 'Phone'
+                        | 'MapPin'
+                        | 'ExternalLink'
+                        | 'ArrowRight'
+                        | 'FileText'
+                        | 'Briefcase'
+                        | 'Folder'
+                        | 'Layers'
+                        | 'Terminal'
+                        | 'Cpu'
+                        | 'Zap'
+                        | 'Shield'
+                        | 'Twitter'
+                        | 'Youtube'
+                        | 'Instagram'
+                        | 'Atom'
+                        | 'Triangle'
+                        | 'Wind'
+                        | 'Braces'
+                        | 'FileCode'
+                        | 'Database'
+                        | 'Server'
+                        | 'ShoppingBag'
+                        | 'GitBranch'
+                        | 'Package'
+                        | 'Palette'
+                        | 'Layout'
+                        | 'Cloud'
+                        | 'Wrench'
+                        | 'Sparkles'
+                        | 'Blocks'
+                        | 'Send'
+                        | 'Code'
+                        | 'HardDrive'
+                        | 'Leaf'
+                        | 'Box'
+                        | 'Figma'
+                        | 'Compass'
+                        | 'FlaskConical'
+                        | 'Network'
+                        | 'Settings'
+                        | 'Workflow'
+                        | 'Rocket'
+                        | 'Lock'
+                      )
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'heroBanner';
+          }
+        | {
+            heading?: string | null;
+            headingSize?: ('h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+            subheading?: string | null;
+            description?: string | null;
+            content?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            cards?:
+              | {
+                  cardHeading: string;
+                  description?: string | null;
+                  content?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'statsCounters';
+          }
+      )[]
     | null;
   navigationTitle?: string | null;
   hideFromAllNavigation?: boolean | null;
@@ -2353,6 +2614,25 @@ export interface HomePageSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        statsCounters?:
+          | T
+          | {
+              heading?: T;
+              headingSize?: T;
+              subheading?: T;
+              description?: T;
+              content?: T;
+              cards?:
+                | T
+                | {
+                    cardHeading?: T;
+                    description?: T;
+                    content?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
       };
   navigationTitle?: T;
   hideFromAllNavigation?: T;
@@ -2423,6 +2703,25 @@ export interface BlogLandingPageSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        statsCounters?:
+          | T
+          | {
+              heading?: T;
+              headingSize?: T;
+              subheading?: T;
+              description?: T;
+              content?: T;
+              cards?:
+                | T
+                | {
+                    cardHeading?: T;
+                    description?: T;
+                    content?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
       };
   navigationTitle?: T;
   hideFromAllNavigation?: T;
@@ -2488,6 +2787,25 @@ export interface ProjectListingPageSelect<T extends boolean = true> {
                 | {
                     techName?: T;
                     techIcon?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        statsCounters?:
+          | T
+          | {
+              heading?: T;
+              headingSize?: T;
+              subheading?: T;
+              description?: T;
+              content?: T;
+              cards?:
+                | T
+                | {
+                    cardHeading?: T;
+                    description?: T;
+                    content?: T;
                     id?: T;
                   };
               id?: T;

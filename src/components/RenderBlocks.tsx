@@ -1,5 +1,6 @@
 import React from 'react'
 import { HeroBannerBlock, type HeroButtonItem, type HeroTechItem } from '@/components/blocks/HeroBannerBlock'
+import { StatsCountersBlock, type StatsCardItem } from '@/components/blocks/StatsCountersBlock'
 
 interface LexicalNode {
   text?: string
@@ -37,6 +38,9 @@ export interface PageBlock {
   fileBadge?: string | null
   fileCode?: string | null
   technologies?: HeroTechItem[] | null
+  subheading?: string | null
+  content?: unknown
+  cards?: StatsCardItem[] | null
 }
 
 export function RenderBlocks({ blocks }: { blocks?: PageBlock[] | null }) {
@@ -60,6 +64,23 @@ export function RenderBlocks({ blocks }: { blocks?: PageBlock[] | null }) {
               fileBadge={block.fileBadge}
               fileCode={block.fileCode}
               technologies={block.technologies}
+            />
+          )
+        }
+        if (block.blockType === 'statsCounters') {
+          return (
+            <StatsCountersBlock
+              key={key}
+              heading={block.heading}
+              headingSize={block.headingSize}
+              subheading={block.subheading}
+              description={
+                typeof block.description === 'string'
+                  ? block.description
+                  : extractPlainText(block.description)
+              }
+              contentText={extractPlainText(block.content)}
+              cards={block.cards}
             />
           )
         }
