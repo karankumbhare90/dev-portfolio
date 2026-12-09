@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
 import { Menu, X } from 'lucide-react'
 
@@ -14,27 +15,40 @@ export interface HeaderNavLink {
 export interface HeaderButtonLink {
   label: string
   href: string
-  buttonStyle?: 'primary' | 'secondary'
+  buttonStyle?: 'primary' | 'secondary' | 'ghost'
   openInNewTab?: boolean
 }
 
 export interface HeaderProps {
   siteName?: string | null
+  logoUrl?: string | null
   navLinks?: HeaderNavLink[] | null
   topHeaderLinks?: HeaderButtonLink[] | null
 }
 
-export function Header({ siteName, navLinks, topHeaderLinks }: HeaderProps) {
+export function Header({ siteName, logoUrl, navLinks, topHeaderLinks }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false)
   const links = navLinks ?? []
   const buttons = (topHeaderLinks ?? []).slice(0, 2)
   const brandName = siteName?.trim()
+  const logo = logoUrl?.trim()
   const hasMobileContent = links.length > 0 || buttons.length > 0
 
   return (
     <header className="sticky top-0 z-40 h-14 border-b border-border bg-card shadow-sm lg:h-16">
       <div className="container-app flex h-full items-center justify-between">
-        {brandName ? (
+        {logo ? (
+          <Link href="/" className="inline-flex items-center">
+            <Image
+              src={logo}
+              alt={brandName || 'Site Logo'}
+              width={120}
+              height={32}
+              className="h-8 w-auto object-contain"
+              priority
+            />
+          </Link>
+        ) : brandName ? (
           <Link href="/" className="text-[20px] font-bold tracking-tight text-ink">
             {brandName}
             <span className="text-accent">.</span>

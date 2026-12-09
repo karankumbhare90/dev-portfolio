@@ -1,4 +1,5 @@
 import React from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
 import {
   ArrowRight,
@@ -67,6 +68,7 @@ export interface FooterColumn {
 
 export interface FooterProps {
   siteName?: string | null
+  logoUrl?: string | null
   description?: string | null
   copyrightText?: string | null
   columns?: FooterColumn[] | null
@@ -80,6 +82,7 @@ export interface FooterProps {
 
 export function Footer({
   siteName,
+  logoUrl,
   description,
   copyrightText,
   columns,
@@ -91,6 +94,7 @@ export function Footer({
   email,
 }: FooterProps) {
   const brandName = siteName?.trim()
+  const logo = logoUrl?.trim()
   const desc = description?.trim()
   const copy = copyrightText?.trim()
   const contactEmail = email?.trim()
@@ -103,15 +107,27 @@ export function Footer({
   return (
     <footer className="border-t border-border bg-card">
       <div className="container-app py-8 md:py-12">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
-          <div>
-            {brandName && (
-              <Link href="/" className="text-[20px] font-bold tracking-tight text-ink">
-                {brandName}
-                <span className="text-accent">.</span>
+        <div className="grid grid-cols-1 xs:grid-cols-2 gap-8 lg:grid-cols-4">
+          <div className="xs:col-span-2 md:col-span-1">
+            {logo ? (
+              <Link href="/" className="inline-flex items-center">
+                <Image
+                  src={logo}
+                  alt={brandName || 'Footer Logo'}
+                  width={120}
+                  height={32}
+                  className="h-8 w-auto object-contain"
+                />
               </Link>
+            ) : (
+              brandName && (
+                <Link href="/" className="text-[20px] font-bold tracking-tight text-ink">
+                  {brandName}
+                  <span className="text-accent">.</span>
+                </Link>
+              )
             )}
-            {desc && <p className="mt-3 max-w-[280px] text-[14px] leading-[22px] text-muted">{desc}</p>}
+            {desc && <p className="mt-3 w-full text-[14px] leading-[22px] text-muted">{desc}</p>}
             {socialLinks && socialLinks.length > 0 && (
               <div className="mt-4 flex items-center gap-3">
                 {socialLinks.map((item) => {
@@ -160,7 +176,7 @@ export function Footer({
             ))}
 
           {hasContactInfo && (
-            <div>
+            <div className="xs:col-span-2 md:col-span-1">
               <h6 className="text-[12px] font-semibold uppercase tracking-[0.06em] text-muted">
                 Contact
               </h6>

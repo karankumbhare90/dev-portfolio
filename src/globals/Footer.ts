@@ -1,4 +1,5 @@
 import type { GlobalConfig } from 'payload'
+import { revalidateTag } from 'next/cache'
 import { multiUrlPicker } from '@/fields/multiUrlPicker'
 
 export const Footer: GlobalConfig = {
@@ -9,6 +10,17 @@ export const Footer: GlobalConfig = {
   },
   access: {
     read: () => true,
+  },
+  hooks: {
+    afterChange: [
+      () => {
+        try {
+          revalidateTag('footer')
+        } catch {
+          // Ignore outside Next.js request/cache context
+        }
+      },
+    ],
   },
   fields: [
     {
