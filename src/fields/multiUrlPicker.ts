@@ -50,6 +50,8 @@ export const LUCIDE_ICON_OPTIONS = [
   { label: 'Workflow (Automation / CI)', value: 'Workflow' },
   { label: 'Rocket (Deploy / Vercel / Netlify)', value: 'Rocket' },
   { label: 'Lock (Auth / Security)', value: 'Lock' },
+  { label: 'Store (Shopify / Commerce)', value: 'Store' },
+  { label: 'Accessibility (A11y / UI)', value: 'Accessibility' },
 ]
 
 export interface MultiUrlPickerOptions {

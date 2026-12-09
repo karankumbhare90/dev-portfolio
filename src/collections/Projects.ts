@@ -9,6 +9,7 @@ import {
 import { HeroBanner } from '@/blocks/HeroBanner'
 import { StatsCounters } from '@/blocks/StatsCounters'
 import { TextWithImage } from '@/blocks/TextWithImage'
+import { ServicesGrid } from '@/blocks/ServicesGrid'
 
 export const Projects: CollectionConfig = {
   slug: 'projects',
@@ -134,7 +135,7 @@ export const Projects: CollectionConfig = {
               name: 'blocks',
               label: 'Block list',
               type: 'blocks',
-              blocks: [HeroBanner, StatsCounters, TextWithImage],
+              blocks: [HeroBanner, StatsCounters, TextWithImage, ServicesGrid],
             },
           ],
         },

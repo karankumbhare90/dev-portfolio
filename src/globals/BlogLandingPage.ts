@@ -9,6 +9,7 @@ import {
 import { HeroBanner } from '@/blocks/HeroBanner'
 import { StatsCounters } from '@/blocks/StatsCounters'
 import { TextWithImage } from '@/blocks/TextWithImage'
+import { ServicesGrid } from '@/blocks/ServicesGrid'
 
 export const BlogLandingPage: GlobalConfig = {
   slug: 'blog-landing-page',
@@ -32,7 +33,7 @@ export const BlogLandingPage: GlobalConfig = {
               name: 'blocks',
               label: 'Block list',
               type: 'blocks',
-              blocks: [HeroBanner, StatsCounters, TextWithImage],
+              blocks: [HeroBanner, StatsCounters, TextWithImage, ServicesGrid],
             },
           ],
         },
