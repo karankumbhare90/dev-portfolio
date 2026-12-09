@@ -35,8 +35,21 @@ export const LUCIDE_ICON_OPTIONS = [
   { label: 'Layout (UI / Frontend)', value: 'Layout' },
   { label: 'Cloud (Vercel / Netlify)', value: 'Cloud' },
   { label: 'Wrench (Tools)', value: 'Wrench' },
-  { label: 'Sparkles (AI)', value: 'Sparkles' },
-  { label: 'Blocks (CMS)', value: 'Blocks' },
+  { label: 'Sparkles (AI / Antigravity)', value: 'Sparkles' },
+  { label: 'Blocks (CMS / Payload)', value: 'Blocks' },
+  { label: 'Send (Postman / API)', value: 'Send' },
+  { label: 'Code (VS Code / IDE)', value: 'Code' },
+  { label: 'HardDrive (Postgres / SQL)', value: 'HardDrive' },
+  { label: 'Leaf (MongoDB)', value: 'Leaf' },
+  { label: 'Box (Docker / Container)', value: 'Box' },
+  { label: 'Figma (Design)', value: 'Figma' },
+  { label: 'Compass (Bootstrap / CSS)', value: 'Compass' },
+  { label: 'FlaskConical (Testing / Vitest)', value: 'FlaskConical' },
+  { label: 'Network (GraphQL / REST)', value: 'Network' },
+  { label: 'Settings (Config / CI)', value: 'Settings' },
+  { label: 'Workflow (Automation / CI)', value: 'Workflow' },
+  { label: 'Rocket (Deploy / Vercel / Netlify)', value: 'Rocket' },
+  { label: 'Lock (Auth / Security)', value: 'Lock' },
 ]
 
 export interface MultiUrlPickerOptions {

@@ -281,6 +281,19 @@ export interface Page {
                     | 'Wrench'
                     | 'Sparkles'
                     | 'Blocks'
+                    | 'Send'
+                    | 'Code'
+                    | 'HardDrive'
+                    | 'Leaf'
+                    | 'Box'
+                    | 'Figma'
+                    | 'Compass'
+                    | 'FlaskConical'
+                    | 'Network'
+                    | 'Settings'
+                    | 'Workflow'
+                    | 'Rocket'
+                    | 'Lock'
                   )
                 | null;
               buttonIconPosition?: ('left' | 'right') | null;
@@ -332,6 +345,19 @@ export interface Page {
                     | 'Wrench'
                     | 'Sparkles'
                     | 'Blocks'
+                    | 'Send'
+                    | 'Code'
+                    | 'HardDrive'
+                    | 'Leaf'
+                    | 'Box'
+                    | 'Figma'
+                    | 'Compass'
+                    | 'FlaskConical'
+                    | 'Network'
+                    | 'Settings'
+                    | 'Workflow'
+                    | 'Rocket'
+                    | 'Lock'
                   )
                 | null;
               id?: string | null;
@@ -476,6 +502,19 @@ export interface BlogPost {
                     | 'Wrench'
                     | 'Sparkles'
                     | 'Blocks'
+                    | 'Send'
+                    | 'Code'
+                    | 'HardDrive'
+                    | 'Leaf'
+                    | 'Box'
+                    | 'Figma'
+                    | 'Compass'
+                    | 'FlaskConical'
+                    | 'Network'
+                    | 'Settings'
+                    | 'Workflow'
+                    | 'Rocket'
+                    | 'Lock'
                   )
                 | null;
               buttonIconPosition?: ('left' | 'right') | null;
@@ -527,6 +566,19 @@ export interface BlogPost {
                     | 'Wrench'
                     | 'Sparkles'
                     | 'Blocks'
+                    | 'Send'
+                    | 'Code'
+                    | 'HardDrive'
+                    | 'Leaf'
+                    | 'Box'
+                    | 'Figma'
+                    | 'Compass'
+                    | 'FlaskConical'
+                    | 'Network'
+                    | 'Settings'
+                    | 'Workflow'
+                    | 'Rocket'
+                    | 'Lock'
                   )
                 | null;
               id?: string | null;
@@ -674,6 +726,19 @@ export interface Project {
                     | 'Wrench'
                     | 'Sparkles'
                     | 'Blocks'
+                    | 'Send'
+                    | 'Code'
+                    | 'HardDrive'
+                    | 'Leaf'
+                    | 'Box'
+                    | 'Figma'
+                    | 'Compass'
+                    | 'FlaskConical'
+                    | 'Network'
+                    | 'Settings'
+                    | 'Workflow'
+                    | 'Rocket'
+                    | 'Lock'
                   )
                 | null;
               buttonIconPosition?: ('left' | 'right') | null;
@@ -725,6 +790,19 @@ export interface Project {
                     | 'Wrench'
                     | 'Sparkles'
                     | 'Blocks'
+                    | 'Send'
+                    | 'Code'
+                    | 'HardDrive'
+                    | 'Leaf'
+                    | 'Box'
+                    | 'Figma'
+                    | 'Compass'
+                    | 'FlaskConical'
+                    | 'Network'
+                    | 'Settings'
+                    | 'Workflow'
+                    | 'Rocket'
+                    | 'Lock'
                   )
                 | null;
               id?: string | null;
@@ -1329,6 +1407,19 @@ export interface Navigation {
               | 'Wrench'
               | 'Sparkles'
               | 'Blocks'
+              | 'Send'
+              | 'Code'
+              | 'HardDrive'
+              | 'Leaf'
+              | 'Box'
+              | 'Figma'
+              | 'Compass'
+              | 'FlaskConical'
+              | 'Network'
+              | 'Settings'
+              | 'Workflow'
+              | 'Rocket'
+              | 'Lock'
             )
           | null;
         buttonIconPosition?: ('left' | 'right') | null;
@@ -1377,6 +1468,19 @@ export interface Navigation {
               | 'Wrench'
               | 'Sparkles'
               | 'Blocks'
+              | 'Send'
+              | 'Code'
+              | 'HardDrive'
+              | 'Leaf'
+              | 'Box'
+              | 'Figma'
+              | 'Compass'
+              | 'FlaskConical'
+              | 'Network'
+              | 'Settings'
+              | 'Workflow'
+              | 'Rocket'
+              | 'Lock'
             )
           | null;
         linkType?: ('internal' | 'external') | null;
@@ -1573,6 +1677,19 @@ export interface HomePage {
                     | 'Wrench'
                     | 'Sparkles'
                     | 'Blocks'
+                    | 'Send'
+                    | 'Code'
+                    | 'HardDrive'
+                    | 'Leaf'
+                    | 'Box'
+                    | 'Figma'
+                    | 'Compass'
+                    | 'FlaskConical'
+                    | 'Network'
+                    | 'Settings'
+                    | 'Workflow'
+                    | 'Rocket'
+                    | 'Lock'
                   )
                 | null;
               buttonIconPosition?: ('left' | 'right') | null;
@@ -1624,6 +1741,19 @@ export interface HomePage {
                     | 'Wrench'
                     | 'Sparkles'
                     | 'Blocks'
+                    | 'Send'
+                    | 'Code'
+                    | 'HardDrive'
+                    | 'Leaf'
+                    | 'Box'
+                    | 'Figma'
+                    | 'Compass'
+                    | 'FlaskConical'
+                    | 'Network'
+                    | 'Settings'
+                    | 'Workflow'
+                    | 'Rocket'
+                    | 'Lock'
                   )
                 | null;
               id?: string | null;
@@ -1748,6 +1878,19 @@ export interface BlogLandingPage {
                     | 'Wrench'
                     | 'Sparkles'
                     | 'Blocks'
+                    | 'Send'
+                    | 'Code'
+                    | 'HardDrive'
+                    | 'Leaf'
+                    | 'Box'
+                    | 'Figma'
+                    | 'Compass'
+                    | 'FlaskConical'
+                    | 'Network'
+                    | 'Settings'
+                    | 'Workflow'
+                    | 'Rocket'
+                    | 'Lock'
                   )
                 | null;
               buttonIconPosition?: ('left' | 'right') | null;
@@ -1799,6 +1942,19 @@ export interface BlogLandingPage {
                     | 'Wrench'
                     | 'Sparkles'
                     | 'Blocks'
+                    | 'Send'
+                    | 'Code'
+                    | 'HardDrive'
+                    | 'Leaf'
+                    | 'Box'
+                    | 'Figma'
+                    | 'Compass'
+                    | 'FlaskConical'
+                    | 'Network'
+                    | 'Settings'
+                    | 'Workflow'
+                    | 'Rocket'
+                    | 'Lock'
                   )
                 | null;
               id?: string | null;
@@ -1923,6 +2079,19 @@ export interface ProjectListingPage {
                     | 'Wrench'
                     | 'Sparkles'
                     | 'Blocks'
+                    | 'Send'
+                    | 'Code'
+                    | 'HardDrive'
+                    | 'Leaf'
+                    | 'Box'
+                    | 'Figma'
+                    | 'Compass'
+                    | 'FlaskConical'
+                    | 'Network'
+                    | 'Settings'
+                    | 'Workflow'
+                    | 'Rocket'
+                    | 'Lock'
                   )
                 | null;
               buttonIconPosition?: ('left' | 'right') | null;
@@ -1974,6 +2143,19 @@ export interface ProjectListingPage {
                     | 'Wrench'
                     | 'Sparkles'
                     | 'Blocks'
+                    | 'Send'
+                    | 'Code'
+                    | 'HardDrive'
+                    | 'Leaf'
+                    | 'Box'
+                    | 'Figma'
+                    | 'Compass'
+                    | 'FlaskConical'
+                    | 'Network'
+                    | 'Settings'
+                    | 'Workflow'
+                    | 'Rocket'
+                    | 'Lock'
                   )
                 | null;
               id?: string | null;
