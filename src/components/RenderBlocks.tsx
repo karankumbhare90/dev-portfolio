@@ -1,6 +1,7 @@
 import React from 'react'
 import { HeroBannerBlock, type HeroButtonItem, type HeroTechItem } from '@/components/blocks/HeroBannerBlock'
 import { StatsCountersBlock, type StatsCardItem } from '@/components/blocks/StatsCountersBlock'
+import { TextWithImageBlock } from '@/components/blocks/TextWithImageBlock'
 
 interface LexicalNode {
   text?: string
@@ -25,6 +26,29 @@ function extractPlainText(richText: unknown): string | null {
   return text || null
 }
 
+function extractListItems(richText: unknown): string[] {
+  if (!richText || typeof richText !== 'object') return []
+  const root = (richText as { root?: LexicalNode & { type?: string } }).root
+  if (!root?.children) return []
+
+  const items: string[] = []
+  const walk = (nodes: (LexicalNode & { type?: string })[]) => {
+    for (const node of nodes) {
+      if (node.type === 'listitem' && Array.isArray(node.children)) {
+        const text = node.children
+          .map((c) => (typeof c.text === 'string' ? c.text : ''))
+          .join('')
+          .trim()
+        if (text) items.push(text)
+      } else if (Array.isArray(node.children)) {
+        walk(node.children)
+      }
+    }
+  }
+  walk(root.children)
+  return items
+}
+
 export interface PageBlock {
   id?: string | null
   blockType: string
@@ -41,6 +65,8 @@ export interface PageBlock {
   subheading?: string | null
   content?: unknown
   cards?: StatsCardItem[] | null
+  image?: { url?: string | null; alt?: string | null } | number | null
+  imagePosition?: 'left' | 'right' | null
 }
 
 export function RenderBlocks({ blocks }: { blocks?: PageBlock[] | null }) {
@@ -81,6 +107,28 @@ export function RenderBlocks({ blocks }: { blocks?: PageBlock[] | null }) {
               }
               contentText={extractPlainText(block.content)}
               cards={block.cards}
+            />
+          )
+        }
+        if (block.blockType === 'textWithImage') {
+          const imgObj =
+            typeof block.image === 'object' && block.image !== null ? block.image : null
+          return (
+            <TextWithImageBlock
+              key={key}
+              imageUrl={imgObj?.url}
+              imageAlt={imgObj?.alt}
+              imagePosition={block.imagePosition}
+              subheading={block.subheading}
+              heading={block.heading}
+              headingSize={block.headingSize}
+              description={
+                typeof block.description === 'string'
+                  ? block.description
+                  : extractPlainText(block.description)
+              }
+              checklistItems={extractListItems(block.content)}
+              buttons={block.buttons}
             />
           )
         }

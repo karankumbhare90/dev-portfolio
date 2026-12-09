@@ -8,6 +8,7 @@ import {
 } from '@/fields/pageTabs'
 import { HeroBanner } from '@/blocks/HeroBanner'
 import { StatsCounters } from '@/blocks/StatsCounters'
+import { TextWithImage } from '@/blocks/TextWithImage'
 
 export const Pages: CollectionConfig = {
   slug: 'pages',
@@ -55,7 +56,7 @@ export const Pages: CollectionConfig = {
               name: 'blocks',
               label: 'Block list',
               type: 'blocks',
-              blocks: [HeroBanner, StatsCounters],
+              blocks: [HeroBanner, StatsCounters, TextWithImage],
             },
           ],
         },

@@ -89,6 +89,7 @@ export function multiUrlPicker(
       : []),
     {
       name: 'linkType',
+      dbName: 'lt',
       label: 'Link Type',
       type: 'radio',
       defaultValue: 'internal',
