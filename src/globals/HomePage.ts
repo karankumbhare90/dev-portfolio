@@ -7,6 +7,7 @@ import {
   seoTab,
 } from '@/fields/pageTabs'
 import { HeroBanner } from '@/blocks/HeroBanner'
+import { StatsCounters } from '@/blocks/StatsCounters'
 
 export const HomePage: GlobalConfig = {
   slug: 'home-page',
@@ -40,7 +41,7 @@ export const HomePage: GlobalConfig = {
               name: 'blocks',
               label: 'Block list',
               type: 'blocks',
-              blocks: [HeroBanner],
+              blocks: [HeroBanner, StatsCounters],
             },
           ],
         },

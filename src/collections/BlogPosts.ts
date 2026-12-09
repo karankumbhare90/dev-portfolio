@@ -7,6 +7,7 @@ import {
   seoTab,
 } from '@/fields/pageTabs'
 import { HeroBanner } from '@/blocks/HeroBanner'
+import { StatsCounters } from '@/blocks/StatsCounters'
 
 export const BlogPosts: CollectionConfig = {
   slug: 'blog-posts',
@@ -69,7 +70,7 @@ export const BlogPosts: CollectionConfig = {
               name: 'blocks',
               label: 'Block list',
               type: 'blocks',
-              blocks: [HeroBanner],
+              blocks: [HeroBanner, StatsCounters],
             },
           ],
         },
