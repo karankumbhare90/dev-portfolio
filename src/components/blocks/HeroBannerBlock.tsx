@@ -231,19 +231,32 @@ export function HeroBannerBlock({
         </div>
 
         {validTechs.length > 0 && (
-          <div className="mt-10 flex flex-wrap items-center gap-2.5 border-t border-border pt-6">
-            {validTechs.map((tech) => {
-              const IconComp = tech.techIcon ? ICON_MAP[tech.techIcon] : undefined
-              return (
-                <span
-                  key={tech.techName}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 font-mono text-[13px] font-medium text-ink"
-                >
-                  {IconComp && <IconComp size={14} strokeWidth={1.8} aria-hidden="true" />}
-                  {tech.techName}
-                </span>
-              )
-            })}
+          <div className="relative mt-10 overflow-hidden border-t border-border pt-6">
+            <div
+              className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-card to-transparent"
+              aria-hidden="true"
+            />
+            <div
+              className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-card to-transparent"
+              aria-hidden="true"
+            />
+            <div
+              className="animate-marquee gap-2.5"
+              style={{ animationDuration: `${Math.max(16, validTechs.length * 3.5)}s` }}
+            >
+              {[...validTechs, ...validTechs].map((tech, idx) => {
+                const IconComp = tech.techIcon ? ICON_MAP[tech.techIcon] : undefined
+                return (
+                  <span
+                    key={`${tech.techName}-${idx}`}
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 font-mono text-[13px] font-medium text-ink"
+                  >
+                    {IconComp && <IconComp size={14} strokeWidth={1.8} aria-hidden="true" />}
+                    {tech.techName}
+                  </span>
+                )
+              })}
+            </div>
           </div>
         )}
       </div>
