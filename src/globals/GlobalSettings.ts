@@ -1,4 +1,5 @@
 import type { GlobalConfig } from 'payload'
+import { revalidateTag } from 'next/cache'
 
 export const GlobalSettings: GlobalConfig = {
   slug: 'global-settings',
@@ -8,6 +9,17 @@ export const GlobalSettings: GlobalConfig = {
   },
   access: {
     read: () => true,
+  },
+  hooks: {
+    afterChange: [
+      () => {
+        try {
+          revalidateTag('global-settings')
+        } catch {
+          // Ignore outside Next.js request/cache context
+        }
+      },
+    ],
   },
   fields: [
     {

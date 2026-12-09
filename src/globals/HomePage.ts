@@ -1,4 +1,5 @@
 import type { GlobalConfig } from 'payload'
+import { revalidateTag } from 'next/cache'
 import {
   listingContentTab,
   navigationTab,
@@ -15,6 +16,17 @@ export const HomePage: GlobalConfig = {
   },
   access: {
     read: () => true,
+  },
+  hooks: {
+    afterChange: [
+      () => {
+        try {
+          revalidateTag('home-page')
+        } catch {
+          // Ignore outside Next.js request/cache context (e.g. unit tests / CLI)
+        }
+      },
+    ],
   },
   fields: [
     {
