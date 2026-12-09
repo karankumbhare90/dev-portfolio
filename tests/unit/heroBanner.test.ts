@@ -81,4 +81,19 @@ describe('HeroBanner block & component', () => {
     expect(html).toContain('View Projects')
     expect(html).toContain('hover:bg-navy-50')
   })
+
+  it('renders technologies marquee with edge gradients and dynamic animationDuration', () => {
+    const html = renderToStaticMarkup(
+      React.createElement(HeroBannerBlock, {
+        heading: 'Test',
+        technologies: [
+          { techName: 'React', techIcon: 'Atom' },
+          { techName: 'Next.js', techIcon: 'Triangle' },
+        ],
+      }),
+    )
+    expect(html).toContain('animate-marquee')
+    expect(html).toContain('from-card to-transparent')
+    expect(html).toContain('animation-duration:16s')
+  })
 })
