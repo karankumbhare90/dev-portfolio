@@ -295,6 +295,8 @@ export interface Page {
                         | 'Workflow'
                         | 'Rocket'
                         | 'Lock'
+                        | 'Store'
+                        | 'Accessibility'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -359,6 +361,8 @@ export interface Page {
                         | 'Workflow'
                         | 'Rocket'
                         | 'Lock'
+                        | 'Store'
+                        | 'Accessibility'
                       )
                     | null;
                   id?: string | null;
@@ -497,6 +501,8 @@ export interface Page {
                         | 'Workflow'
                         | 'Rocket'
                         | 'Lock'
+                        | 'Store'
+                        | 'Accessibility'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -507,6 +513,104 @@ export interface Page {
             id?: string | null;
             blockName?: string | null;
             blockType: 'textWithImage';
+          }
+        | {
+            subheading?: string | null;
+            heading?: string | null;
+            headingSize?: ('h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+            description?: string | null;
+            cards?:
+              | {
+                  icon?:
+                    | (
+                        | 'Github'
+                        | 'Linkedin'
+                        | 'Code2'
+                        | 'Globe'
+                        | 'Mail'
+                        | 'Phone'
+                        | 'MapPin'
+                        | 'ExternalLink'
+                        | 'ArrowRight'
+                        | 'FileText'
+                        | 'Briefcase'
+                        | 'Folder'
+                        | 'Layers'
+                        | 'Terminal'
+                        | 'Cpu'
+                        | 'Zap'
+                        | 'Shield'
+                        | 'Twitter'
+                        | 'Youtube'
+                        | 'Instagram'
+                        | 'Atom'
+                        | 'Triangle'
+                        | 'Wind'
+                        | 'Braces'
+                        | 'FileCode'
+                        | 'Database'
+                        | 'Server'
+                        | 'ShoppingBag'
+                        | 'GitBranch'
+                        | 'Package'
+                        | 'Palette'
+                        | 'Layout'
+                        | 'Cloud'
+                        | 'Wrench'
+                        | 'Sparkles'
+                        | 'Blocks'
+                        | 'Send'
+                        | 'Code'
+                        | 'HardDrive'
+                        | 'Leaf'
+                        | 'Box'
+                        | 'Figma'
+                        | 'Compass'
+                        | 'FlaskConical'
+                        | 'Network'
+                        | 'Settings'
+                        | 'Workflow'
+                        | 'Rocket'
+                        | 'Lock'
+                        | 'Store'
+                        | 'Accessibility'
+                      )
+                    | null;
+                  heading: string;
+                  description?: string | null;
+                  link?:
+                    | {
+                        label: string;
+                        linkType?: ('internal' | 'external') | null;
+                        internalLink?:
+                          | ({
+                              relationTo: 'pages';
+                              value: number | Page;
+                            } | null)
+                          | ({
+                              relationTo: 'blog-posts';
+                              value: number | BlogPost;
+                            } | null)
+                          | ({
+                              relationTo: 'projects';
+                              value: number | Project;
+                            } | null)
+                          | ({
+                              relationTo: 'media';
+                              value: number | Media;
+                            } | null);
+                        link?: string | null;
+                        linkTitle?: string | null;
+                        openInNewTab?: boolean | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'servicesGrid';
           }
       )[]
     | null;
@@ -658,6 +762,8 @@ export interface BlogPost {
                         | 'Workflow'
                         | 'Rocket'
                         | 'Lock'
+                        | 'Store'
+                        | 'Accessibility'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -722,6 +828,8 @@ export interface BlogPost {
                         | 'Workflow'
                         | 'Rocket'
                         | 'Lock'
+                        | 'Store'
+                        | 'Accessibility'
                       )
                     | null;
                   id?: string | null;
@@ -860,6 +968,8 @@ export interface BlogPost {
                         | 'Workflow'
                         | 'Rocket'
                         | 'Lock'
+                        | 'Store'
+                        | 'Accessibility'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -870,6 +980,104 @@ export interface BlogPost {
             id?: string | null;
             blockName?: string | null;
             blockType: 'textWithImage';
+          }
+        | {
+            subheading?: string | null;
+            heading?: string | null;
+            headingSize?: ('h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+            description?: string | null;
+            cards?:
+              | {
+                  icon?:
+                    | (
+                        | 'Github'
+                        | 'Linkedin'
+                        | 'Code2'
+                        | 'Globe'
+                        | 'Mail'
+                        | 'Phone'
+                        | 'MapPin'
+                        | 'ExternalLink'
+                        | 'ArrowRight'
+                        | 'FileText'
+                        | 'Briefcase'
+                        | 'Folder'
+                        | 'Layers'
+                        | 'Terminal'
+                        | 'Cpu'
+                        | 'Zap'
+                        | 'Shield'
+                        | 'Twitter'
+                        | 'Youtube'
+                        | 'Instagram'
+                        | 'Atom'
+                        | 'Triangle'
+                        | 'Wind'
+                        | 'Braces'
+                        | 'FileCode'
+                        | 'Database'
+                        | 'Server'
+                        | 'ShoppingBag'
+                        | 'GitBranch'
+                        | 'Package'
+                        | 'Palette'
+                        | 'Layout'
+                        | 'Cloud'
+                        | 'Wrench'
+                        | 'Sparkles'
+                        | 'Blocks'
+                        | 'Send'
+                        | 'Code'
+                        | 'HardDrive'
+                        | 'Leaf'
+                        | 'Box'
+                        | 'Figma'
+                        | 'Compass'
+                        | 'FlaskConical'
+                        | 'Network'
+                        | 'Settings'
+                        | 'Workflow'
+                        | 'Rocket'
+                        | 'Lock'
+                        | 'Store'
+                        | 'Accessibility'
+                      )
+                    | null;
+                  heading: string;
+                  description?: string | null;
+                  link?:
+                    | {
+                        label: string;
+                        linkType?: ('internal' | 'external') | null;
+                        internalLink?:
+                          | ({
+                              relationTo: 'pages';
+                              value: number | Page;
+                            } | null)
+                          | ({
+                              relationTo: 'blog-posts';
+                              value: number | BlogPost;
+                            } | null)
+                          | ({
+                              relationTo: 'projects';
+                              value: number | Project;
+                            } | null)
+                          | ({
+                              relationTo: 'media';
+                              value: number | Media;
+                            } | null);
+                        link?: string | null;
+                        linkTitle?: string | null;
+                        openInNewTab?: boolean | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'servicesGrid';
           }
       )[]
     | null;
@@ -1024,6 +1232,8 @@ export interface Project {
                         | 'Workflow'
                         | 'Rocket'
                         | 'Lock'
+                        | 'Store'
+                        | 'Accessibility'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -1088,6 +1298,8 @@ export interface Project {
                         | 'Workflow'
                         | 'Rocket'
                         | 'Lock'
+                        | 'Store'
+                        | 'Accessibility'
                       )
                     | null;
                   id?: string | null;
@@ -1226,6 +1438,8 @@ export interface Project {
                         | 'Workflow'
                         | 'Rocket'
                         | 'Lock'
+                        | 'Store'
+                        | 'Accessibility'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -1236,6 +1450,104 @@ export interface Project {
             id?: string | null;
             blockName?: string | null;
             blockType: 'textWithImage';
+          }
+        | {
+            subheading?: string | null;
+            heading?: string | null;
+            headingSize?: ('h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+            description?: string | null;
+            cards?:
+              | {
+                  icon?:
+                    | (
+                        | 'Github'
+                        | 'Linkedin'
+                        | 'Code2'
+                        | 'Globe'
+                        | 'Mail'
+                        | 'Phone'
+                        | 'MapPin'
+                        | 'ExternalLink'
+                        | 'ArrowRight'
+                        | 'FileText'
+                        | 'Briefcase'
+                        | 'Folder'
+                        | 'Layers'
+                        | 'Terminal'
+                        | 'Cpu'
+                        | 'Zap'
+                        | 'Shield'
+                        | 'Twitter'
+                        | 'Youtube'
+                        | 'Instagram'
+                        | 'Atom'
+                        | 'Triangle'
+                        | 'Wind'
+                        | 'Braces'
+                        | 'FileCode'
+                        | 'Database'
+                        | 'Server'
+                        | 'ShoppingBag'
+                        | 'GitBranch'
+                        | 'Package'
+                        | 'Palette'
+                        | 'Layout'
+                        | 'Cloud'
+                        | 'Wrench'
+                        | 'Sparkles'
+                        | 'Blocks'
+                        | 'Send'
+                        | 'Code'
+                        | 'HardDrive'
+                        | 'Leaf'
+                        | 'Box'
+                        | 'Figma'
+                        | 'Compass'
+                        | 'FlaskConical'
+                        | 'Network'
+                        | 'Settings'
+                        | 'Workflow'
+                        | 'Rocket'
+                        | 'Lock'
+                        | 'Store'
+                        | 'Accessibility'
+                      )
+                    | null;
+                  heading: string;
+                  description?: string | null;
+                  link?:
+                    | {
+                        label: string;
+                        linkType?: ('internal' | 'external') | null;
+                        internalLink?:
+                          | ({
+                              relationTo: 'pages';
+                              value: number | Page;
+                            } | null)
+                          | ({
+                              relationTo: 'blog-posts';
+                              value: number | BlogPost;
+                            } | null)
+                          | ({
+                              relationTo: 'projects';
+                              value: number | Project;
+                            } | null)
+                          | ({
+                              relationTo: 'media';
+                              value: number | Media;
+                            } | null);
+                        link?: string | null;
+                        linkTitle?: string | null;
+                        openInNewTab?: boolean | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'servicesGrid';
           }
       )[]
     | null;
@@ -1484,6 +1796,35 @@ export interface PagesSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        servicesGrid?:
+          | T
+          | {
+              subheading?: T;
+              heading?: T;
+              headingSize?: T;
+              description?: T;
+              cards?:
+                | T
+                | {
+                    icon?: T;
+                    heading?: T;
+                    description?: T;
+                    link?:
+                      | T
+                      | {
+                          label?: T;
+                          linkType?: T;
+                          internalLink?: T;
+                          link?: T;
+                          linkTitle?: T;
+                          openInNewTab?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
       };
   navigationTitle?: T;
   hideFromAllNavigation?: T;
@@ -1600,6 +1941,35 @@ export interface BlogPostsSelect<T extends boolean = true> {
                     buttonIcon?: T;
                     buttonIconPosition?: T;
                     openInNewTab?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        servicesGrid?:
+          | T
+          | {
+              subheading?: T;
+              heading?: T;
+              headingSize?: T;
+              description?: T;
+              cards?:
+                | T
+                | {
+                    icon?: T;
+                    heading?: T;
+                    description?: T;
+                    link?:
+                      | T
+                      | {
+                          label?: T;
+                          linkType?: T;
+                          internalLink?: T;
+                          link?: T;
+                          linkTitle?: T;
+                          openInNewTab?: T;
+                          id?: T;
+                        };
                     id?: T;
                   };
               id?: T;
@@ -1740,6 +2110,35 @@ export interface ProjectsSelect<T extends boolean = true> {
                     buttonIcon?: T;
                     buttonIconPosition?: T;
                     openInNewTab?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        servicesGrid?:
+          | T
+          | {
+              subheading?: T;
+              heading?: T;
+              headingSize?: T;
+              description?: T;
+              cards?:
+                | T
+                | {
+                    icon?: T;
+                    heading?: T;
+                    description?: T;
+                    link?:
+                      | T
+                      | {
+                          label?: T;
+                          linkType?: T;
+                          internalLink?: T;
+                          link?: T;
+                          linkTitle?: T;
+                          openInNewTab?: T;
+                          id?: T;
+                        };
                     id?: T;
                   };
               id?: T;
@@ -1984,6 +2383,8 @@ export interface Navigation {
               | 'Workflow'
               | 'Rocket'
               | 'Lock'
+              | 'Store'
+              | 'Accessibility'
             )
           | null;
         buttonIconPosition?: ('left' | 'right') | null;
@@ -2045,6 +2446,8 @@ export interface Navigation {
               | 'Workflow'
               | 'Rocket'
               | 'Lock'
+              | 'Store'
+              | 'Accessibility'
             )
           | null;
         linkType?: ('internal' | 'external') | null;
@@ -2255,6 +2658,8 @@ export interface HomePage {
                         | 'Workflow'
                         | 'Rocket'
                         | 'Lock'
+                        | 'Store'
+                        | 'Accessibility'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -2319,6 +2724,8 @@ export interface HomePage {
                         | 'Workflow'
                         | 'Rocket'
                         | 'Lock'
+                        | 'Store'
+                        | 'Accessibility'
                       )
                     | null;
                   id?: string | null;
@@ -2457,6 +2864,8 @@ export interface HomePage {
                         | 'Workflow'
                         | 'Rocket'
                         | 'Lock'
+                        | 'Store'
+                        | 'Accessibility'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -2467,6 +2876,104 @@ export interface HomePage {
             id?: string | null;
             blockName?: string | null;
             blockType: 'textWithImage';
+          }
+        | {
+            subheading?: string | null;
+            heading?: string | null;
+            headingSize?: ('h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+            description?: string | null;
+            cards?:
+              | {
+                  icon?:
+                    | (
+                        | 'Github'
+                        | 'Linkedin'
+                        | 'Code2'
+                        | 'Globe'
+                        | 'Mail'
+                        | 'Phone'
+                        | 'MapPin'
+                        | 'ExternalLink'
+                        | 'ArrowRight'
+                        | 'FileText'
+                        | 'Briefcase'
+                        | 'Folder'
+                        | 'Layers'
+                        | 'Terminal'
+                        | 'Cpu'
+                        | 'Zap'
+                        | 'Shield'
+                        | 'Twitter'
+                        | 'Youtube'
+                        | 'Instagram'
+                        | 'Atom'
+                        | 'Triangle'
+                        | 'Wind'
+                        | 'Braces'
+                        | 'FileCode'
+                        | 'Database'
+                        | 'Server'
+                        | 'ShoppingBag'
+                        | 'GitBranch'
+                        | 'Package'
+                        | 'Palette'
+                        | 'Layout'
+                        | 'Cloud'
+                        | 'Wrench'
+                        | 'Sparkles'
+                        | 'Blocks'
+                        | 'Send'
+                        | 'Code'
+                        | 'HardDrive'
+                        | 'Leaf'
+                        | 'Box'
+                        | 'Figma'
+                        | 'Compass'
+                        | 'FlaskConical'
+                        | 'Network'
+                        | 'Settings'
+                        | 'Workflow'
+                        | 'Rocket'
+                        | 'Lock'
+                        | 'Store'
+                        | 'Accessibility'
+                      )
+                    | null;
+                  heading: string;
+                  description?: string | null;
+                  link?:
+                    | {
+                        label: string;
+                        linkType?: ('internal' | 'external') | null;
+                        internalLink?:
+                          | ({
+                              relationTo: 'pages';
+                              value: number | Page;
+                            } | null)
+                          | ({
+                              relationTo: 'blog-posts';
+                              value: number | BlogPost;
+                            } | null)
+                          | ({
+                              relationTo: 'projects';
+                              value: number | Project;
+                            } | null)
+                          | ({
+                              relationTo: 'media';
+                              value: number | Media;
+                            } | null);
+                        link?: string | null;
+                        linkTitle?: string | null;
+                        openInNewTab?: boolean | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'servicesGrid';
           }
       )[]
     | null;
@@ -2598,6 +3105,8 @@ export interface BlogLandingPage {
                         | 'Workflow'
                         | 'Rocket'
                         | 'Lock'
+                        | 'Store'
+                        | 'Accessibility'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -2662,6 +3171,8 @@ export interface BlogLandingPage {
                         | 'Workflow'
                         | 'Rocket'
                         | 'Lock'
+                        | 'Store'
+                        | 'Accessibility'
                       )
                     | null;
                   id?: string | null;
@@ -2800,6 +3311,8 @@ export interface BlogLandingPage {
                         | 'Workflow'
                         | 'Rocket'
                         | 'Lock'
+                        | 'Store'
+                        | 'Accessibility'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -2810,6 +3323,104 @@ export interface BlogLandingPage {
             id?: string | null;
             blockName?: string | null;
             blockType: 'textWithImage';
+          }
+        | {
+            subheading?: string | null;
+            heading?: string | null;
+            headingSize?: ('h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+            description?: string | null;
+            cards?:
+              | {
+                  icon?:
+                    | (
+                        | 'Github'
+                        | 'Linkedin'
+                        | 'Code2'
+                        | 'Globe'
+                        | 'Mail'
+                        | 'Phone'
+                        | 'MapPin'
+                        | 'ExternalLink'
+                        | 'ArrowRight'
+                        | 'FileText'
+                        | 'Briefcase'
+                        | 'Folder'
+                        | 'Layers'
+                        | 'Terminal'
+                        | 'Cpu'
+                        | 'Zap'
+                        | 'Shield'
+                        | 'Twitter'
+                        | 'Youtube'
+                        | 'Instagram'
+                        | 'Atom'
+                        | 'Triangle'
+                        | 'Wind'
+                        | 'Braces'
+                        | 'FileCode'
+                        | 'Database'
+                        | 'Server'
+                        | 'ShoppingBag'
+                        | 'GitBranch'
+                        | 'Package'
+                        | 'Palette'
+                        | 'Layout'
+                        | 'Cloud'
+                        | 'Wrench'
+                        | 'Sparkles'
+                        | 'Blocks'
+                        | 'Send'
+                        | 'Code'
+                        | 'HardDrive'
+                        | 'Leaf'
+                        | 'Box'
+                        | 'Figma'
+                        | 'Compass'
+                        | 'FlaskConical'
+                        | 'Network'
+                        | 'Settings'
+                        | 'Workflow'
+                        | 'Rocket'
+                        | 'Lock'
+                        | 'Store'
+                        | 'Accessibility'
+                      )
+                    | null;
+                  heading: string;
+                  description?: string | null;
+                  link?:
+                    | {
+                        label: string;
+                        linkType?: ('internal' | 'external') | null;
+                        internalLink?:
+                          | ({
+                              relationTo: 'pages';
+                              value: number | Page;
+                            } | null)
+                          | ({
+                              relationTo: 'blog-posts';
+                              value: number | BlogPost;
+                            } | null)
+                          | ({
+                              relationTo: 'projects';
+                              value: number | Project;
+                            } | null)
+                          | ({
+                              relationTo: 'media';
+                              value: number | Media;
+                            } | null);
+                        link?: string | null;
+                        linkTitle?: string | null;
+                        openInNewTab?: boolean | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'servicesGrid';
           }
       )[]
     | null;
@@ -2941,6 +3552,8 @@ export interface ProjectListingPage {
                         | 'Workflow'
                         | 'Rocket'
                         | 'Lock'
+                        | 'Store'
+                        | 'Accessibility'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -3005,6 +3618,8 @@ export interface ProjectListingPage {
                         | 'Workflow'
                         | 'Rocket'
                         | 'Lock'
+                        | 'Store'
+                        | 'Accessibility'
                       )
                     | null;
                   id?: string | null;
@@ -3143,6 +3758,8 @@ export interface ProjectListingPage {
                         | 'Workflow'
                         | 'Rocket'
                         | 'Lock'
+                        | 'Store'
+                        | 'Accessibility'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -3153,6 +3770,104 @@ export interface ProjectListingPage {
             id?: string | null;
             blockName?: string | null;
             blockType: 'textWithImage';
+          }
+        | {
+            subheading?: string | null;
+            heading?: string | null;
+            headingSize?: ('h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+            description?: string | null;
+            cards?:
+              | {
+                  icon?:
+                    | (
+                        | 'Github'
+                        | 'Linkedin'
+                        | 'Code2'
+                        | 'Globe'
+                        | 'Mail'
+                        | 'Phone'
+                        | 'MapPin'
+                        | 'ExternalLink'
+                        | 'ArrowRight'
+                        | 'FileText'
+                        | 'Briefcase'
+                        | 'Folder'
+                        | 'Layers'
+                        | 'Terminal'
+                        | 'Cpu'
+                        | 'Zap'
+                        | 'Shield'
+                        | 'Twitter'
+                        | 'Youtube'
+                        | 'Instagram'
+                        | 'Atom'
+                        | 'Triangle'
+                        | 'Wind'
+                        | 'Braces'
+                        | 'FileCode'
+                        | 'Database'
+                        | 'Server'
+                        | 'ShoppingBag'
+                        | 'GitBranch'
+                        | 'Package'
+                        | 'Palette'
+                        | 'Layout'
+                        | 'Cloud'
+                        | 'Wrench'
+                        | 'Sparkles'
+                        | 'Blocks'
+                        | 'Send'
+                        | 'Code'
+                        | 'HardDrive'
+                        | 'Leaf'
+                        | 'Box'
+                        | 'Figma'
+                        | 'Compass'
+                        | 'FlaskConical'
+                        | 'Network'
+                        | 'Settings'
+                        | 'Workflow'
+                        | 'Rocket'
+                        | 'Lock'
+                        | 'Store'
+                        | 'Accessibility'
+                      )
+                    | null;
+                  heading: string;
+                  description?: string | null;
+                  link?:
+                    | {
+                        label: string;
+                        linkType?: ('internal' | 'external') | null;
+                        internalLink?:
+                          | ({
+                              relationTo: 'pages';
+                              value: number | Page;
+                            } | null)
+                          | ({
+                              relationTo: 'blog-posts';
+                              value: number | BlogPost;
+                            } | null)
+                          | ({
+                              relationTo: 'projects';
+                              value: number | Project;
+                            } | null)
+                          | ({
+                              relationTo: 'media';
+                              value: number | Media;
+                            } | null);
+                        link?: string | null;
+                        linkTitle?: string | null;
+                        openInNewTab?: boolean | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'servicesGrid';
           }
       )[]
     | null;
@@ -3389,6 +4104,35 @@ export interface HomePageSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        servicesGrid?:
+          | T
+          | {
+              subheading?: T;
+              heading?: T;
+              headingSize?: T;
+              description?: T;
+              cards?:
+                | T
+                | {
+                    icon?: T;
+                    heading?: T;
+                    description?: T;
+                    link?:
+                      | T
+                      | {
+                          label?: T;
+                          linkType?: T;
+                          internalLink?: T;
+                          link?: T;
+                          linkTitle?: T;
+                          openInNewTab?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
       };
   navigationTitle?: T;
   hideFromAllNavigation?: T;
@@ -3505,6 +4249,35 @@ export interface BlogLandingPageSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        servicesGrid?:
+          | T
+          | {
+              subheading?: T;
+              heading?: T;
+              headingSize?: T;
+              description?: T;
+              cards?:
+                | T
+                | {
+                    icon?: T;
+                    heading?: T;
+                    description?: T;
+                    link?:
+                      | T
+                      | {
+                          label?: T;
+                          linkType?: T;
+                          internalLink?: T;
+                          link?: T;
+                          linkTitle?: T;
+                          openInNewTab?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
       };
   navigationTitle?: T;
   hideFromAllNavigation?: T;
@@ -3616,6 +4389,35 @@ export interface ProjectListingPageSelect<T extends boolean = true> {
                     buttonIcon?: T;
                     buttonIconPosition?: T;
                     openInNewTab?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        servicesGrid?:
+          | T
+          | {
+              subheading?: T;
+              heading?: T;
+              headingSize?: T;
+              description?: T;
+              cards?:
+                | T
+                | {
+                    icon?: T;
+                    heading?: T;
+                    description?: T;
+                    link?:
+                      | T
+                      | {
+                          label?: T;
+                          linkType?: T;
+                          internalLink?: T;
+                          link?: T;
+                          linkTitle?: T;
+                          openInNewTab?: T;
+                          id?: T;
+                        };
                     id?: T;
                   };
               id?: T;

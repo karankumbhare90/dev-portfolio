@@ -1,4 +1,5 @@
 import {
+  Accessibility,
   ArrowRight,
   Atom,
   Blocks,
@@ -40,6 +41,7 @@ import {
   Shield,
   ShoppingBag,
   Sparkles,
+  Store,
   Terminal,
   Triangle,
   Twitter,
@@ -101,4 +103,6 @@ export const ICON_MAP: Record<string, LucideIcon> = {
   Workflow,
   Rocket,
   Lock,
+  Store,
+  Accessibility,
 }

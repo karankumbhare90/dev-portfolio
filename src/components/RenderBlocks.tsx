@@ -2,6 +2,7 @@ import React from 'react'
 import { HeroBannerBlock, type HeroButtonItem, type HeroTechItem } from '@/components/blocks/HeroBannerBlock'
 import { StatsCountersBlock, type StatsCardItem } from '@/components/blocks/StatsCountersBlock'
 import { TextWithImageBlock } from '@/components/blocks/TextWithImageBlock'
+import { ServicesGridBlock, type ServiceCardItem } from '@/components/blocks/ServicesGridBlock'
 
 interface LexicalNode {
   text?: string
@@ -64,7 +65,7 @@ export interface PageBlock {
   technologies?: HeroTechItem[] | null
   subheading?: string | null
   content?: unknown
-  cards?: StatsCardItem[] | null
+  cards?: StatsCardItem[] | ServiceCardItem[] | null
   image?: { url?: string | null; alt?: string | null } | number | null
   imagePosition?: 'left' | 'right' | null
 }
@@ -129,6 +130,22 @@ export function RenderBlocks({ blocks }: { blocks?: PageBlock[] | null }) {
               }
               checklistItems={extractListItems(block.content)}
               buttons={block.buttons}
+            />
+          )
+        }
+        if (block.blockType === 'servicesGrid') {
+          return (
+            <ServicesGridBlock
+              key={key}
+              subheading={block.subheading}
+              heading={block.heading}
+              headingSize={block.headingSize}
+              description={
+                typeof block.description === 'string'
+                  ? block.description
+                  : extractPlainText(block.description)
+              }
+              cards={block.cards as ServiceCardItem[] | null}
             />
           )
         }
