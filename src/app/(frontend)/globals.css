@@ -46,6 +46,9 @@
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
+  --breakpoint-xs: 22.5rem; /* 360px */
+  --breakpoint-1440: 90rem; /* 1440px */
+  --breakpoint-1560: 97.5rem; /* 1560px */
   --breakpoint-3xl: 120rem; /* 1920px */
   --breakpoint-4xl: 160rem; /* 2560px */
   --breakpoint-5xl: 240rem; /* 3840px (4K) */
@@ -59,6 +62,14 @@
 
   @media (min-width: 768px) {
     padding-inline: 24px;
+  }
+
+  @media (min-width: 1440px) {
+    max-width: 1320px;
+  }
+
+  @media (min-width: 1560px) {
+    max-width: 1380px;
   }
 
   @media (min-width: 1920px) {

@@ -42,6 +42,19 @@ export const getFooterCached = unstable_cache(
   { revalidate: 60, tags: ['footer'] },
 )
 
+export const getHomePageCached = unstable_cache(
+  async () => {
+    try {
+      const payload = await getPayload({ config })
+      return await payload.findGlobal({ slug: 'home-page', depth: 2 })
+    } catch {
+      return null
+    }
+  },
+  ['home-page'],
+  { revalidate: 60, tags: ['home-page'] },
+)
+
 export interface PickerLinkItem {
   label?: string | null
   icon?: string | null

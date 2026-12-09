@@ -21,6 +21,22 @@ export const LUCIDE_ICON_OPTIONS = [
   { label: 'Twitter / X', value: 'Twitter' },
   { label: 'Youtube', value: 'Youtube' },
   { label: 'Instagram', value: 'Instagram' },
+  { label: 'Atom (React)', value: 'Atom' },
+  { label: 'Triangle (Next.js)', value: 'Triangle' },
+  { label: 'Wind (Tailwind CSS)', value: 'Wind' },
+  { label: 'Braces (JS / TS)', value: 'Braces' },
+  { label: 'FileCode (HTML / CSS)', value: 'FileCode' },
+  { label: 'Database (Postgres / Mongo)', value: 'Database' },
+  { label: 'Server (Node / Express)', value: 'Server' },
+  { label: 'ShoppingBag (Shopify)', value: 'ShoppingBag' },
+  { label: 'GitBranch (Git)', value: 'GitBranch' },
+  { label: 'Package (npm)', value: 'Package' },
+  { label: 'Palette (Tailwind / Figma)', value: 'Palette' },
+  { label: 'Layout (UI / Frontend)', value: 'Layout' },
+  { label: 'Cloud (Vercel / Netlify)', value: 'Cloud' },
+  { label: 'Wrench (Tools)', value: 'Wrench' },
+  { label: 'Sparkles (AI)', value: 'Sparkles' },
+  { label: 'Blocks (CMS)', value: 'Blocks' },
 ]
 
 export interface MultiUrlPickerOptions {
@@ -97,12 +113,35 @@ export function multiUrlPicker(
       ? [
           {
             name: 'buttonStyle',
+            dbName: 'btn_sty',
             label: 'Button Style',
             type: 'select',
             defaultValue: 'primary',
             options: [
               { label: 'Primary', value: 'primary' },
               { label: 'Secondary', value: 'secondary' },
+              { label: 'Ghost (No BG / Border)', value: 'ghost' },
+            ],
+          } satisfies Field,
+          {
+            name: 'buttonIcon',
+            dbName: 'btn_ico',
+            label: 'Button Icon (Lucide)',
+            type: 'select',
+            options: LUCIDE_ICON_OPTIONS,
+            admin: {
+              isClearable: true,
+            },
+          } satisfies Field,
+          {
+            name: 'buttonIconPosition',
+            dbName: 'btn_pos',
+            label: 'Button Icon Position',
+            type: 'select',
+            defaultValue: 'left',
+            options: [
+              { label: 'Left', value: 'left' },
+              { label: 'Right', value: 'right' },
             ],
           } satisfies Field,
         ]

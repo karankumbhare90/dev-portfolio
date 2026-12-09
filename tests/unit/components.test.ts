@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { existsSync } from 'fs'
+import { existsSync, readFileSync } from 'fs'
 import path from 'path'
 import { renderToStaticMarkup } from 'react-dom/server'
 import React from 'react'
@@ -92,5 +92,13 @@ describe('multiUrlPicker & logo.svg', () => {
 
   it('has public/logo.svg present', () => {
     expect(existsSync(path.resolve(process.cwd(), 'public/logo.svg'))).toBe(true)
+  })
+
+  it('defines xs, 1440, 1560, and 4K breakpoints in globals.css', () => {
+    const css = readFileSync(path.resolve(process.cwd(), 'src/app/(frontend)/globals.css'), 'utf8')
+    expect(css).toContain('--breakpoint-xs: 22.5rem;')
+    expect(css).toContain('--breakpoint-1440: 90rem;')
+    expect(css).toContain('--breakpoint-1560: 97.5rem;')
+    expect(css).toContain('--breakpoint-5xl: 240rem;')
   })
 })

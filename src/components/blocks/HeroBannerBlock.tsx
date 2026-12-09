@@ -1,0 +1,226 @@
+import React from 'react'
+import Link from 'next/link'
+import {
+  ArrowRight,
+  Atom,
+  Blocks,
+  Braces,
+  Briefcase,
+  Cloud,
+  Code2,
+  Cpu,
+  Database,
+  ExternalLink,
+  FileCode,
+  FileText,
+  Folder,
+  GitBranch,
+  Github,
+  Globe,
+  Instagram,
+  Layers,
+  Layout,
+  Linkedin,
+  Mail,
+  MapPin,
+  Package,
+  Palette,
+  Phone,
+  Server,
+  Shield,
+  ShoppingBag,
+  Sparkles,
+  Terminal,
+  Triangle,
+  Twitter,
+  Wind,
+  Wrench,
+  Youtube,
+  Zap,
+  type LucideIcon,
+} from 'lucide-react'
+import { Heading } from '@/components/ui/Typography'
+import { resolvePickerUrl, type PickerLinkItem } from '@/lib/siteData'
+
+const ICON_MAP: Record<string, LucideIcon> = {
+  Github,
+  Linkedin,
+  Code2,
+  Globe,
+  Mail,
+  Phone,
+  MapPin,
+  ExternalLink,
+  ArrowRight,
+  FileText,
+  Briefcase,
+  Folder,
+  Layers,
+  Terminal,
+  Triangle,
+  Cpu,
+  Wind,
+  Zap,
+  Shield,
+  Twitter,
+  Youtube,
+  Instagram,
+  Atom,
+  Braces,
+  FileCode,
+  Database,
+  Server,
+  ShoppingBag,
+  GitBranch,
+  Package,
+  Palette,
+  Layout,
+  Cloud,
+  Wrench,
+  Sparkles,
+  Blocks,
+}
+
+export interface HeroButtonItem extends PickerLinkItem {
+  buttonStyle?: 'primary' | 'secondary' | 'ghost' | null
+  buttonIcon?: string | null
+  buttonIconPosition?: 'left' | 'right' | null
+}
+
+export interface HeroTechItem {
+  techName?: string | null
+  techIcon?: string | null
+}
+
+export interface HeroBannerProps {
+  availabilityBadge?: string | null
+  label?: string | null
+  heading?: string | null
+  headingSize?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | null
+  descriptionText?: string | null
+  buttons?: HeroButtonItem[] | null
+  fileTitle?: string | null
+  fileBadge?: string | null
+  fileCode?: string | null
+  technologies?: HeroTechItem[] | null
+}
+
+export function HeroBannerBlock({
+  availabilityBadge,
+  label,
+  heading,
+  headingSize = 'h1',
+  descriptionText,
+  buttons,
+  fileTitle,
+  fileBadge,
+  fileCode,
+  technologies,
+}: HeroBannerProps) {
+  const badge = availabilityBadge?.trim()
+  const eyebrow = label?.trim()
+  const title = heading?.trim()
+  const desc = descriptionText?.trim()
+  const codeTitle = fileTitle?.trim()
+  const codeBadge = fileBadge?.trim()
+  const code = fileCode?.trim()
+  const validButtons = (buttons ?? []).filter((b) => Boolean(b?.label?.trim()))
+  const validTechs = (technologies ?? []).filter((t) => Boolean(t?.techName?.trim()))
+  const hasCodeCard = Boolean(codeTitle || code)
+
+  return (
+    <section className="border-b border-border bg-gradient-to-b from-background to-card">
+      <div className="container-app py-12 md:py-16">
+        {badge && (
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-success-border bg-success-bg px-3 py-1 text-[12px] font-medium text-success">
+            <span className="h-2 w-2 rounded-full bg-success" aria-hidden="true" />
+            {badge}
+          </div>
+        )}
+
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+          <div className={hasCodeCard ? 'lg:col-span-7' : 'lg:col-span-12'}>
+            {eyebrow && <Heading as="h6">{eyebrow}</Heading>}
+            {title && (
+              <Heading as={headingSize || 'h1'} hero={headingSize === 'h1' || !headingSize} className="mt-2">
+                {title}
+              </Heading>
+            )}
+            {desc && (
+              <p className="mt-4 max-w-2xl text-[16px] leading-[26px] text-foreground">{desc}</p>
+            )}
+            {validButtons.length > 0 && (
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                {validButtons.map((btn) => {
+                  const href = resolvePickerUrl(btn)
+                  const styleClass =
+                    btn.buttonStyle === 'secondary'
+                      ? 'inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-border bg-card px-5 text-[16px] font-semibold text-ink transition-colors hover:bg-background sm:w-auto'
+                      : btn.buttonStyle === 'ghost'
+                        ? 'inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg px-3 text-[14px] font-medium text-ink transition-colors hover:bg-navy-50 sm:w-auto'
+                        : 'inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-accent px-5 text-[16px] font-semibold text-white transition-colors hover:bg-accent-hover sm:w-auto'
+                  const BtnIcon = btn.buttonIcon ? ICON_MAP[btn.buttonIcon] : undefined
+                  const iconPos = btn.buttonIconPosition || 'left'
+                  return (
+                    <Link
+                      key={`${btn.label}-${href}`}
+                      href={href}
+                      target={btn.openInNewTab ? '_blank' : undefined}
+                      rel={btn.openInNewTab ? 'noopener noreferrer' : undefined}
+                      className={styleClass}
+                    >
+                      {BtnIcon && iconPos === 'left' && <BtnIcon size={18} strokeWidth={1.8} aria-hidden="true" />}
+                      {btn.label}
+                      {BtnIcon && iconPos === 'right' && <BtnIcon size={18} strokeWidth={1.8} aria-hidden="true" />}
+                    </Link>
+                  )
+                })}
+              </div>
+            )}
+          </div>
+
+          {hasCodeCard && (
+            <div className="lg:col-span-5">
+              <div className="overflow-hidden rounded-xl border border-border bg-card">
+                {(codeTitle || codeBadge) && (
+                  <div className="flex items-center justify-between border-b border-border bg-background px-4 py-2.5">
+                    <span className="font-mono text-[13px] font-medium text-ink">
+                      {codeTitle}
+                    </span>
+                    {codeBadge && (
+                      <span className="rounded-md border border-border bg-card px-2 py-0.5 text-[12px] font-medium text-muted">
+                        {codeBadge}
+                      </span>
+                    )}
+                  </div>
+                )}
+                {code && (
+                  <pre className="overflow-x-auto bg-code-bg p-4 font-mono text-[13px] leading-[20px] text-ink">
+                    <code>{code}</code>
+                  </pre>
+                )}
+              </div>
+            </div>
+          )}
+        </div>
+
+        {validTechs.length > 0 && (
+          <div className="mt-10 flex flex-wrap items-center gap-2.5 border-t border-border pt-6">
+            {validTechs.map((tech) => {
+              const IconComp = tech.techIcon ? ICON_MAP[tech.techIcon] : undefined
+              return (
+                <span
+                  key={tech.techName}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 font-mono text-[13px] font-medium text-ink"
+                >
+                  {IconComp && <IconComp size={14} strokeWidth={1.8} aria-hidden="true" />}
+                  {tech.techName}
+                </span>
+              )
+            })}
+          </div>
+        )}
+      </div>
+    </section>
+  )
+}

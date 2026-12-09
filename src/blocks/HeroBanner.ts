@@ -1,4 +1,5 @@
 import type { Block } from 'payload'
+import { LUCIDE_ICON_OPTIONS, multiUrlPicker } from '@/fields/multiUrlPicker'
 
 export const HeroBanner: Block = {
   slug: 'heroBanner',
@@ -11,39 +12,80 @@ export const HeroBanner: Block = {
       name: 'availabilityBadge',
       label: 'Availability Badge',
       type: 'text',
-      defaultValue: 'Open to Frontend roles',
     },
     {
-      name: 'headline',
-      label: 'Headline',
+      name: 'label',
+      label: 'Label (Eyebrow)',
+      type: 'text',
+    },
+    {
+      name: 'heading',
+      label: 'Heading',
       type: 'text',
       required: true,
     },
     {
-      name: 'subheadline',
-      label: 'Subheadline',
+      name: 'headingSize',
+      label: 'Heading Size',
+      type: 'select',
+      defaultValue: 'h1',
+      options: [
+        { label: 'H1', value: 'h1' },
+        { label: 'H2', value: 'h2' },
+        { label: 'H3', value: 'h3' },
+        { label: 'H4', value: 'h4' },
+        { label: 'H5', value: 'h5' },
+        { label: 'H6', value: 'h6' },
+      ],
+    },
+    {
+      name: 'description',
+      label: 'Description',
+      type: 'richText',
+    },
+    multiUrlPicker('buttons', 'Buttons', {
+      includeIcon: false,
+      includeButtonStyle: true,
+      maxRows: 3,
+    }),
+    {
+      name: 'fileTitle',
+      label: 'File Title',
+      type: 'text',
+    },
+    {
+      name: 'fileBadge',
+      label: 'File Badge',
+      type: 'text',
+      defaultValue: 'Sample',
+    },
+    {
+      name: 'fileCode',
+      label: 'File Code',
       type: 'textarea',
     },
     {
-      name: 'primaryCtaLabel',
-      label: 'Primary CTA Label',
-      type: 'text',
-    },
-    {
-      name: 'primaryCtaUrl',
-      label: 'Primary CTA URL',
-      type: 'text',
-    },
-    {
-      name: 'secondaryCtaLabel',
-      label: 'Secondary CTA Label',
-      type: 'text',
-    },
-    {
-      name: 'image',
-      label: 'Image',
-      type: 'upload',
-      relationTo: 'media',
+      name: 'technologies',
+      label: 'Technologies List',
+      type: 'array',
+      fields: [
+        {
+          name: 'techName',
+          label: 'Tech Name',
+          type: 'text',
+          required: true,
+        },
+        {
+          name: 'techIcon',
+          dbName: 'ico',
+          label: 'Tech Icon',
+          type: 'select',
+          options: LUCIDE_ICON_OPTIONS,
+          admin: {
+            isClearable: true,
+          },
+        },
+      ],
     },
   ],
 }
