@@ -39,8 +39,8 @@ export function Heading({
 type TextVariant = 'bodyLarge' | 'body' | 'description' | 'bodySmall' | 'caption' | 'mono'
 
 const TEXT_STYLES: Record<TextVariant, string> = {
-  bodyLarge: 'text-[16px] leading-[26px] font-normal text-foreground',
-  body: 'text-[14px] leading-[22px] font-normal text-foreground',
+  bodyLarge: 'text-base font-normal text-foreground',
+  body: 'text-base font-normal text-foreground',
   description: 'text-[14px] leading-[22px] font-normal text-muted',
   bodySmall: 'text-[13px] leading-[20px] font-normal text-foreground',
   caption: 'text-[12px] leading-[18px] font-normal text-muted',
