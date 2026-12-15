@@ -52,4 +52,16 @@ describe('ContactUs block, component & server action', () => {
     const okRes = await submitContactForm({ status: 'idle', message: '' }, good)
     expect(okRes.status).toBe('success')
   })
+
+  it('rejects submission when RECAPTCHA_SECRET_KEY is set and token is missing', async () => {
+    process.env.RECAPTCHA_SECRET_KEY = 'test-secret'
+    const fd = new FormData()
+    fd.set('name', 'Karan')
+    fd.set('email', 'karan@example.com')
+    fd.set('message', 'Hello!')
+    const res = await submitContactForm({ status: 'idle', message: '' }, fd)
+    expect(res.status).toBe('error')
+    expect(res.message).toContain('reCAPTCHA')
+    delete process.env.RECAPTCHA_SECRET_KEY
+  })
 })
