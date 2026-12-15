@@ -2,7 +2,7 @@ import React from 'react'
 import Link from 'next/link'
 import { Heading, Text } from '@/components/ui/Typography'
 import { ICON_MAP } from '@/lib/icons'
-import { resolvePickerUrl, type PickerLinkItem } from '@/lib/siteData'
+import { resolvePickerUrl, type PickerLinkItem } from '@/lib/links'
 
 export interface CtaButtonItem extends PickerLinkItem {
   buttonStyle?: 'primary' | 'secondary' | 'ghost' | null

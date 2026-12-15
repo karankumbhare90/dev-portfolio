@@ -53,7 +53,7 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import { Heading } from '@/components/ui/Typography'
-import { resolvePickerUrl, type PickerLinkItem } from '@/lib/siteData'
+import { resolvePickerUrl, type PickerLinkItem } from '@/lib/links'
 
 const ICON_MAP: Record<string, LucideIcon> = {
   Github,

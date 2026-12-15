@@ -8,7 +8,7 @@ import { Badge, TechTag } from '@/components/ui/Badge'
 import { Card } from '@/components/ui/Card'
 import { Heading, Text } from '@/components/ui/Typography'
 import { ICON_MAP } from '@/lib/icons'
-import { resolvePickerUrl, type PickerLinkItem } from '@/lib/siteData'
+import { resolvePickerUrl, type PickerLinkItem } from '@/lib/links'
 
 export interface ProjectListingItem {
   id: string | number
