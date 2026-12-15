@@ -153,5 +153,17 @@ export const Resume: GlobalConfig = {
       type: 'text',
       defaultValue: '/#contact',
     },
+    {
+      name: 'hideFromSitemap',
+      label: 'Hide from HTML Sitemap',
+      type: 'checkbox',
+      defaultValue: false,
+    },
+    {
+      name: 'hideFromXmlSitemap',
+      label: 'Hide from XML Sitemap',
+      type: 'checkbox',
+      defaultValue: false,
+    },
   ],
 }

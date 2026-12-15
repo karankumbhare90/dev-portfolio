@@ -6849,6 +6849,8 @@ export interface Resume {
     | null;
   hireMeLabel?: string | null;
   hireMeHref?: string | null;
+  hideFromSitemap?: boolean | null;
+  hideFromXmlSitemap?: boolean | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -7928,6 +7930,8 @@ export interface ResumeSelect<T extends boolean = true> {
       };
   hireMeLabel?: T;
   hireMeHref?: T;
+  hideFromSitemap?: T;
+  hideFromXmlSitemap?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
