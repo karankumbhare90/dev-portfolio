@@ -15,6 +15,7 @@ import {
   type OpenSourceProfileItem,
 } from '@/components/blocks/OpenSourceBlock'
 import { FaqAccordionBlock, type FaqItem } from '@/components/blocks/FaqAccordionBlock'
+import { CtaBannerBlock } from '@/components/blocks/CtaBannerBlock'
 
 interface LexicalNode {
   text?: string
@@ -89,6 +90,7 @@ export interface PageBlock {
   highlights?: OpenSourceHighlightItem[] | null
   profiles?: OpenSourceProfileItem[] | null
   items?: FaqItem[] | null
+  textAlign?: 'left' | 'center' | 'right' | null
 }
 
 export function RenderBlocks({ blocks }: { blocks?: PageBlock[] | null }) {
@@ -236,6 +238,22 @@ export function RenderBlocks({ blocks }: { blocks?: PageBlock[] | null }) {
                   : extractPlainText(block.description)
               }
               items={block.items}
+            />
+          )
+        }
+        if (block.blockType === 'ctaBanner') {
+          return (
+            <CtaBannerBlock
+              key={key}
+              heading={block.heading}
+              headingSize={block.headingSize}
+              description={
+                typeof block.description === 'string'
+                  ? block.description
+                  : extractPlainText(block.description)
+              }
+              textAlign={block.textAlign}
+              buttons={block.buttons}
             />
           )
         }

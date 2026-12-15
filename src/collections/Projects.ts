@@ -14,6 +14,7 @@ import { Timeline } from '@/blocks/Timeline'
 import { HowItWorks } from '@/blocks/HowItWorks'
 import { OpenSource } from '@/blocks/OpenSource'
 import { FaqAccordion } from '@/blocks/FaqAccordion'
+import { CtaBanner } from '@/blocks/CtaBanner'
 
 export const Projects: CollectionConfig = {
   slug: 'projects',
@@ -139,7 +140,7 @@ export const Projects: CollectionConfig = {
               name: 'blocks',
               label: 'Block list',
               type: 'blocks',
-              blocks: [HeroBanner, StatsCounters, TextWithImage, ServicesGrid, Timeline, HowItWorks, OpenSource, FaqAccordion],
+              blocks: [HeroBanner, StatsCounters, TextWithImage, ServicesGrid, Timeline, HowItWorks, OpenSource, FaqAccordion, CtaBanner],
             },
           ],
         },
