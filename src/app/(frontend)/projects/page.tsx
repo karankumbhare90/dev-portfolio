@@ -188,9 +188,12 @@ export default async function ProjectsListingRoute({
           >
             {projectsRes.docs.map((project) => {
               const cover =
-                typeof project.coverImage === 'object' && project.coverImage?.url
+                (typeof project.coverImage === 'object' && project.coverImage?.url
                   ? project.coverImage
-                  : null
+                  : null) ||
+                (typeof project.listingImage === 'object' && project.listingImage?.url
+                  ? project.listingImage
+                  : null)
               const statusVariant =
                 project.status === 'Live'
                   ? 'live'
@@ -199,7 +202,7 @@ export default async function ProjectsListingRoute({
                     : 'inProgress'
 
               return (
-                <Card key={project.id} hoverable className="flex flex-col overflow-hidden p-0 md:p-0">
+                <Card key={project.id} hoverable className="flex flex-col overflow-hidden !p-0">
                   {cover?.url && (
                     <Link href={`/projects/${project.slug}`} className="block aspect-video overflow-hidden">
                       <Image
@@ -239,7 +242,7 @@ export default async function ProjectsListingRoute({
                         href={`/projects/${project.slug}`}
                         className="text-[14px] font-medium text-accent hover:underline"
                       >
-                        View Case Study →
+                        View Projects →
                       </Link>
                     </div>
                   </div>

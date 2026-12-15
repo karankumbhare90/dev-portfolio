@@ -107,7 +107,7 @@ export function ProjectListingBlock({
                   : 'inProgress'
 
             return (
-              <Card key={project.id} hoverable className="flex flex-col overflow-hidden p-0 md:p-0">
+              <Card key={project.id} hoverable className="flex flex-col overflow-hidden !p-0">
                 {project.coverUrl && (
                   <Link href={`/projects/${project.slug}`} className="block aspect-video overflow-hidden">
                     <Image
@@ -149,7 +149,7 @@ export function ProjectListingBlock({
                       href={`/projects/${project.slug}`}
                       className="text-[14px] font-medium text-accent hover:underline"
                     >
-                      View Case Study →
+                      View Projects →
                     </Link>
                   </div>
                 </div>
