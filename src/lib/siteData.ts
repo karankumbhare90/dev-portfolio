@@ -55,6 +55,19 @@ export const getHomePageCached = unstable_cache(
   { revalidate: 60, tags: ['home-page'] },
 )
 
+export const getResumeCached = unstable_cache(
+  async () => {
+    try {
+      const payload = await getPayload({ config })
+      return await payload.findGlobal({ slug: 'resume' as never, depth: 2 })
+    } catch {
+      return null
+    }
+  },
+  ['resume'],
+  { revalidate: 60, tags: ['resume'] },
+)
+
 export const getProjectsCached = unstable_cache(
   async () => {
     try {
