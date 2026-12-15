@@ -71,6 +71,7 @@ export interface Config {
     media: Media;
     pages: Page;
     'blog-posts': BlogPost;
+    'blog-categories': BlogCategory;
     projects: Project;
     'project-categories': ProjectCategory;
     'payload-kv': PayloadKv;
@@ -84,6 +85,7 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
     'blog-posts': BlogPostsSelect<false> | BlogPostsSelect<true>;
+    'blog-categories': BlogCategoriesSelect<false> | BlogCategoriesSelect<true>;
     projects: ProjectsSelect<false> | ProjectsSelect<true>;
     'project-categories': ProjectCategoriesSelect<false> | ProjectCategoriesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -1060,6 +1062,14 @@ export interface BlogPost {
   id: number;
   title: string;
   slug: string;
+  category?: (number | BlogCategory)[] | null;
+  techTags?:
+    | {
+        tag: string;
+        id?: string | null;
+      }[]
+    | null;
+  readTime?: string | null;
   publishedDate?: string | null;
   excerpt?: string | null;
   coverImage?: (number | null) | Media;
@@ -1936,6 +1946,17 @@ export interface BlogPost {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "blog-categories".
+ */
+export interface BlogCategory {
+  id: number;
+  name: string;
+  slug: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "projects".
  */
 export interface Project {
@@ -2796,6 +2817,10 @@ export interface PayloadLockedDocument {
         value: number | BlogPost;
       } | null)
     | ({
+        relationTo: 'blog-categories';
+        value: number | BlogCategory;
+      } | null)
+    | ({
         relationTo: 'projects';
         value: number | Project;
       } | null)
@@ -3199,6 +3224,14 @@ export interface PagesSelect<T extends boolean = true> {
 export interface BlogPostsSelect<T extends boolean = true> {
   title?: T;
   slug?: T;
+  category?: T;
+  techTags?:
+    | T
+    | {
+        tag?: T;
+        id?: T;
+      };
+  readTime?: T;
   publishedDate?: T;
   excerpt?: T;
   coverImage?: T;
@@ -3497,6 +3530,16 @@ export interface BlogPostsSelect<T extends boolean = true> {
   ogTitle?: T;
   ogDescription?: T;
   ogImage?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "blog-categories_select".
+ */
+export interface BlogCategoriesSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
   updatedAt?: T;
   createdAt?: T;
 }
