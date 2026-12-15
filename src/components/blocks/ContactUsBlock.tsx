@@ -1,0 +1,188 @@
+'use client'
+
+import React, { useActionState } from 'react'
+import { Mail, MapPin, Phone } from 'lucide-react'
+import { Button } from '@/components/ui/Button'
+import { Card } from '@/components/ui/Card'
+import { FormField, Input, Textarea } from '@/components/ui/Input'
+import { Heading, Text } from '@/components/ui/Typography'
+import { isSafeUrl } from '@/lib/security'
+import { submitContactForm, type ContactActionState } from '@/app/actions/contact'
+
+export interface ContactSocialLink {
+  label: string
+  href: string
+  openInNewTab?: boolean
+}
+
+export interface ContactInfoData {
+  email?: string | null
+  phone?: string | null
+  location?: string | null
+  mapIframeUrl?: string | null
+}
+
+export interface ContactUsBlockProps {
+  subheading?: string | null
+  heading?: string | null
+  headingSize?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | null
+  description?: string | null
+  contactInfo?: ContactInfoData | null
+  socialLinks?: ContactSocialLink[] | null
+}
+
+const INITIAL_STATE: ContactActionState = {
+  status: 'idle',
+  message: '',
+}
+
+export function ContactUsBlock({
+  subheading,
+  heading,
+  headingSize = 'h2',
+  description,
+  contactInfo,
+  socialLinks,
+}: ContactUsBlockProps) {
+  const [state, formAction, isPending] = useActionState(submitContactForm, INITIAL_STATE)
+
+  const sub = subheading?.trim()
+  const title = heading?.trim()
+  const desc = description?.trim()
+  const email = contactInfo?.email?.trim()
+  const phone = contactInfo?.phone?.trim()
+  const location = contactInfo?.location?.trim()
+  const rawMapUrl = contactInfo?.mapIframeUrl?.trim()
+  const mapUrl = rawMapUrl && isSafeUrl(rawMapUrl) ? rawMapUrl : null
+  const validSocials = (socialLinks ?? []).filter((s) => Boolean(s?.label?.trim()))
+
+  return (
+    <section className="container-app py-8 md:py-12" id="contact">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <div className="space-y-5 lg:col-span-5">
+          {(sub || title || desc) && (
+            <div className="space-y-2">
+              {sub && <Heading as="h6">{sub}</Heading>}
+              {title && <Heading as={headingSize || 'h2'}>{title}</Heading>}
+              {desc && <Text variant="description">{desc}</Text>}
+            </div>
+          )}
+
+          {(email || phone || location) && (
+            <ul className="space-y-2.5 text-[14px]">
+              {email && (
+                <li className="flex items-center gap-2.5">
+                  <Mail size={16} strokeWidth={1.8} className="shrink-0 text-accent" aria-hidden="true" />
+                  <a href={`mailto:${email}`} className="font-medium text-accent hover:underline">
+                    {email}
+                  </a>
+                </li>
+              )}
+              {phone && (
+                <li className="flex items-center gap-2.5 text-foreground">
+                  <Phone size={16} strokeWidth={1.8} className="shrink-0 text-muted" aria-hidden="true" />
+                  <span>{phone}</span>
+                </li>
+              )}
+              {location && (
+                <li className="flex items-center gap-2.5 text-muted">
+                  <MapPin size={16} strokeWidth={1.8} className="shrink-0 text-muted" aria-hidden="true" />
+                  <span>{location}</span>
+                </li>
+              )}
+            </ul>
+          )}
+
+          {validSocials.length > 0 && (
+            <div className="flex flex-wrap items-center gap-4 text-[14px]">
+              {validSocials.map((item) => (
+                <a
+                  key={`${item.label}-${item.href}`}
+                  href={item.href}
+                  target={item.openInNewTab !== false ? '_blank' : undefined}
+                  rel={item.openInNewTab !== false ? 'noopener noreferrer' : undefined}
+                  className="font-medium text-accent hover:underline"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </div>
+          )}
+
+          {mapUrl && (
+            <div className="overflow-hidden rounded-xl border border-border bg-card">
+              <iframe
+                src={mapUrl}
+                title={location || 'Location map'}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="h-48 w-full border-0"
+              />
+            </div>
+          )}
+        </div>
+
+        <div className="lg:col-span-7">
+          <Card>
+            <form action={formAction} className="space-y-4" noValidate>
+              {state.status === 'success' && (
+                <div
+                  role="status"
+                  className="rounded-lg border border-success-border bg-success-bg px-4 py-3 text-[14px] font-medium text-success"
+                >
+                  {state.message}
+                </div>
+              )}
+
+              {state.status === 'error' && (
+                <div
+                  role="alert"
+                  className="rounded-lg border border-destructive-border bg-destructive-bg px-4 py-3 text-[14px] font-medium text-destructive"
+                >
+                  {state.message}
+                </div>
+              )}
+
+              <FormField label="Name" htmlFor="contact-name" required error={state.fieldErrors?.name}>
+                <Input
+                  id="contact-name"
+                  name="name"
+                  placeholder="Your full name"
+                  hasError={Boolean(state.fieldErrors?.name)}
+                />
+              </FormField>
+
+              <FormField label="Email" htmlFor="contact-email" required error={state.fieldErrors?.email}>
+                <Input
+                  id="contact-email"
+                  name="email"
+                  type="email"
+                  placeholder="you@company.com"
+                  hasError={Boolean(state.fieldErrors?.email)}
+                />
+              </FormField>
+
+              <FormField
+                label="Message"
+                htmlFor="contact-message"
+                required
+                error={state.fieldErrors?.message}
+              >
+                <Textarea
+                  id="contact-message"
+                  name="message"
+                  placeholder="Tell me about the role, team, or project..."
+                  hasError={Boolean(state.fieldErrors?.message)}
+                />
+              </FormField>
+
+              <Button type="submit" variant="primary" disabled={isPending}>
+                {isPending ? 'Sending...' : 'Send Message'}
+              </Button>
+            </form>
+          </Card>
+        </div>
+      </div>
+    </section>
+  )
+}

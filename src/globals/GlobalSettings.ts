@@ -172,6 +172,11 @@ export const GlobalSettings: GlobalConfig = {
               type: 'text',
               defaultValue: 'Surat, Gujarat',
             },
+            {
+              name: 'mapIframeUrl',
+              label: 'Map Iframe URL',
+              type: 'text',
+            },
           ],
         },
       ],

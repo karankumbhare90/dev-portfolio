@@ -16,6 +16,11 @@ import {
 } from '@/components/blocks/OpenSourceBlock'
 import { FaqAccordionBlock, type FaqItem } from '@/components/blocks/FaqAccordionBlock'
 import { CtaBannerBlock } from '@/components/blocks/CtaBannerBlock'
+import {
+  ContactUsBlock,
+  type ContactInfoData,
+  type ContactSocialLink,
+} from '@/components/blocks/ContactUsBlock'
 
 interface LexicalNode {
   text?: string
@@ -93,7 +98,15 @@ export interface PageBlock {
   textAlign?: 'left' | 'center' | 'right' | null
 }
 
-export function RenderBlocks({ blocks }: { blocks?: PageBlock[] | null }) {
+export function RenderBlocks({
+  blocks,
+  contactInfo,
+  socialLinks,
+}: {
+  blocks?: PageBlock[] | null
+  contactInfo?: ContactInfoData | null
+  socialLinks?: ContactSocialLink[] | null
+}) {
   if (!blocks || blocks.length === 0) return null
 
   return (
@@ -254,6 +267,23 @@ export function RenderBlocks({ blocks }: { blocks?: PageBlock[] | null }) {
               }
               textAlign={block.textAlign}
               buttons={block.buttons}
+            />
+          )
+        }
+        if (block.blockType === 'contactUs') {
+          return (
+            <ContactUsBlock
+              key={key}
+              subheading={block.subheading}
+              heading={block.heading}
+              headingSize={block.headingSize}
+              description={
+                typeof block.description === 'string'
+                  ? block.description
+                  : extractPlainText(block.description)
+              }
+              contactInfo={contactInfo}
+              socialLinks={socialLinks}
             />
           )
         }

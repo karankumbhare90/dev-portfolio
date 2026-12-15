@@ -922,6 +922,15 @@ export interface Page {
             blockName?: string | null;
             blockType: 'ctaBanner';
           }
+        | {
+            subheading?: string | null;
+            heading?: string | null;
+            headingSize?: ('h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+            description?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'contactUs';
+          }
       )[]
     | null;
   navigationTitle?: string | null;
@@ -1698,6 +1707,15 @@ export interface BlogPost {
             id?: string | null;
             blockName?: string | null;
             blockType: 'ctaBanner';
+          }
+        | {
+            subheading?: string | null;
+            heading?: string | null;
+            headingSize?: ('h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+            description?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'contactUs';
           }
       )[]
     | null;
@@ -2479,6 +2497,15 @@ export interface Project {
             blockName?: string | null;
             blockType: 'ctaBanner';
           }
+        | {
+            subheading?: string | null;
+            heading?: string | null;
+            headingSize?: ('h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+            description?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'contactUs';
+          }
       )[]
     | null;
   navigationTitle?: string | null;
@@ -2878,6 +2905,16 @@ export interface PagesSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        contactUs?:
+          | T
+          | {
+              subheading?: T;
+              heading?: T;
+              headingSize?: T;
+              description?: T;
+              id?: T;
+              blockName?: T;
+            };
       };
   navigationTitle?: T;
   hideFromAllNavigation?: T;
@@ -3148,6 +3185,16 @@ export interface BlogPostsSelect<T extends boolean = true> {
                     openInNewTab?: T;
                     id?: T;
                   };
+              id?: T;
+              blockName?: T;
+            };
+        contactUs?:
+          | T
+          | {
+              subheading?: T;
+              heading?: T;
+              headingSize?: T;
+              description?: T;
               id?: T;
               blockName?: T;
             };
@@ -3443,6 +3490,16 @@ export interface ProjectsSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        contactUs?:
+          | T
+          | {
+              subheading?: T;
+              heading?: T;
+              headingSize?: T;
+              description?: T;
+              id?: T;
+              blockName?: T;
+            };
       };
   navigationTitle?: T;
   hideFromAllNavigation?: T;
@@ -3571,6 +3628,7 @@ export interface GlobalSetting {
   phoneNumber?: string | null;
   mobileNumber?: string | null;
   shortLocation?: string | null;
+  mapIframeUrl?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -4588,6 +4646,15 @@ export interface HomePage {
             blockName?: string | null;
             blockType: 'ctaBanner';
           }
+        | {
+            subheading?: string | null;
+            heading?: string | null;
+            headingSize?: ('h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+            description?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'contactUs';
+          }
       )[]
     | null;
   navigationTitle?: string | null;
@@ -5344,6 +5411,15 @@ export interface BlogLandingPage {
             id?: string | null;
             blockName?: string | null;
             blockType: 'ctaBanner';
+          }
+        | {
+            subheading?: string | null;
+            heading?: string | null;
+            headingSize?: ('h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+            description?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'contactUs';
           }
       )[]
     | null;
@@ -6102,6 +6178,15 @@ export interface ProjectListingPage {
             blockName?: string | null;
             blockType: 'ctaBanner';
           }
+        | {
+            subheading?: string | null;
+            heading?: string | null;
+            headingSize?: ('h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+            description?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'contactUs';
+          }
       )[]
     | null;
   navigationTitle?: string | null;
@@ -6152,6 +6237,7 @@ export interface GlobalSettingsSelect<T extends boolean = true> {
   phoneNumber?: T;
   mobileNumber?: T;
   shortLocation?: T;
+  mapIframeUrl?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -6489,6 +6575,16 @@ export interface HomePageSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        contactUs?:
+          | T
+          | {
+              subheading?: T;
+              heading?: T;
+              headingSize?: T;
+              description?: T;
+              id?: T;
+              blockName?: T;
+            };
       };
   navigationTitle?: T;
   hideFromAllNavigation?: T;
@@ -6757,6 +6853,16 @@ export interface BlogLandingPageSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        contactUs?:
+          | T
+          | {
+              subheading?: T;
+              heading?: T;
+              headingSize?: T;
+              description?: T;
+              id?: T;
+              blockName?: T;
+            };
       };
   navigationTitle?: T;
   hideFromAllNavigation?: T;
@@ -7022,6 +7128,16 @@ export interface ProjectListingPageSelect<T extends boolean = true> {
                     openInNewTab?: T;
                     id?: T;
                   };
+              id?: T;
+              blockName?: T;
+            };
+        contactUs?:
+          | T
+          | {
+              subheading?: T;
+              heading?: T;
+              headingSize?: T;
+              description?: T;
               id?: T;
               blockName?: T;
             };
