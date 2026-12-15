@@ -19,16 +19,17 @@ export default async function HomePage() {
 
   const projects = rawProjects.map((p) => {
     const cover =
-      (typeof p.coverImage === 'object' && p.coverImage?.url ? p.coverImage : null) ||
-      (typeof p.listingImage === 'object' && p.listingImage?.url ? p.listingImage : null)
+      (typeof p.listingImage === 'object' && p.listingImage?.url ? p.listingImage : null) ||
+      (typeof p.coverImage === 'object' && p.coverImage?.url ? p.coverImage : null)
     return {
       id: p.id,
-      title: p.title,
+      title: p.listingTitle?.trim() || p.title,
+      description: p.listingSummary?.trim() || null,
       slug: p.slug,
       status: p.status,
       categoryName: typeof p.category === 'object' && p.category !== null ? p.category.name : null,
       coverUrl: cover?.url ?? null,
-      coverAlt: cover?.alt ?? p.title,
+      coverAlt: cover?.alt ?? (p.listingTitle?.trim() || p.title),
       techTags: (p.techTags ?? []).map((t) => t.tag).filter(Boolean),
     }
   })

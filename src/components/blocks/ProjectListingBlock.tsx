@@ -13,6 +13,7 @@ import { resolvePickerUrl, type PickerLinkItem } from '@/lib/links'
 export interface ProjectListingItem {
   id: string | number
   title: string
+  description?: string | null
   slug: string
   status: 'Live' | 'Code Only' | 'In Progress'
   categoryName?: string | null
@@ -126,6 +127,11 @@ export function ProjectListingBlock({
                         {project.title}
                       </Link>
                     </Heading>
+                    {project.description && (
+                      <Text variant="description" className="mt-2 line-clamp-2">
+                        {project.description}
+                      </Text>
+                    )}
                     <Badge variant={statusVariant} className="shrink-0">
                       {project.status === 'Live' ? (
                         <CheckCircle2 size={13} strokeWidth={1.8} aria-hidden="true" />

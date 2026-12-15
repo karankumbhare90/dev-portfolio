@@ -188,12 +188,14 @@ export default async function ProjectsListingRoute({
           >
             {projectsRes.docs.map((project) => {
               const cover =
-                (typeof project.coverImage === 'object' && project.coverImage?.url
-                  ? project.coverImage
-                  : null) ||
                 (typeof project.listingImage === 'object' && project.listingImage?.url
                   ? project.listingImage
+                  : null) ||
+                (typeof project.coverImage === 'object' && project.coverImage?.url
+                  ? project.coverImage
                   : null)
+              const cardTitle = project.listingTitle?.trim() || project.title
+              const cardSummary = project.listingSummary?.trim() || null
               const statusVariant =
                 project.status === 'Live'
                   ? 'live'
@@ -217,9 +219,14 @@ export default async function ProjectsListingRoute({
                   <div className="flex flex-1 flex-col p-4 md:p-6">
                     <Heading as="h3" className="text-[16px] leading-[24px]">
                       <Link href={`/projects/${project.slug}`} className="hover:text-accent">
-                        {project.title}
+                        {cardTitle}
                       </Link>
                     </Heading>
+                    {cardSummary && (
+                      <Text variant="description" className="mt-2 line-clamp-2">
+                        {cardSummary}
+                      </Text>
+                    )}
                     {(project.techTags ?? []).length > 0 && (
                       <div className="mt-3 flex flex-wrap gap-1.5">
                         {(project.techTags ?? []).slice(0, 4).map((t, idx) => (
