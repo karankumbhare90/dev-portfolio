@@ -9,6 +9,11 @@ import {
   type TimelineEntry,
 } from '@/components/blocks/TimelineBlock'
 import { HowItWorksBlock, type ProcessStepItem } from '@/components/blocks/HowItWorksBlock'
+import {
+  OpenSourceBlock,
+  type OpenSourceHighlightItem,
+  type OpenSourceProfileItem,
+} from '@/components/blocks/OpenSourceBlock'
 
 interface LexicalNode {
   text?: string
@@ -80,6 +85,8 @@ export interface PageBlock {
   educationItems?: TimelineEntry[] | null
   achievements?: AchievementItem[] | null
   steps?: ProcessStepItem[] | null
+  highlights?: OpenSourceHighlightItem[] | null
+  profiles?: OpenSourceProfileItem[] | null
 }
 
 export function RenderBlocks({ blocks }: { blocks?: PageBlock[] | null }) {
@@ -194,6 +201,23 @@ export function RenderBlocks({ blocks }: { blocks?: PageBlock[] | null }) {
                   : extractPlainText(block.description)
               }
               steps={block.steps}
+            />
+          )
+        }
+        if (block.blockType === 'openSource') {
+          return (
+            <OpenSourceBlock
+              key={key}
+              subheading={block.subheading}
+              heading={block.heading}
+              headingSize={block.headingSize}
+              description={
+                typeof block.description === 'string'
+                  ? block.description
+                  : extractPlainText(block.description)
+              }
+              highlights={block.highlights}
+              profiles={block.profiles}
             />
           )
         }

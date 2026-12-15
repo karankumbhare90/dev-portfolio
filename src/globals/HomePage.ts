@@ -12,6 +12,7 @@ import { TextWithImage } from '@/blocks/TextWithImage'
 import { ServicesGrid } from '@/blocks/ServicesGrid'
 import { Timeline } from '@/blocks/Timeline'
 import { HowItWorks } from '@/blocks/HowItWorks'
+import { OpenSource } from '@/blocks/OpenSource'
 
 export const HomePage: GlobalConfig = {
   slug: 'home-page',
@@ -45,7 +46,7 @@ export const HomePage: GlobalConfig = {
               name: 'blocks',
               label: 'Block list',
               type: 'blocks',
-              blocks: [HeroBanner, StatsCounters, TextWithImage, ServicesGrid, Timeline, HowItWorks],
+              blocks: [HeroBanner, StatsCounters, TextWithImage, ServicesGrid, Timeline, HowItWorks, OpenSource],
             },
           ],
         },
