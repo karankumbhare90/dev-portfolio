@@ -55,6 +55,25 @@ export const getHomePageCached = unstable_cache(
   { revalidate: 60, tags: ['home-page'] },
 )
 
+export const getProjectsCached = unstable_cache(
+  async () => {
+    try {
+      const payload = await getPayload({ config })
+      const res = await payload.find({
+        collection: 'projects',
+        limit: 20,
+        depth: 2,
+        sort: '-createdAt',
+      })
+      return res.docs
+    } catch {
+      return []
+    }
+  },
+  ['projects-list'],
+  { revalidate: 60, tags: ['projects-list'] },
+)
+
 export interface PickerLinkItem {
   label?: string | null
   icon?: string | null

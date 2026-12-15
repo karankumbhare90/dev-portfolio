@@ -21,6 +21,10 @@ import {
   type ContactInfoData,
   type ContactSocialLink,
 } from '@/components/blocks/ContactUsBlock'
+import {
+  ProjectListingBlock,
+  type ProjectListingItem,
+} from '@/components/blocks/ProjectListingBlock'
 
 interface LexicalNode {
   text?: string
@@ -96,16 +100,19 @@ export interface PageBlock {
   profiles?: OpenSourceProfileItem[] | null
   items?: FaqItem[] | null
   textAlign?: 'left' | 'center' | 'right' | null
+  limit?: number | null
 }
 
 export function RenderBlocks({
   blocks,
   contactInfo,
   socialLinks,
+  projects,
 }: {
   blocks?: PageBlock[] | null
   contactInfo?: ContactInfoData | null
   socialLinks?: ContactSocialLink[] | null
+  projects?: ProjectListingItem[] | null
 }) {
   if (!blocks || blocks.length === 0) return null
 
@@ -284,6 +291,24 @@ export function RenderBlocks({
               }
               contactInfo={contactInfo}
               socialLinks={socialLinks}
+            />
+          )
+        }
+        if (block.blockType === 'projectListing') {
+          return (
+            <ProjectListingBlock
+              key={key}
+              subheading={block.subheading}
+              heading={block.heading}
+              headingSize={block.headingSize}
+              description={
+                typeof block.description === 'string'
+                  ? block.description
+                  : extractPlainText(block.description)
+              }
+              limit={block.limit}
+              buttons={block.buttons}
+              projects={projects}
             />
           )
         }

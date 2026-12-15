@@ -1,5 +1,4 @@
 import type { GlobalConfig } from 'payload'
-import { revalidateTag } from 'next/cache'
 import {
   listingContentTab,
   navigationTab,
@@ -16,6 +15,7 @@ import { OpenSource } from '@/blocks/OpenSource'
 import { FaqAccordion } from '@/blocks/FaqAccordion'
 import { CtaBanner } from '@/blocks/CtaBanner'
 import { ContactUs } from '@/blocks/ContactUs'
+import { ProjectListing } from '@/blocks/ProjectListing'
 
 export const HomePage: GlobalConfig = {
   slug: 'home-page',
@@ -28,8 +28,9 @@ export const HomePage: GlobalConfig = {
   },
   hooks: {
     afterChange: [
-      () => {
+      async () => {
         try {
+          const { revalidateTag } = await import('next/cache')
           revalidateTag('home-page')
         } catch {
           // Ignore outside Next.js request/cache context (e.g. unit tests / CLI)
@@ -49,7 +50,7 @@ export const HomePage: GlobalConfig = {
               name: 'blocks',
               label: 'Block list',
               type: 'blocks',
-              blocks: [HeroBanner, StatsCounters, TextWithImage, ServicesGrid, Timeline, HowItWorks, OpenSource, FaqAccordion, CtaBanner, ContactUs],
+              blocks: [HeroBanner, StatsCounters, TextWithImage, ServicesGrid, Timeline, HowItWorks, OpenSource, FaqAccordion, CtaBanner, ContactUs, ProjectListing],
             },
           ],
         },

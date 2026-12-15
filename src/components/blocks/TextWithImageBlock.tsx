@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { CheckCircle2 } from 'lucide-react'
 import { Heading, Text } from '@/components/ui/Typography'
 import { ICON_MAP } from '@/lib/icons'
-import { resolvePickerUrl, type PickerLinkItem } from '@/lib/siteData'
+import { resolvePickerUrl, type PickerLinkItem } from '@/lib/links'
 
 export interface TextWithImageButton extends PickerLinkItem {
   buttonStyle?: 'primary' | 'secondary' | 'ghost' | null
