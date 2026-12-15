@@ -827,6 +827,101 @@ export interface Page {
             blockName?: string | null;
             blockType: 'faqAccordion';
           }
+        | {
+            heading: string;
+            headingSize?: ('h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+            description?: string | null;
+            textAlign?: ('left' | 'center' | 'right') | null;
+            buttons?:
+              | {
+                  label: string;
+                  linkType?: ('internal' | 'external') | null;
+                  internalLink?:
+                    | ({
+                        relationTo: 'pages';
+                        value: number | Page;
+                      } | null)
+                    | ({
+                        relationTo: 'blog-posts';
+                        value: number | BlogPost;
+                      } | null)
+                    | ({
+                        relationTo: 'projects';
+                        value: number | Project;
+                      } | null)
+                    | ({
+                        relationTo: 'media';
+                        value: number | Media;
+                      } | null);
+                  link?: string | null;
+                  linkTitle?: string | null;
+                  buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
+                  buttonIcon?:
+                    | (
+                        | 'Github'
+                        | 'Linkedin'
+                        | 'Code2'
+                        | 'Globe'
+                        | 'Mail'
+                        | 'Phone'
+                        | 'MapPin'
+                        | 'ExternalLink'
+                        | 'ArrowRight'
+                        | 'FileText'
+                        | 'Briefcase'
+                        | 'Folder'
+                        | 'Layers'
+                        | 'Terminal'
+                        | 'Cpu'
+                        | 'Zap'
+                        | 'Shield'
+                        | 'Twitter'
+                        | 'Youtube'
+                        | 'Instagram'
+                        | 'Atom'
+                        | 'Triangle'
+                        | 'Wind'
+                        | 'Braces'
+                        | 'FileCode'
+                        | 'Database'
+                        | 'Server'
+                        | 'ShoppingBag'
+                        | 'GitBranch'
+                        | 'Package'
+                        | 'Palette'
+                        | 'Layout'
+                        | 'Cloud'
+                        | 'Wrench'
+                        | 'Sparkles'
+                        | 'Blocks'
+                        | 'Send'
+                        | 'Code'
+                        | 'HardDrive'
+                        | 'Leaf'
+                        | 'Box'
+                        | 'Figma'
+                        | 'Compass'
+                        | 'FlaskConical'
+                        | 'Network'
+                        | 'Settings'
+                        | 'Workflow'
+                        | 'Rocket'
+                        | 'Lock'
+                        | 'Store'
+                        | 'Accessibility'
+                        | 'Award'
+                        | 'GraduationCap'
+                      )
+                    | null;
+                  buttonIconPosition?: ('left' | 'right') | null;
+                  openInNewTab?: boolean | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ctaBanner';
+          }
       )[]
     | null;
   navigationTitle?: string | null;
@@ -1508,6 +1603,101 @@ export interface BlogPost {
             id?: string | null;
             blockName?: string | null;
             blockType: 'faqAccordion';
+          }
+        | {
+            heading: string;
+            headingSize?: ('h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+            description?: string | null;
+            textAlign?: ('left' | 'center' | 'right') | null;
+            buttons?:
+              | {
+                  label: string;
+                  linkType?: ('internal' | 'external') | null;
+                  internalLink?:
+                    | ({
+                        relationTo: 'pages';
+                        value: number | Page;
+                      } | null)
+                    | ({
+                        relationTo: 'blog-posts';
+                        value: number | BlogPost;
+                      } | null)
+                    | ({
+                        relationTo: 'projects';
+                        value: number | Project;
+                      } | null)
+                    | ({
+                        relationTo: 'media';
+                        value: number | Media;
+                      } | null);
+                  link?: string | null;
+                  linkTitle?: string | null;
+                  buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
+                  buttonIcon?:
+                    | (
+                        | 'Github'
+                        | 'Linkedin'
+                        | 'Code2'
+                        | 'Globe'
+                        | 'Mail'
+                        | 'Phone'
+                        | 'MapPin'
+                        | 'ExternalLink'
+                        | 'ArrowRight'
+                        | 'FileText'
+                        | 'Briefcase'
+                        | 'Folder'
+                        | 'Layers'
+                        | 'Terminal'
+                        | 'Cpu'
+                        | 'Zap'
+                        | 'Shield'
+                        | 'Twitter'
+                        | 'Youtube'
+                        | 'Instagram'
+                        | 'Atom'
+                        | 'Triangle'
+                        | 'Wind'
+                        | 'Braces'
+                        | 'FileCode'
+                        | 'Database'
+                        | 'Server'
+                        | 'ShoppingBag'
+                        | 'GitBranch'
+                        | 'Package'
+                        | 'Palette'
+                        | 'Layout'
+                        | 'Cloud'
+                        | 'Wrench'
+                        | 'Sparkles'
+                        | 'Blocks'
+                        | 'Send'
+                        | 'Code'
+                        | 'HardDrive'
+                        | 'Leaf'
+                        | 'Box'
+                        | 'Figma'
+                        | 'Compass'
+                        | 'FlaskConical'
+                        | 'Network'
+                        | 'Settings'
+                        | 'Workflow'
+                        | 'Rocket'
+                        | 'Lock'
+                        | 'Store'
+                        | 'Accessibility'
+                        | 'Award'
+                        | 'GraduationCap'
+                      )
+                    | null;
+                  buttonIconPosition?: ('left' | 'right') | null;
+                  openInNewTab?: boolean | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ctaBanner';
           }
       )[]
     | null;
@@ -2194,6 +2384,101 @@ export interface Project {
             blockName?: string | null;
             blockType: 'faqAccordion';
           }
+        | {
+            heading: string;
+            headingSize?: ('h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+            description?: string | null;
+            textAlign?: ('left' | 'center' | 'right') | null;
+            buttons?:
+              | {
+                  label: string;
+                  linkType?: ('internal' | 'external') | null;
+                  internalLink?:
+                    | ({
+                        relationTo: 'pages';
+                        value: number | Page;
+                      } | null)
+                    | ({
+                        relationTo: 'blog-posts';
+                        value: number | BlogPost;
+                      } | null)
+                    | ({
+                        relationTo: 'projects';
+                        value: number | Project;
+                      } | null)
+                    | ({
+                        relationTo: 'media';
+                        value: number | Media;
+                      } | null);
+                  link?: string | null;
+                  linkTitle?: string | null;
+                  buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
+                  buttonIcon?:
+                    | (
+                        | 'Github'
+                        | 'Linkedin'
+                        | 'Code2'
+                        | 'Globe'
+                        | 'Mail'
+                        | 'Phone'
+                        | 'MapPin'
+                        | 'ExternalLink'
+                        | 'ArrowRight'
+                        | 'FileText'
+                        | 'Briefcase'
+                        | 'Folder'
+                        | 'Layers'
+                        | 'Terminal'
+                        | 'Cpu'
+                        | 'Zap'
+                        | 'Shield'
+                        | 'Twitter'
+                        | 'Youtube'
+                        | 'Instagram'
+                        | 'Atom'
+                        | 'Triangle'
+                        | 'Wind'
+                        | 'Braces'
+                        | 'FileCode'
+                        | 'Database'
+                        | 'Server'
+                        | 'ShoppingBag'
+                        | 'GitBranch'
+                        | 'Package'
+                        | 'Palette'
+                        | 'Layout'
+                        | 'Cloud'
+                        | 'Wrench'
+                        | 'Sparkles'
+                        | 'Blocks'
+                        | 'Send'
+                        | 'Code'
+                        | 'HardDrive'
+                        | 'Leaf'
+                        | 'Box'
+                        | 'Figma'
+                        | 'Compass'
+                        | 'FlaskConical'
+                        | 'Network'
+                        | 'Settings'
+                        | 'Workflow'
+                        | 'Rocket'
+                        | 'Lock'
+                        | 'Store'
+                        | 'Accessibility'
+                        | 'Award'
+                        | 'GraduationCap'
+                      )
+                    | null;
+                  buttonIconPosition?: ('left' | 'right') | null;
+                  openInNewTab?: boolean | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ctaBanner';
+          }
       )[]
     | null;
   navigationTitle?: string | null;
@@ -2569,6 +2854,30 @@ export interface PagesSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        ctaBanner?:
+          | T
+          | {
+              heading?: T;
+              headingSize?: T;
+              description?: T;
+              textAlign?: T;
+              buttons?:
+                | T
+                | {
+                    label?: T;
+                    linkType?: T;
+                    internalLink?: T;
+                    link?: T;
+                    linkTitle?: T;
+                    buttonStyle?: T;
+                    buttonIcon?: T;
+                    buttonIconPosition?: T;
+                    openInNewTab?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
       };
   navigationTitle?: T;
   hideFromAllNavigation?: T;
@@ -2813,6 +3122,30 @@ export interface BlogPostsSelect<T extends boolean = true> {
                 | {
                     question?: T;
                     answer?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        ctaBanner?:
+          | T
+          | {
+              heading?: T;
+              headingSize?: T;
+              description?: T;
+              textAlign?: T;
+              buttons?:
+                | T
+                | {
+                    label?: T;
+                    linkType?: T;
+                    internalLink?: T;
+                    link?: T;
+                    linkTitle?: T;
+                    buttonStyle?: T;
+                    buttonIcon?: T;
+                    buttonIconPosition?: T;
+                    openInNewTab?: T;
                     id?: T;
                   };
               id?: T;
@@ -3081,6 +3414,30 @@ export interface ProjectsSelect<T extends boolean = true> {
                 | {
                     question?: T;
                     answer?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        ctaBanner?:
+          | T
+          | {
+              heading?: T;
+              headingSize?: T;
+              description?: T;
+              textAlign?: T;
+              buttons?:
+                | T
+                | {
+                    label?: T;
+                    linkType?: T;
+                    internalLink?: T;
+                    link?: T;
+                    linkTitle?: T;
+                    buttonStyle?: T;
+                    buttonIcon?: T;
+                    buttonIconPosition?: T;
+                    openInNewTab?: T;
                     id?: T;
                   };
               id?: T;
@@ -4136,6 +4493,101 @@ export interface HomePage {
             blockName?: string | null;
             blockType: 'faqAccordion';
           }
+        | {
+            heading: string;
+            headingSize?: ('h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+            description?: string | null;
+            textAlign?: ('left' | 'center' | 'right') | null;
+            buttons?:
+              | {
+                  label: string;
+                  linkType?: ('internal' | 'external') | null;
+                  internalLink?:
+                    | ({
+                        relationTo: 'pages';
+                        value: number | Page;
+                      } | null)
+                    | ({
+                        relationTo: 'blog-posts';
+                        value: number | BlogPost;
+                      } | null)
+                    | ({
+                        relationTo: 'projects';
+                        value: number | Project;
+                      } | null)
+                    | ({
+                        relationTo: 'media';
+                        value: number | Media;
+                      } | null);
+                  link?: string | null;
+                  linkTitle?: string | null;
+                  buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
+                  buttonIcon?:
+                    | (
+                        | 'Github'
+                        | 'Linkedin'
+                        | 'Code2'
+                        | 'Globe'
+                        | 'Mail'
+                        | 'Phone'
+                        | 'MapPin'
+                        | 'ExternalLink'
+                        | 'ArrowRight'
+                        | 'FileText'
+                        | 'Briefcase'
+                        | 'Folder'
+                        | 'Layers'
+                        | 'Terminal'
+                        | 'Cpu'
+                        | 'Zap'
+                        | 'Shield'
+                        | 'Twitter'
+                        | 'Youtube'
+                        | 'Instagram'
+                        | 'Atom'
+                        | 'Triangle'
+                        | 'Wind'
+                        | 'Braces'
+                        | 'FileCode'
+                        | 'Database'
+                        | 'Server'
+                        | 'ShoppingBag'
+                        | 'GitBranch'
+                        | 'Package'
+                        | 'Palette'
+                        | 'Layout'
+                        | 'Cloud'
+                        | 'Wrench'
+                        | 'Sparkles'
+                        | 'Blocks'
+                        | 'Send'
+                        | 'Code'
+                        | 'HardDrive'
+                        | 'Leaf'
+                        | 'Box'
+                        | 'Figma'
+                        | 'Compass'
+                        | 'FlaskConical'
+                        | 'Network'
+                        | 'Settings'
+                        | 'Workflow'
+                        | 'Rocket'
+                        | 'Lock'
+                        | 'Store'
+                        | 'Accessibility'
+                        | 'Award'
+                        | 'GraduationCap'
+                      )
+                    | null;
+                  buttonIconPosition?: ('left' | 'right') | null;
+                  openInNewTab?: boolean | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ctaBanner';
+          }
       )[]
     | null;
   navigationTitle?: string | null;
@@ -4797,6 +5249,101 @@ export interface BlogLandingPage {
             id?: string | null;
             blockName?: string | null;
             blockType: 'faqAccordion';
+          }
+        | {
+            heading: string;
+            headingSize?: ('h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+            description?: string | null;
+            textAlign?: ('left' | 'center' | 'right') | null;
+            buttons?:
+              | {
+                  label: string;
+                  linkType?: ('internal' | 'external') | null;
+                  internalLink?:
+                    | ({
+                        relationTo: 'pages';
+                        value: number | Page;
+                      } | null)
+                    | ({
+                        relationTo: 'blog-posts';
+                        value: number | BlogPost;
+                      } | null)
+                    | ({
+                        relationTo: 'projects';
+                        value: number | Project;
+                      } | null)
+                    | ({
+                        relationTo: 'media';
+                        value: number | Media;
+                      } | null);
+                  link?: string | null;
+                  linkTitle?: string | null;
+                  buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
+                  buttonIcon?:
+                    | (
+                        | 'Github'
+                        | 'Linkedin'
+                        | 'Code2'
+                        | 'Globe'
+                        | 'Mail'
+                        | 'Phone'
+                        | 'MapPin'
+                        | 'ExternalLink'
+                        | 'ArrowRight'
+                        | 'FileText'
+                        | 'Briefcase'
+                        | 'Folder'
+                        | 'Layers'
+                        | 'Terminal'
+                        | 'Cpu'
+                        | 'Zap'
+                        | 'Shield'
+                        | 'Twitter'
+                        | 'Youtube'
+                        | 'Instagram'
+                        | 'Atom'
+                        | 'Triangle'
+                        | 'Wind'
+                        | 'Braces'
+                        | 'FileCode'
+                        | 'Database'
+                        | 'Server'
+                        | 'ShoppingBag'
+                        | 'GitBranch'
+                        | 'Package'
+                        | 'Palette'
+                        | 'Layout'
+                        | 'Cloud'
+                        | 'Wrench'
+                        | 'Sparkles'
+                        | 'Blocks'
+                        | 'Send'
+                        | 'Code'
+                        | 'HardDrive'
+                        | 'Leaf'
+                        | 'Box'
+                        | 'Figma'
+                        | 'Compass'
+                        | 'FlaskConical'
+                        | 'Network'
+                        | 'Settings'
+                        | 'Workflow'
+                        | 'Rocket'
+                        | 'Lock'
+                        | 'Store'
+                        | 'Accessibility'
+                        | 'Award'
+                        | 'GraduationCap'
+                      )
+                    | null;
+                  buttonIconPosition?: ('left' | 'right') | null;
+                  openInNewTab?: boolean | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ctaBanner';
           }
       )[]
     | null;
@@ -5460,6 +6007,101 @@ export interface ProjectListingPage {
             blockName?: string | null;
             blockType: 'faqAccordion';
           }
+        | {
+            heading: string;
+            headingSize?: ('h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+            description?: string | null;
+            textAlign?: ('left' | 'center' | 'right') | null;
+            buttons?:
+              | {
+                  label: string;
+                  linkType?: ('internal' | 'external') | null;
+                  internalLink?:
+                    | ({
+                        relationTo: 'pages';
+                        value: number | Page;
+                      } | null)
+                    | ({
+                        relationTo: 'blog-posts';
+                        value: number | BlogPost;
+                      } | null)
+                    | ({
+                        relationTo: 'projects';
+                        value: number | Project;
+                      } | null)
+                    | ({
+                        relationTo: 'media';
+                        value: number | Media;
+                      } | null);
+                  link?: string | null;
+                  linkTitle?: string | null;
+                  buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
+                  buttonIcon?:
+                    | (
+                        | 'Github'
+                        | 'Linkedin'
+                        | 'Code2'
+                        | 'Globe'
+                        | 'Mail'
+                        | 'Phone'
+                        | 'MapPin'
+                        | 'ExternalLink'
+                        | 'ArrowRight'
+                        | 'FileText'
+                        | 'Briefcase'
+                        | 'Folder'
+                        | 'Layers'
+                        | 'Terminal'
+                        | 'Cpu'
+                        | 'Zap'
+                        | 'Shield'
+                        | 'Twitter'
+                        | 'Youtube'
+                        | 'Instagram'
+                        | 'Atom'
+                        | 'Triangle'
+                        | 'Wind'
+                        | 'Braces'
+                        | 'FileCode'
+                        | 'Database'
+                        | 'Server'
+                        | 'ShoppingBag'
+                        | 'GitBranch'
+                        | 'Package'
+                        | 'Palette'
+                        | 'Layout'
+                        | 'Cloud'
+                        | 'Wrench'
+                        | 'Sparkles'
+                        | 'Blocks'
+                        | 'Send'
+                        | 'Code'
+                        | 'HardDrive'
+                        | 'Leaf'
+                        | 'Box'
+                        | 'Figma'
+                        | 'Compass'
+                        | 'FlaskConical'
+                        | 'Network'
+                        | 'Settings'
+                        | 'Workflow'
+                        | 'Rocket'
+                        | 'Lock'
+                        | 'Store'
+                        | 'Accessibility'
+                        | 'Award'
+                        | 'GraduationCap'
+                      )
+                    | null;
+                  buttonIconPosition?: ('left' | 'right') | null;
+                  openInNewTab?: boolean | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ctaBanner';
+          }
       )[]
     | null;
   navigationTitle?: string | null;
@@ -5823,6 +6465,30 @@ export interface HomePageSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        ctaBanner?:
+          | T
+          | {
+              heading?: T;
+              headingSize?: T;
+              description?: T;
+              textAlign?: T;
+              buttons?:
+                | T
+                | {
+                    label?: T;
+                    linkType?: T;
+                    internalLink?: T;
+                    link?: T;
+                    linkTitle?: T;
+                    buttonStyle?: T;
+                    buttonIcon?: T;
+                    buttonIconPosition?: T;
+                    openInNewTab?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
       };
   navigationTitle?: T;
   hideFromAllNavigation?: T;
@@ -6067,6 +6733,30 @@ export interface BlogLandingPageSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        ctaBanner?:
+          | T
+          | {
+              heading?: T;
+              headingSize?: T;
+              description?: T;
+              textAlign?: T;
+              buttons?:
+                | T
+                | {
+                    label?: T;
+                    linkType?: T;
+                    internalLink?: T;
+                    link?: T;
+                    linkTitle?: T;
+                    buttonStyle?: T;
+                    buttonIcon?: T;
+                    buttonIconPosition?: T;
+                    openInNewTab?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
       };
   navigationTitle?: T;
   hideFromAllNavigation?: T;
@@ -6306,6 +6996,30 @@ export interface ProjectListingPageSelect<T extends boolean = true> {
                 | {
                     question?: T;
                     answer?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        ctaBanner?:
+          | T
+          | {
+              heading?: T;
+              headingSize?: T;
+              description?: T;
+              textAlign?: T;
+              buttons?:
+                | T
+                | {
+                    label?: T;
+                    linkType?: T;
+                    internalLink?: T;
+                    link?: T;
+                    linkTitle?: T;
+                    buttonStyle?: T;
+                    buttonIcon?: T;
+                    buttonIconPosition?: T;
+                    openInNewTab?: T;
                     id?: T;
                   };
               id?: T;
