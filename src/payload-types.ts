@@ -811,6 +811,22 @@ export interface Page {
             blockName?: string | null;
             blockType: 'openSource';
           }
+        | {
+            subheading?: string | null;
+            heading?: string | null;
+            headingSize?: ('h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+            description?: string | null;
+            items?:
+              | {
+                  question: string;
+                  answer: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'faqAccordion';
+          }
       )[]
     | null;
   navigationTitle?: string | null;
@@ -1476,6 +1492,22 @@ export interface BlogPost {
             id?: string | null;
             blockName?: string | null;
             blockType: 'openSource';
+          }
+        | {
+            subheading?: string | null;
+            heading?: string | null;
+            headingSize?: ('h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+            description?: string | null;
+            items?:
+              | {
+                  question: string;
+                  answer: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'faqAccordion';
           }
       )[]
     | null;
@@ -2146,6 +2178,22 @@ export interface Project {
             blockName?: string | null;
             blockType: 'openSource';
           }
+        | {
+            subheading?: string | null;
+            heading?: string | null;
+            headingSize?: ('h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+            description?: string | null;
+            items?:
+              | {
+                  question: string;
+                  answer: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'faqAccordion';
+          }
       )[]
     | null;
   navigationTitle?: string | null;
@@ -2504,6 +2552,23 @@ export interface PagesSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        faqAccordion?:
+          | T
+          | {
+              subheading?: T;
+              heading?: T;
+              headingSize?: T;
+              description?: T;
+              items?:
+                | T
+                | {
+                    question?: T;
+                    answer?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
       };
   navigationTitle?: T;
   hideFromAllNavigation?: T;
@@ -2731,6 +2796,23 @@ export interface BlogPostsSelect<T extends boolean = true> {
                     handle?: T;
                     buttonLabel?: T;
                     url?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        faqAccordion?:
+          | T
+          | {
+              subheading?: T;
+              heading?: T;
+              headingSize?: T;
+              description?: T;
+              items?:
+                | T
+                | {
+                    question?: T;
+                    answer?: T;
                     id?: T;
                   };
               id?: T;
@@ -2982,6 +3064,23 @@ export interface ProjectsSelect<T extends boolean = true> {
                     handle?: T;
                     buttonLabel?: T;
                     url?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        faqAccordion?:
+          | T
+          | {
+              subheading?: T;
+              heading?: T;
+              headingSize?: T;
+              description?: T;
+              items?:
+                | T
+                | {
+                    question?: T;
+                    answer?: T;
                     id?: T;
                   };
               id?: T;
@@ -4021,6 +4120,22 @@ export interface HomePage {
             blockName?: string | null;
             blockType: 'openSource';
           }
+        | {
+            subheading?: string | null;
+            heading?: string | null;
+            headingSize?: ('h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+            description?: string | null;
+            items?:
+              | {
+                  question: string;
+                  answer: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'faqAccordion';
+          }
       )[]
     | null;
   navigationTitle?: string | null;
@@ -4666,6 +4781,22 @@ export interface BlogLandingPage {
             id?: string | null;
             blockName?: string | null;
             blockType: 'openSource';
+          }
+        | {
+            subheading?: string | null;
+            heading?: string | null;
+            headingSize?: ('h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+            description?: string | null;
+            items?:
+              | {
+                  question: string;
+                  answer: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'faqAccordion';
           }
       )[]
     | null;
@@ -5313,6 +5444,22 @@ export interface ProjectListingPage {
             blockName?: string | null;
             blockType: 'openSource';
           }
+        | {
+            subheading?: string | null;
+            heading?: string | null;
+            headingSize?: ('h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+            description?: string | null;
+            items?:
+              | {
+                  question: string;
+                  answer: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'faqAccordion';
+          }
       )[]
     | null;
   navigationTitle?: string | null;
@@ -5659,6 +5806,23 @@ export interface HomePageSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        faqAccordion?:
+          | T
+          | {
+              subheading?: T;
+              heading?: T;
+              headingSize?: T;
+              description?: T;
+              items?:
+                | T
+                | {
+                    question?: T;
+                    answer?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
       };
   navigationTitle?: T;
   hideFromAllNavigation?: T;
@@ -5886,6 +6050,23 @@ export interface BlogLandingPageSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        faqAccordion?:
+          | T
+          | {
+              subheading?: T;
+              heading?: T;
+              headingSize?: T;
+              description?: T;
+              items?:
+                | T
+                | {
+                    question?: T;
+                    answer?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
       };
   navigationTitle?: T;
   hideFromAllNavigation?: T;
@@ -6108,6 +6289,23 @@ export interface ProjectListingPageSelect<T extends boolean = true> {
                     handle?: T;
                     buttonLabel?: T;
                     url?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        faqAccordion?:
+          | T
+          | {
+              subheading?: T;
+              heading?: T;
+              headingSize?: T;
+              description?: T;
+              items?:
+                | T
+                | {
+                    question?: T;
+                    answer?: T;
                     id?: T;
                   };
               id?: T;

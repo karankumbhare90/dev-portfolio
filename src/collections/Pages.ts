@@ -13,6 +13,7 @@ import { ServicesGrid } from '@/blocks/ServicesGrid'
 import { Timeline } from '@/blocks/Timeline'
 import { HowItWorks } from '@/blocks/HowItWorks'
 import { OpenSource } from '@/blocks/OpenSource'
+import { FaqAccordion } from '@/blocks/FaqAccordion'
 
 export const Pages: CollectionConfig = {
   slug: 'pages',
@@ -60,7 +61,7 @@ export const Pages: CollectionConfig = {
               name: 'blocks',
               label: 'Block list',
               type: 'blocks',
-              blocks: [HeroBanner, StatsCounters, TextWithImage, ServicesGrid, Timeline, HowItWorks, OpenSource],
+              blocks: [HeroBanner, StatsCounters, TextWithImage, ServicesGrid, Timeline, HowItWorks, OpenSource, FaqAccordion],
             },
           ],
         },

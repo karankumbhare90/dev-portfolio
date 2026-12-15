@@ -14,6 +14,7 @@ import {
   type OpenSourceHighlightItem,
   type OpenSourceProfileItem,
 } from '@/components/blocks/OpenSourceBlock'
+import { FaqAccordionBlock, type FaqItem } from '@/components/blocks/FaqAccordionBlock'
 
 interface LexicalNode {
   text?: string
@@ -87,6 +88,7 @@ export interface PageBlock {
   steps?: ProcessStepItem[] | null
   highlights?: OpenSourceHighlightItem[] | null
   profiles?: OpenSourceProfileItem[] | null
+  items?: FaqItem[] | null
 }
 
 export function RenderBlocks({ blocks }: { blocks?: PageBlock[] | null }) {
@@ -218,6 +220,22 @@ export function RenderBlocks({ blocks }: { blocks?: PageBlock[] | null }) {
               }
               highlights={block.highlights}
               profiles={block.profiles}
+            />
+          )
+        }
+        if (block.blockType === 'faqAccordion') {
+          return (
+            <FaqAccordionBlock
+              key={key}
+              subheading={block.subheading}
+              heading={block.heading}
+              headingSize={block.headingSize}
+              description={
+                typeof block.description === 'string'
+                  ? block.description
+                  : extractPlainText(block.description)
+              }
+              items={block.items}
             />
           )
         }
