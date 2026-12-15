@@ -127,11 +127,6 @@ export function ProjectListingBlock({
                         {project.title}
                       </Link>
                     </Heading>
-                    {project.description && (
-                      <Text variant="description" className="mt-2 line-clamp-2">
-                        {project.description}
-                      </Text>
-                    )}
                     <Badge variant={statusVariant} className="shrink-0">
                       {project.status === 'Live' ? (
                         <CheckCircle2 size={13} strokeWidth={1.8} aria-hidden="true" />
@@ -143,6 +138,11 @@ export function ProjectListingBlock({
                       {project.status}
                     </Badge>
                   </div>
+                  {project.description && (
+                    <Text variant="description" className="mt-2 line-clamp-2">
+                      {project.description}
+                    </Text>
+                  )}
                   {(project.techTags ?? []).length > 0 && (
                     <div className="mt-3 flex flex-wrap gap-1.5">
                       {(project.techTags ?? []).slice(0, 4).map((tag, idx) => (
@@ -150,7 +150,7 @@ export function ProjectListingBlock({
                       ))}
                     </div>
                   )}
-                  <div className="mt-auto pt-4">
+                  <div className="mt-auto border-t border-border pt-4 mt-4">
                     <Link
                       href={`/projects/${project.slug}`}
                       className="text-[14px] font-medium text-accent hover:underline"
