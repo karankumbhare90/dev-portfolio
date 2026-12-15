@@ -16,6 +16,7 @@ import { FaqAccordion } from '@/blocks/FaqAccordion'
 import { CtaBanner } from '@/blocks/CtaBanner'
 import { ContactUs } from '@/blocks/ContactUs'
 import { ProjectListing } from '@/blocks/ProjectListing'
+import { Text } from '@/blocks/Text'
 
 export const HomePage: GlobalConfig = {
   slug: 'home-page',
@@ -50,7 +51,7 @@ export const HomePage: GlobalConfig = {
               name: 'blocks',
               label: 'Block list',
               type: 'blocks',
-              blocks: [HeroBanner, StatsCounters, TextWithImage, ServicesGrid, Timeline, HowItWorks, OpenSource, FaqAccordion, CtaBanner, ContactUs, ProjectListing],
+              blocks: [HeroBanner, StatsCounters, TextWithImage, ServicesGrid, Timeline, HowItWorks, OpenSource, FaqAccordion, CtaBanner, ContactUs, ProjectListing, Text],
             },
           ],
         },

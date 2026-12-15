@@ -1033,6 +1033,105 @@ export interface Page {
             blockName?: string | null;
             blockType: 'projectListing';
           }
+        | {
+            subheading?: string | null;
+            heading?: string | null;
+            headingSize?: ('h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+            description?: string | null;
+            buttons?:
+              | {
+                  label: string;
+                  linkType?: ('internal' | 'external') | null;
+                  internalLink?:
+                    | ({
+                        relationTo: 'pages';
+                        value: number | Page;
+                      } | null)
+                    | ({
+                        relationTo: 'blog-posts';
+                        value: number | BlogPost;
+                      } | null)
+                    | ({
+                        relationTo: 'projects';
+                        value: number | Project;
+                      } | null)
+                    | ({
+                        relationTo: 'media';
+                        value: number | Media;
+                      } | null);
+                  link?: string | null;
+                  linkTitle?: string | null;
+                  buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
+                  buttonIcon?:
+                    | (
+                        | 'Github'
+                        | 'Linkedin'
+                        | 'Code2'
+                        | 'Globe'
+                        | 'Mail'
+                        | 'Phone'
+                        | 'MapPin'
+                        | 'ExternalLink'
+                        | 'ArrowRight'
+                        | 'FileText'
+                        | 'Briefcase'
+                        | 'Folder'
+                        | 'Layers'
+                        | 'Terminal'
+                        | 'Cpu'
+                        | 'Zap'
+                        | 'Shield'
+                        | 'Twitter'
+                        | 'Youtube'
+                        | 'Instagram'
+                        | 'Atom'
+                        | 'Triangle'
+                        | 'Wind'
+                        | 'Braces'
+                        | 'FileCode'
+                        | 'Database'
+                        | 'Server'
+                        | 'ShoppingBag'
+                        | 'GitBranch'
+                        | 'Package'
+                        | 'Palette'
+                        | 'Layout'
+                        | 'Cloud'
+                        | 'Wrench'
+                        | 'Sparkles'
+                        | 'Blocks'
+                        | 'Send'
+                        | 'Code'
+                        | 'HardDrive'
+                        | 'Leaf'
+                        | 'Box'
+                        | 'Figma'
+                        | 'Compass'
+                        | 'FlaskConical'
+                        | 'Network'
+                        | 'Settings'
+                        | 'Workflow'
+                        | 'Rocket'
+                        | 'Lock'
+                        | 'Store'
+                        | 'Accessibility'
+                        | 'Award'
+                        | 'GraduationCap'
+                      )
+                    | null;
+                  buttonIconPosition?: ('left' | 'right') | null;
+                  openInNewTab?: boolean | null;
+                  id?: string | null;
+                }[]
+              | null;
+            backgroundColor?: ('cream' | 'white') | null;
+            textAlign?: ('left' | 'center' | 'right') | null;
+            hideComponent?: boolean | null;
+            customClass?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'text';
+          }
       )[]
     | null;
   navigationTitle?: string | null;
@@ -3197,6 +3296,34 @@ export interface PagesSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        text?:
+          | T
+          | {
+              subheading?: T;
+              heading?: T;
+              headingSize?: T;
+              description?: T;
+              buttons?:
+                | T
+                | {
+                    label?: T;
+                    linkType?: T;
+                    internalLink?: T;
+                    link?: T;
+                    linkTitle?: T;
+                    buttonStyle?: T;
+                    buttonIcon?: T;
+                    buttonIconPosition?: T;
+                    openInNewTab?: T;
+                    id?: T;
+                  };
+              backgroundColor?: T;
+              textAlign?: T;
+              hideComponent?: T;
+              customClass?: T;
+              id?: T;
+              blockName?: T;
+            };
       };
   navigationTitle?: T;
   hideFromAllNavigation?: T;
@@ -5092,6 +5219,105 @@ export interface HomePage {
             id?: string | null;
             blockName?: string | null;
             blockType: 'projectListing';
+          }
+        | {
+            subheading?: string | null;
+            heading?: string | null;
+            headingSize?: ('h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+            description?: string | null;
+            buttons?:
+              | {
+                  label: string;
+                  linkType?: ('internal' | 'external') | null;
+                  internalLink?:
+                    | ({
+                        relationTo: 'pages';
+                        value: number | Page;
+                      } | null)
+                    | ({
+                        relationTo: 'blog-posts';
+                        value: number | BlogPost;
+                      } | null)
+                    | ({
+                        relationTo: 'projects';
+                        value: number | Project;
+                      } | null)
+                    | ({
+                        relationTo: 'media';
+                        value: number | Media;
+                      } | null);
+                  link?: string | null;
+                  linkTitle?: string | null;
+                  buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
+                  buttonIcon?:
+                    | (
+                        | 'Github'
+                        | 'Linkedin'
+                        | 'Code2'
+                        | 'Globe'
+                        | 'Mail'
+                        | 'Phone'
+                        | 'MapPin'
+                        | 'ExternalLink'
+                        | 'ArrowRight'
+                        | 'FileText'
+                        | 'Briefcase'
+                        | 'Folder'
+                        | 'Layers'
+                        | 'Terminal'
+                        | 'Cpu'
+                        | 'Zap'
+                        | 'Shield'
+                        | 'Twitter'
+                        | 'Youtube'
+                        | 'Instagram'
+                        | 'Atom'
+                        | 'Triangle'
+                        | 'Wind'
+                        | 'Braces'
+                        | 'FileCode'
+                        | 'Database'
+                        | 'Server'
+                        | 'ShoppingBag'
+                        | 'GitBranch'
+                        | 'Package'
+                        | 'Palette'
+                        | 'Layout'
+                        | 'Cloud'
+                        | 'Wrench'
+                        | 'Sparkles'
+                        | 'Blocks'
+                        | 'Send'
+                        | 'Code'
+                        | 'HardDrive'
+                        | 'Leaf'
+                        | 'Box'
+                        | 'Figma'
+                        | 'Compass'
+                        | 'FlaskConical'
+                        | 'Network'
+                        | 'Settings'
+                        | 'Workflow'
+                        | 'Rocket'
+                        | 'Lock'
+                        | 'Store'
+                        | 'Accessibility'
+                        | 'Award'
+                        | 'GraduationCap'
+                      )
+                    | null;
+                  buttonIconPosition?: ('left' | 'right') | null;
+                  openInNewTab?: boolean | null;
+                  id?: string | null;
+                }[]
+              | null;
+            backgroundColor?: ('cream' | 'white') | null;
+            textAlign?: ('left' | 'center' | 'right') | null;
+            hideComponent?: boolean | null;
+            customClass?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'text';
           }
       )[]
     | null;
@@ -7296,6 +7522,34 @@ export interface HomePageSelect<T extends boolean = true> {
                     openInNewTab?: T;
                     id?: T;
                   };
+              id?: T;
+              blockName?: T;
+            };
+        text?:
+          | T
+          | {
+              subheading?: T;
+              heading?: T;
+              headingSize?: T;
+              description?: T;
+              buttons?:
+                | T
+                | {
+                    label?: T;
+                    linkType?: T;
+                    internalLink?: T;
+                    link?: T;
+                    linkTitle?: T;
+                    buttonStyle?: T;
+                    buttonIcon?: T;
+                    buttonIconPosition?: T;
+                    openInNewTab?: T;
+                    id?: T;
+                  };
+              backgroundColor?: T;
+              textAlign?: T;
+              hideComponent?: T;
+              customClass?: T;
               id?: T;
               blockName?: T;
             };

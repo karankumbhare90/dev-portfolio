@@ -17,6 +17,7 @@ import { FaqAccordion } from '@/blocks/FaqAccordion'
 import { CtaBanner } from '@/blocks/CtaBanner'
 import { ContactUs } from '@/blocks/ContactUs'
 import { ProjectListing } from '@/blocks/ProjectListing'
+import { Text } from '@/blocks/Text'
 
 export const Pages: CollectionConfig = {
   slug: 'pages',
@@ -64,7 +65,7 @@ export const Pages: CollectionConfig = {
               name: 'blocks',
               label: 'Block list',
               type: 'blocks',
-              blocks: [HeroBanner, StatsCounters, TextWithImage, ServicesGrid, Timeline, HowItWorks, OpenSource, FaqAccordion, CtaBanner, ContactUs, ProjectListing],
+              blocks: [HeroBanner, StatsCounters, TextWithImage, ServicesGrid, Timeline, HowItWorks, OpenSource, FaqAccordion, CtaBanner, ContactUs, ProjectListing, Text],
             },
           ],
         },

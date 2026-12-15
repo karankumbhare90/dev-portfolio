@@ -25,6 +25,7 @@ import {
   ProjectListingBlock,
   type ProjectListingItem,
 } from '@/components/blocks/ProjectListingBlock'
+import { TextBlock } from '@/components/blocks/TextBlock'
 
 interface LexicalNode {
   text?: string
@@ -294,6 +295,15 @@ export function RenderBlocks({
             />
           )
         }
+        if (block.blockType === 'text') {
+          return (
+            <TextBlock
+              key={block.id || index}
+              {...(block as unknown as React.ComponentProps<typeof TextBlock>)}
+            />
+          )
+        }
+
         if (block.blockType === 'projectListing') {
           return (
             <ProjectListingBlock
