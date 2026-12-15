@@ -193,3 +193,46 @@
 .blog-rte a {
   @apply text-accent underline-offset-4 hover:underline;
 }
+
+
+/* Custom Classes */
+
+.inner-wrap {
+  @apply py-10 md:py-12 lg:py-16;
+}
+
+.padding-top-0 .inner-wrap { @apply pt-0; }
+.padding-top-16 .inner-wrap { @apply pt-3 md:pt-4; }
+.padding-top-24 .inner-wrap { @apply pt-4 md:pt-5 lg:pt-6; }
+.padding-top-32 .inner-wrap { @apply pt-5 md:pt-6 lg:pt-8; }
+.padding-top-40 .inner-wrap { @apply pt-6 md:pt-8 lg:pt-10; }
+.padding-top-48 .inner-wrap { @apply pt-8 md:pt-10 lg:pt-12; }
+.padding-top-56 .inner-wrap { @apply pt-8 md:pt-12 lg:pt-14; }
+.padding-top-64 .inner-wrap { @apply pt-10 md:pt-12 lg:pt-16; }
+.padding-top-72 .inner-wrap { @apply pt-10 md:pt-14 lg:pt-[72px]; }
+.padding-top-80 .inner-wrap { @apply pt-12 md:pt-16 lg:pt-20; }
+.padding-top-96 .inner-wrap { @apply pt-12 md:pt-16 lg:pt-24; }
+
+.padding-bottom-0 .inner-wrap { @apply pb-0; }
+.padding-bottom-16 .inner-wrap { @apply pb-3 md:pb-4; }
+.padding-bottom-24 .inner-wrap { @apply pb-4 md:pb-5 lg:pb-6; }
+.padding-bottom-32 .inner-wrap { @apply pb-5 md:pb-6 lg:pb-8; }
+.padding-bottom-40 .inner-wrap { @apply pb-6 md:pb-8 lg:pb-10; }
+.padding-bottom-48 .inner-wrap { @apply pb-8 md:pb-10 lg:pb-12; }
+.padding-bottom-56 .inner-wrap { @apply pb-8 md:pb-12 lg:pb-14; }
+.padding-bottom-64 .inner-wrap { @apply pb-10 md:pb-12 lg:pb-16; }
+.padding-bottom-72 .inner-wrap { @apply pb-10 md:pb-14 lg:pb-[72px]; }
+.padding-bottom-80 .inner-wrap { @apply pb-12 md:pb-16 lg:pb-20; }
+.padding-bottom-96 .inner-wrap { @apply pb-12 md:pb-16 lg:pb-24; }
+
+.padding-top-bottom-0 .inner-wrap { @apply py-0; }
+.padding-top-bottom-16 .inner-wrap { @apply py-3 md:py-4; }
+.padding-top-bottom-24 .inner-wrap { @apply py-4 md:py-5 lg:py-6; }
+.padding-top-bottom-32 .inner-wrap { @apply py-5 md:py-6 lg:py-8; }
+.padding-top-bottom-40 .inner-wrap { @apply py-6 md:py-8 lg:py-10; }
+.padding-top-bottom-48 .inner-wrap { @apply py-8 md:py-10 lg:py-12; }
+.padding-top-bottom-56 .inner-wrap { @apply py-8 md:py-12 lg:py-14; }
+.padding-top-bottom-64 .inner-wrap { @apply py-10 md:py-12 lg:py-16; }
+.padding-top-bottom-72 .inner-wrap { @apply py-10 md:py-14 lg:py-[72px]; }
+.padding-top-bottom-80 .inner-wrap { @apply py-12 md:py-16 lg:py-20; }
+.padding-top-bottom-96 .inner-wrap { @apply py-12 md:py-16 lg:py-24; }
