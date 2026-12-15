@@ -49,7 +49,7 @@ export function ContactUsBlock({
   const recaptchaSiteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY?.trim()
   const tokenInputRef = useRef<HTMLInputElement>(null)
 
-  useEffect(() => {
+  const refreshRecaptchaToken = () => {
     if (!recaptchaSiteKey) return
     const w = window as unknown as {
       grecaptcha?: { ready: (cb: () => void) => void; execute: (k: string, o: { action: string }) => Promise<string> }
@@ -60,6 +60,11 @@ export function ContactUsBlock({
         if (tokenInputRef.current) tokenInputRef.current.value = token
       })
     })
+  }
+
+  useEffect(() => {
+    refreshRecaptchaToken()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [recaptchaSiteKey, state.status])
 
   const sub = subheading?.trim()
@@ -77,7 +82,8 @@ export function ContactUsBlock({
       {recaptchaSiteKey && (
         <Script
           src={`https://www.google.com/recaptcha/api.js?render=${recaptchaSiteKey}`}
-          strategy="lazyOnload"
+          strategy="afterInteractive"
+          onLoad={refreshRecaptchaToken}
         />
       )}
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
