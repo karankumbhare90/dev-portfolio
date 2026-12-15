@@ -9,6 +9,7 @@ import { Users } from './collections/Users'
 import { Media } from './collections/Media'
 import { Pages } from './collections/Pages'
 import { BlogPosts } from './collections/BlogPosts'
+import { BlogCategories } from './collections/BlogCategories'
 import { Projects } from './collections/Projects'
 import { ProjectCategories } from './collections/ProjectCategories'
 import { GlobalSettings } from './globals/GlobalSettings'
@@ -29,7 +30,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media, Pages, BlogPosts, Projects, ProjectCategories],
+  collections: [Users, Media, Pages, BlogPosts, BlogCategories, Projects, ProjectCategories],
   globals: [
     GlobalSettings,
     Navigation,

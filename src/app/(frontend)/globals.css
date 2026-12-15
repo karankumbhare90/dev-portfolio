@@ -133,3 +133,63 @@
 .animate-marquee:hover {
   animation-play-state: paused;
 }
+
+/* Blog Detail RTE styling */
+.blog-rte h1,
+.blog-rte h2,
+.blog-rte h3,
+.blog-rte h4,
+.blog-rte h5,
+.blog-rte h6 {
+  @apply mt-6 mb-2.5 font-bold tracking-tight text-ink leading-snug sm:mt-8 sm:mb-3;
+}
+
+.blog-rte h1 { @apply text-2xl sm:text-3xl; }
+.blog-rte h2 { @apply text-xl sm:text-2xl; }
+.blog-rte h3 { @apply text-lg sm:text-xl; }
+.blog-rte h4 { @apply text-base sm:text-lg; }
+.blog-rte h5 { @apply text-sm sm:text-base; }
+.blog-rte h6 { @apply text-xs sm:text-sm; }
+
+.blog-rte p {
+  @apply mb-4 text-sm leading-relaxed text-muted sm:text-[15px] sm:leading-[1.75];
+}
+
+.blog-rte ul {
+  @apply my-4 mb-6 flex list-none flex-col gap-2 pl-0;
+}
+
+.blog-rte ul > li {
+  @apply relative pl-5 text-sm leading-relaxed text-muted sm:text-[15px];
+}
+
+.blog-rte ul > li::before {
+  content: '✓';
+  @apply absolute top-0 left-0 font-bold text-emerald-600;
+}
+
+.blog-rte ol {
+  @apply my-4 mb-6 flex list-decimal flex-col gap-2 pl-5;
+}
+
+.blog-rte ol > li {
+  @apply text-sm leading-relaxed text-muted sm:text-[15px];
+}
+
+.blog-rte :not(pre) > code {
+  @apply rounded-md border border-border bg-card px-1.5 py-0.5 font-mono text-xs text-ink sm:text-[13px];
+}
+
+.blog-rte pre {
+  @apply overflow-x-auto rounded-xl bg-card p-3.5 font-mono text-xs leading-relaxed text-ink sm:p-5 sm:text-[13px];
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.blog-rte pre::-webkit-scrollbar {
+  display: none;
+}
+
+.blog-rte a {
+  @apply text-accent underline-offset-4 hover:underline;
+}
