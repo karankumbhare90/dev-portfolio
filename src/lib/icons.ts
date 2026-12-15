@@ -2,6 +2,7 @@ import {
   Accessibility,
   ArrowRight,
   Atom,
+  Award,
   Blocks,
   Box,
   Braces,
@@ -21,6 +22,7 @@ import {
   GitBranch,
   Github,
   Globe,
+  GraduationCap,
   HardDrive,
   Instagram,
   Layers,
@@ -105,4 +107,6 @@ export const ICON_MAP: Record<string, LucideIcon> = {
   Lock,
   Store,
   Accessibility,
+  Award,
+  GraduationCap,
 }

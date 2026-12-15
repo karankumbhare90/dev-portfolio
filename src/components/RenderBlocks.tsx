@@ -3,6 +3,11 @@ import { HeroBannerBlock, type HeroButtonItem, type HeroTechItem } from '@/compo
 import { StatsCountersBlock, type StatsCardItem } from '@/components/blocks/StatsCountersBlock'
 import { TextWithImageBlock } from '@/components/blocks/TextWithImageBlock'
 import { ServicesGridBlock, type ServiceCardItem } from '@/components/blocks/ServicesGridBlock'
+import {
+  TimelineBlock,
+  type AchievementItem,
+  type TimelineEntry,
+} from '@/components/blocks/TimelineBlock'
 
 interface LexicalNode {
   text?: string
@@ -68,6 +73,11 @@ export interface PageBlock {
   cards?: StatsCardItem[] | ServiceCardItem[] | null
   image?: { url?: string | null; alt?: string | null } | number | null
   imagePosition?: 'left' | 'right' | null
+  experienceTitle?: string | null
+  experienceItems?: TimelineEntry[] | null
+  educationTitle?: string | null
+  educationItems?: TimelineEntry[] | null
+  achievements?: AchievementItem[] | null
 }
 
 export function RenderBlocks({ blocks }: { blocks?: PageBlock[] | null }) {
@@ -146,6 +156,26 @@ export function RenderBlocks({ blocks }: { blocks?: PageBlock[] | null }) {
                   : extractPlainText(block.description)
               }
               cards={block.cards as ServiceCardItem[] | null}
+            />
+          )
+        }
+        if (block.blockType === 'timeline') {
+          return (
+            <TimelineBlock
+              key={key}
+              subheading={block.subheading}
+              heading={block.heading}
+              headingSize={block.headingSize}
+              description={
+                typeof block.description === 'string'
+                  ? block.description
+                  : extractPlainText(block.description)
+              }
+              experienceTitle={block.experienceTitle}
+              experienceItems={block.experienceItems}
+              educationTitle={block.educationTitle}
+              educationItems={block.educationItems}
+              achievements={block.achievements}
             />
           )
         }

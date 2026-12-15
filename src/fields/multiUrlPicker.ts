@@ -52,6 +52,8 @@ export const LUCIDE_ICON_OPTIONS = [
   { label: 'Lock (Auth / Security)', value: 'Lock' },
   { label: 'Store (Shopify / Commerce)', value: 'Store' },
   { label: 'Accessibility (A11y / UI)', value: 'Accessibility' },
+  { label: 'Award (Achievement)', value: 'Award' },
+  { label: 'GraduationCap (Education)', value: 'GraduationCap' },
 ]
 
 export interface MultiUrlPickerOptions {
