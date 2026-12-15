@@ -1,6 +1,7 @@
 'use client'
 
-import React, { useActionState } from 'react'
+import React, { useActionState, useEffect, useRef } from 'react'
+import Script from 'next/script'
 import { Mail, MapPin, Phone } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
@@ -45,6 +46,21 @@ export function ContactUsBlock({
   socialLinks,
 }: ContactUsBlockProps) {
   const [state, formAction, isPending] = useActionState(submitContactForm, INITIAL_STATE)
+  const recaptchaSiteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY?.trim()
+  const tokenInputRef = useRef<HTMLInputElement>(null)
+
+  useEffect(() => {
+    if (!recaptchaSiteKey) return
+    const w = window as unknown as {
+      grecaptcha?: { ready: (cb: () => void) => void; execute: (k: string, o: { action: string }) => Promise<string> }
+    }
+    if (!w.grecaptcha) return
+    w.grecaptcha.ready(() => {
+      w.grecaptcha?.execute(recaptchaSiteKey, { action: 'contact' }).then((token) => {
+        if (tokenInputRef.current) tokenInputRef.current.value = token
+      })
+    })
+  }, [recaptchaSiteKey, state.status])
 
   const sub = subheading?.trim()
   const title = heading?.trim()
@@ -58,6 +74,12 @@ export function ContactUsBlock({
 
   return (
     <section className="container-app py-8 md:py-12" id="contact">
+      {recaptchaSiteKey && (
+        <Script
+          src={`https://www.google.com/recaptcha/api.js?render=${recaptchaSiteKey}`}
+          strategy="lazyOnload"
+        />
+      )}
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         <div className="space-y-5 lg:col-span-5">
           {(sub || title || desc) && (
@@ -125,6 +147,7 @@ export function ContactUsBlock({
         <div className="lg:col-span-7">
           <Card>
             <form action={formAction} className="space-y-4" noValidate>
+              <input ref={tokenInputRef} type="hidden" name="recaptchaToken" defaultValue="" />
               {state.status === 'success' && (
                 <div
                   role="status"
