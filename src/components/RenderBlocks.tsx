@@ -8,6 +8,7 @@ import {
   type AchievementItem,
   type TimelineEntry,
 } from '@/components/blocks/TimelineBlock'
+import { HowItWorksBlock, type ProcessStepItem } from '@/components/blocks/HowItWorksBlock'
 
 interface LexicalNode {
   text?: string
@@ -78,6 +79,7 @@ export interface PageBlock {
   educationTitle?: string | null
   educationItems?: TimelineEntry[] | null
   achievements?: AchievementItem[] | null
+  steps?: ProcessStepItem[] | null
 }
 
 export function RenderBlocks({ blocks }: { blocks?: PageBlock[] | null }) {
@@ -176,6 +178,22 @@ export function RenderBlocks({ blocks }: { blocks?: PageBlock[] | null }) {
               educationTitle={block.educationTitle}
               educationItems={block.educationItems}
               achievements={block.achievements}
+            />
+          )
+        }
+        if (block.blockType === 'howItWorks') {
+          return (
+            <HowItWorksBlock
+              key={key}
+              subheading={block.subheading}
+              heading={block.heading}
+              headingSize={block.headingSize}
+              description={
+                typeof block.description === 'string'
+                  ? block.description
+                  : extractPlainText(block.description)
+              }
+              steps={block.steps}
             />
           )
         }
