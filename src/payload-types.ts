@@ -102,6 +102,7 @@ export interface Config {
     'home-page': HomePage;
     'blog-landing-page': BlogLandingPage;
     'project-listing-page': ProjectListingPage;
+    resume: Resume;
   };
   globalsSelect: {
     'global-settings': GlobalSettingsSelect<false> | GlobalSettingsSelect<true>;
@@ -110,6 +111,7 @@ export interface Config {
     'home-page': HomePageSelect<false> | HomePageSelect<true>;
     'blog-landing-page': BlogLandingPageSelect<false> | BlogLandingPageSelect<true>;
     'project-listing-page': ProjectListingPageSelect<false> | ProjectListingPageSelect<true>;
+    resume: ResumeSelect<false> | ResumeSelect<true>;
   };
   locale: null;
   widgets: {
@@ -6802,6 +6804,56 @@ export interface ProjectListingPage {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "resume".
+ */
+export interface Resume {
+  id: number;
+  /**
+   * Defaults to Site Name from Global Settings if left empty.
+   */
+  fullName?: string | null;
+  role: string;
+  availabilityBadge?: string | null;
+  summary: string;
+  experience?:
+    | {
+        role: string;
+        period: string;
+        bullets?:
+          | {
+              text: string;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Projects are pulled automatically from the Projects collection.
+   */
+  maxProjects?: number | null;
+  skillGroups?:
+    | {
+        category: string;
+        items: string;
+        id?: string | null;
+      }[]
+    | null;
+  education?:
+    | {
+        degree: string;
+        period: string;
+        score?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  hireMeLabel?: string | null;
+  hireMeHref?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "global-settings_select".
  */
 export interface GlobalSettingsSelect<T extends boolean = true> {
@@ -7832,6 +7884,50 @@ export interface ProjectListingPageSelect<T extends boolean = true> {
   ogTitle?: T;
   ogDescription?: T;
   ogImage?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "resume_select".
+ */
+export interface ResumeSelect<T extends boolean = true> {
+  fullName?: T;
+  role?: T;
+  availabilityBadge?: T;
+  summary?: T;
+  experience?:
+    | T
+    | {
+        role?: T;
+        period?: T;
+        bullets?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  maxProjects?: T;
+  skillGroups?:
+    | T
+    | {
+        category?: T;
+        items?: T;
+        id?: T;
+      };
+  education?:
+    | T
+    | {
+        degree?: T;
+        period?: T;
+        score?: T;
+        id?: T;
+      };
+  hireMeLabel?: T;
+  hireMeHref?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

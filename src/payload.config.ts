@@ -17,6 +17,7 @@ import { Footer } from './globals/Footer'
 import { HomePage } from './globals/HomePage'
 import { BlogLandingPage } from './globals/BlogLandingPage'
 import { ProjectListingPage } from './globals/ProjectListingPage'
+import { Resume } from './globals/Resume'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -36,6 +37,7 @@ export default buildConfig({
     HomePage,
     BlogLandingPage,
     ProjectListingPage,
+    Resume,
   ],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
