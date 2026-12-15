@@ -16,6 +16,7 @@ import { OpenSource } from '@/blocks/OpenSource'
 import { FaqAccordion } from '@/blocks/FaqAccordion'
 import { CtaBanner } from '@/blocks/CtaBanner'
 import { ContactUs } from '@/blocks/ContactUs'
+import { ProjectListing } from '@/blocks/ProjectListing'
 
 export const BlogLandingPage: GlobalConfig = {
   slug: 'blog-landing-page',
@@ -39,7 +40,7 @@ export const BlogLandingPage: GlobalConfig = {
               name: 'blocks',
               label: 'Block list',
               type: 'blocks',
-              blocks: [HeroBanner, StatsCounters, TextWithImage, ServicesGrid, Timeline, HowItWorks, OpenSource, FaqAccordion, CtaBanner, ContactUs],
+              blocks: [HeroBanner, StatsCounters, TextWithImage, ServicesGrid, Timeline, HowItWorks, OpenSource, FaqAccordion, CtaBanner, ContactUs, ProjectListing],
             },
           ],
         },

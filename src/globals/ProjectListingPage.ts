@@ -16,6 +16,7 @@ import { OpenSource } from '@/blocks/OpenSource'
 import { FaqAccordion } from '@/blocks/FaqAccordion'
 import { CtaBanner } from '@/blocks/CtaBanner'
 import { ContactUs } from '@/blocks/ContactUs'
+import { ProjectListing } from '@/blocks/ProjectListing'
 
 export const ProjectListingPage: GlobalConfig = {
   slug: 'project-listing-page',
@@ -30,6 +31,59 @@ export const ProjectListingPage: GlobalConfig = {
     {
       type: 'tabs',
       tabs: [
+        {
+          label: 'Project Listing Settings',
+          fields: [
+            {
+              name: 'subheading',
+              label: 'Subheading',
+              type: 'text',
+              defaultValue: 'PROJECTS',
+            },
+            {
+              name: 'heading',
+              label: 'Heading',
+              type: 'text',
+              defaultValue: 'All projects.',
+            },
+            {
+              name: 'description',
+              label: 'Description',
+              type: 'textarea',
+            },
+            {
+              name: 'enableFilter',
+              label: 'Enable Filter',
+              type: 'checkbox',
+              defaultValue: true,
+            },
+            {
+              name: 'enableSearchBar',
+              label: 'Enable Search Bar',
+              type: 'checkbox',
+              defaultValue: true,
+            },
+            {
+              name: 'listingLayout',
+              dbName: 'list_layout',
+              label: 'Listing Layout',
+              type: 'select',
+              defaultValue: 'grid',
+              options: [
+                { label: 'Grid', value: 'grid' },
+                { label: 'Column', value: 'column' },
+              ],
+            },
+            {
+              name: 'projectsPerPage',
+              label: 'Projects Per Page',
+              type: 'number',
+              defaultValue: 6,
+              min: 1,
+              max: 50,
+            },
+          ],
+        },
         listingContentTab(),
         bannerTab(),
         {
@@ -39,7 +93,7 @@ export const ProjectListingPage: GlobalConfig = {
               name: 'blocks',
               label: 'Block list',
               type: 'blocks',
-              blocks: [HeroBanner, StatsCounters, TextWithImage, ServicesGrid, Timeline, HowItWorks, OpenSource, FaqAccordion, CtaBanner, ContactUs],
+              blocks: [HeroBanner, StatsCounters, TextWithImage, ServicesGrid, Timeline, HowItWorks, OpenSource, FaqAccordion, CtaBanner, ContactUs, ProjectListing],
             },
           ],
         },
