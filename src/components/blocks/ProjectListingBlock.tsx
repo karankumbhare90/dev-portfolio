@@ -150,13 +150,15 @@ export function ProjectListingBlock({
                       ))}
                     </div>
                   )}
-                  <div className="mt-auto border-t border-border pt-4 mt-4">
-                    <Link
-                      href={`/projects/${project.slug}`}
-                      className="text-[14px] font-medium text-accent hover:underline"
-                    >
-                      View Projects →
-                    </Link>
+                  <div className="mt-auto pt-4">
+                    <div className="border-t border-border pt-4">
+                      <Link
+                        href={`/projects/${project.slug}`}
+                        className="text-[14px] font-medium text-accent hover:underline"
+                      >
+                        View Projects →
+                      </Link>
+                    </div>
                   </div>
                 </div>
               </Card>
