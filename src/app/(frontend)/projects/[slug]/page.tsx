@@ -1,9 +1,10 @@
 import React from 'react'
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { unstable_cache } from 'next/cache'
 import { getPayload } from 'payload'
 import config from '@payload-config'
-import { ExternalLink, Github } from 'lucide-react'
+import { ArrowLeft, CheckCircle2, Clock, Code2, ExternalLink, Github } from 'lucide-react'
 import { Badge, TechTag } from '@/components/ui/Badge'
 import { Card } from '@/components/ui/Card'
 import { Heading, Text } from '@/components/ui/Typography'
@@ -78,9 +79,25 @@ export default async function ProjectDetailPage({
     <>
       <article className="container-app space-y-8 py-8 md:py-12">
         <header className="space-y-4">
+          <Link
+            href="/projects"
+            className="inline-flex items-center gap-1.5 text-[14px] font-medium text-ink hover:underline"
+          >
+            <ArrowLeft size={16} strokeWidth={1.8} aria-hidden="true" />
+            Back to Projects
+          </Link>
           <div className="flex flex-wrap items-center gap-3">
             <Heading as="h6">CASE STUDY</Heading>
-            <Badge variant={statusVariant}>{project.status}</Badge>
+            <Badge variant={statusVariant}>
+              {project.status === 'Live' ? (
+                <CheckCircle2 size={14} strokeWidth={1.8} aria-hidden="true" />
+              ) : project.status === 'Code Only' ? (
+                <Code2 size={14} strokeWidth={1.8} aria-hidden="true" />
+              ) : (
+                <Clock size={14} strokeWidth={1.8} aria-hidden="true" />
+              )}
+              {project.status}
+            </Badge>
             {categoryName && <TechTag>{categoryName}</TechTag>}
           </div>
           <Heading as="h1" hero>
