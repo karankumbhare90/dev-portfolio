@@ -1,5 +1,4 @@
 import type { GlobalConfig } from 'payload'
-import { revalidateTag } from 'next/cache'
 
 export const GlobalSettings: GlobalConfig = {
   slug: 'global-settings',
@@ -12,8 +11,9 @@ export const GlobalSettings: GlobalConfig = {
   },
   hooks: {
     afterChange: [
-      () => {
+      async () => {
         try {
+          const { revalidateTag } = await import('next/cache')
           revalidateTag('global-settings')
         } catch {
           // Ignore outside Next.js request/cache context

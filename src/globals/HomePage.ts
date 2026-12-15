@@ -1,5 +1,4 @@
 import type { GlobalConfig } from 'payload'
-import { revalidateTag } from 'next/cache'
 import {
   listingContentTab,
   navigationTab,
@@ -29,8 +28,9 @@ export const HomePage: GlobalConfig = {
   },
   hooks: {
     afterChange: [
-      () => {
+      async () => {
         try {
+          const { revalidateTag } = await import('next/cache')
           revalidateTag('home-page')
         } catch {
           // Ignore outside Next.js request/cache context (e.g. unit tests / CLI)

@@ -1,5 +1,4 @@
 import type { GlobalConfig } from 'payload'
-import { revalidateTag } from 'next/cache'
 import { multiUrlPicker } from '@/fields/multiUrlPicker'
 
 export const Navigation: GlobalConfig = {
@@ -13,8 +12,9 @@ export const Navigation: GlobalConfig = {
   },
   hooks: {
     afterChange: [
-      () => {
+      async () => {
         try {
+          const { revalidateTag } = await import('next/cache')
           revalidateTag('navigation')
         } catch {
           // Ignore outside Next.js request/cache context
