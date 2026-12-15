@@ -3,6 +3,7 @@ import { HomePage } from '@/globals/HomePage'
 import { Pages } from '@/collections/Pages'
 import { BlogPosts } from '@/collections/BlogPosts'
 import { Projects } from '@/collections/Projects'
+import { ProjectCategories } from '@/collections/ProjectCategories'
 import { BlogLandingPage } from '@/globals/BlogLandingPage'
 import { ProjectListingPage } from '@/globals/ProjectListingPage'
 
@@ -45,5 +46,11 @@ describe('Page Types', () => {
     expect(BlogPosts.slug).toBe('blog-posts')
     expect(ProjectListingPage.slug).toBe('project-listing-page')
     expect(Projects.slug).toBe('projects')
+    expect(ProjectCategories.slug).toBe('project-categories')
+    const tabsField = Projects.fields.find((f) => f.type === 'tabs')
+    expect(tabsField?.type).toBe('tabs')
+    if (tabsField?.type === 'tabs') {
+      expect(tabsField.tabs[0].label).toBe('Project Detail')
+    }
   })
 })

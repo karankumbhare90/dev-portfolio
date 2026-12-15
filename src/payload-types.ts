@@ -72,6 +72,7 @@ export interface Config {
     pages: Page;
     'blog-posts': BlogPost;
     projects: Project;
+    'project-categories': ProjectCategory;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -84,6 +85,7 @@ export interface Config {
     pages: PagesSelect<false> | PagesSelect<true>;
     'blog-posts': BlogPostsSelect<false> | BlogPostsSelect<true>;
     projects: ProjectsSelect<false> | ProjectsSelect<true>;
+    'project-categories': ProjectCategoriesSelect<false> | ProjectCategoriesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -1746,9 +1748,24 @@ export interface Project {
   id: number;
   title: string;
   slug: string;
-  description?: string | null;
+  parent?: (number | null) | Page;
+  description?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
   status: 'Live' | 'Code Only' | 'In Progress';
-  category?: ('React' | 'Next.js' | 'Shopify' | 'Full-Stack' | 'SaaS') | null;
+  category?: (number | null) | ProjectCategory;
   techTags?:
     | {
         tag: string;
@@ -1761,6 +1778,12 @@ export interface Project {
   year?: string | null;
   role?: string | null;
   coverImage?: (number | null) | Media;
+  galleryImages?:
+    | {
+        image: number | Media;
+        id?: string | null;
+      }[]
+    | null;
   caseStudy?: {
     problem?: string | null;
     whatBuilt?: string | null;
@@ -2529,6 +2552,17 @@ export interface Project {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "project-categories".
+ */
+export interface ProjectCategory {
+  id: number;
+  name: string;
+  slug: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -2570,6 +2604,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'projects';
         value: number | Project;
+      } | null)
+    | ({
+        relationTo: 'project-categories';
+        value: number | ProjectCategory;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -3225,6 +3263,7 @@ export interface BlogPostsSelect<T extends boolean = true> {
 export interface ProjectsSelect<T extends boolean = true> {
   title?: T;
   slug?: T;
+  parent?: T;
   description?: T;
   status?: T;
   category?: T;
@@ -3240,6 +3279,12 @@ export interface ProjectsSelect<T extends boolean = true> {
   year?: T;
   role?: T;
   coverImage?: T;
+  galleryImages?:
+    | T
+    | {
+        image?: T;
+        id?: T;
+      };
   caseStudy?:
     | T
     | {
@@ -3517,6 +3562,16 @@ export interface ProjectsSelect<T extends boolean = true> {
   ogTitle?: T;
   ogDescription?: T;
   ogImage?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "project-categories_select".
+ */
+export interface ProjectCategoriesSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
   updatedAt?: T;
   createdAt?: T;
 }

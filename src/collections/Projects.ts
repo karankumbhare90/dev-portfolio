@@ -46,92 +46,111 @@ export const Projects: CollectionConfig = {
       index: true,
     },
     {
-      name: 'description',
-      label: 'Description',
-      type: 'textarea',
-    },
-    {
-      name: 'status',
-      label: 'Status',
-      type: 'select',
-      required: true,
-      defaultValue: 'In Progress',
-      options: [
-        { label: 'Live', value: 'Live' },
-        { label: 'Code Only', value: 'Code Only' },
-        { label: 'In Progress', value: 'In Progress' },
-      ],
-    },
-    {
-      name: 'category',
-      label: 'Category',
-      type: 'select',
-      options: [
-        { label: 'React', value: 'React' },
-        { label: 'Next.js', value: 'Next.js' },
-        { label: 'Shopify', value: 'Shopify' },
-        { label: 'Full-Stack', value: 'Full-Stack' },
-        { label: 'SaaS', value: 'SaaS' },
-      ],
-    },
-    {
-      name: 'techTags',
-      label: 'Tech Tags',
-      type: 'array',
-      fields: [
-        {
-          name: 'tag',
-          type: 'text',
-          required: true,
-        },
-      ],
-    },
-    {
-      name: 'liveUrl',
-      label: 'Live URL',
-      type: 'text',
-    },
-    {
-      name: 'githubUrl',
-      label: 'GitHub URL',
-      type: 'text',
-    },
-    {
-      name: 'featured',
-      label: 'Featured',
-      type: 'checkbox',
-      defaultValue: false,
-    },
-    {
-      name: 'year',
-      label: 'Year',
-      type: 'text',
-    },
-    {
-      name: 'role',
-      label: 'Role',
-      type: 'text',
-    },
-    {
-      name: 'coverImage',
-      label: 'Cover Image',
-      type: 'upload',
-      relationTo: 'media',
-    },
-    {
-      name: 'caseStudy',
-      label: 'Case Study',
-      type: 'group',
-      fields: [
-        { name: 'problem', label: 'Problem', type: 'textarea' },
-        { name: 'whatBuilt', label: 'What I Built', type: 'textarea' },
-        { name: 'techStack', label: 'Tech Stack', type: 'textarea' },
-        { name: 'whatLearned', label: 'What I Learned', type: 'textarea' },
-      ],
+      name: 'parent',
+      label: 'Parent Page',
+      type: 'relationship',
+      relationTo: 'pages',
     },
     {
       type: 'tabs',
       tabs: [
+        {
+          label: 'Project Detail',
+          fields: [
+            {
+              name: 'description',
+              label: 'Description',
+              type: 'richText',
+            },
+            {
+              name: 'status',
+              label: 'Status',
+              type: 'select',
+              required: true,
+              defaultValue: 'In Progress',
+              options: [
+                { label: 'Live', value: 'Live' },
+                { label: 'Code Only', value: 'Code Only' },
+                { label: 'In Progress', value: 'In Progress' },
+              ],
+            },
+            {
+              name: 'category',
+              label: 'Category',
+              type: 'relationship',
+              relationTo: 'project-categories',
+            },
+            {
+              name: 'techTags',
+              label: 'Tech Tags',
+              type: 'array',
+              fields: [
+                {
+                  name: 'tag',
+                  type: 'text',
+                  required: true,
+                },
+              ],
+            },
+            {
+              name: 'liveUrl',
+              label: 'Live URL',
+              type: 'text',
+            },
+            {
+              name: 'githubUrl',
+              label: 'GitHub URL',
+              type: 'text',
+            },
+            {
+              name: 'featured',
+              label: 'Featured',
+              type: 'checkbox',
+              defaultValue: false,
+            },
+            {
+              name: 'year',
+              label: 'Year',
+              type: 'text',
+            },
+            {
+              name: 'role',
+              label: 'Role',
+              type: 'text',
+            },
+            {
+              name: 'coverImage',
+              label: 'Cover Image',
+              type: 'upload',
+              relationTo: 'media',
+            },
+            {
+              name: 'galleryImages',
+              label: 'Gallery Images (Slider when > 1)',
+              type: 'array',
+              fields: [
+                {
+                  name: 'image',
+                  label: 'Image',
+                  type: 'upload',
+                  relationTo: 'media',
+                  required: true,
+                },
+              ],
+            },
+            {
+              name: 'caseStudy',
+              label: 'Case Study',
+              type: 'group',
+              fields: [
+                { name: 'problem', label: 'Problem', type: 'textarea' },
+                { name: 'whatBuilt', label: 'What I Built', type: 'textarea' },
+                { name: 'techStack', label: 'Tech Stack', type: 'textarea' },
+                { name: 'whatLearned', label: 'What I Learned', type: 'textarea' },
+              ],
+            },
+          ],
+        },
         listingContentTab(),
         bannerTab(),
         {
@@ -141,7 +160,18 @@ export const Projects: CollectionConfig = {
               name: 'blocks',
               label: 'Block list',
               type: 'blocks',
-              blocks: [HeroBanner, StatsCounters, TextWithImage, ServicesGrid, Timeline, HowItWorks, OpenSource, FaqAccordion, CtaBanner, ContactUs],
+              blocks: [
+                HeroBanner,
+                StatsCounters,
+                TextWithImage,
+                ServicesGrid,
+                Timeline,
+                HowItWorks,
+                OpenSource,
+                FaqAccordion,
+                CtaBanner,
+                ContactUs,
+              ],
             },
           ],
         },
