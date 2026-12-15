@@ -4,16 +4,34 @@ import {
   getGlobalSettingsCached,
   getHomePageCached,
   getNavigationCached,
+  getProjectsCached,
   resolvePickerUrl,
   type PickerLinkItem,
 } from '@/lib/siteData'
 
 export default async function HomePage() {
-  const [homePage, settings, navigation] = await Promise.all([
+  const [homePage, settings, navigation, rawProjects] = await Promise.all([
     getHomePageCached(),
     getGlobalSettingsCached(),
     getNavigationCached(),
+    getProjectsCached(),
   ])
+
+  const projects = rawProjects.map((p) => {
+    const cover =
+      (typeof p.coverImage === 'object' && p.coverImage?.url ? p.coverImage : null) ||
+      (typeof p.listingImage === 'object' && p.listingImage?.url ? p.listingImage : null)
+    return {
+      id: p.id,
+      title: p.title,
+      slug: p.slug,
+      status: p.status,
+      categoryName: typeof p.category === 'object' && p.category !== null ? p.category.name : null,
+      coverUrl: cover?.url ?? null,
+      coverAlt: cover?.alt ?? p.title,
+      techTags: (p.techTags ?? []).map((t) => t.tag).filter(Boolean),
+    }
+  })
 
   const blocks = (homePage?.blocks ?? []) as PageBlock[]
   const socialLinks = (navigation?.socialLinks ?? [])
@@ -34,6 +52,7 @@ export default async function HomePage() {
         mapIframeUrl: settings?.mapIframeUrl,
       }}
       socialLinks={socialLinks}
+      projects={projects}
     />
   )
 }
