@@ -90,7 +90,7 @@ export default async function ProjectsListingRoute({
         </header>
 
         {(enableFilter || enableSearchBar) && (
-          <div className="space-y-4 border-y border-border py-4">
+          <div className="flex flex-col gap-4 border-y border-border py-4 lg:flex-row lg:items-center lg:justify-between">
             {enableFilter && (
               <div className="flex flex-wrap items-center gap-2">
                 <Link
