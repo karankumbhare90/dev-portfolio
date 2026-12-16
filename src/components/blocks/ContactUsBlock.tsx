@@ -105,7 +105,7 @@ export function ContactUsBlock({
             />
           )}
           <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-            <div className="w-full">
+            <div className="w-full flex flex-col items-start justify-start gap-3">
               {(sub || title || desc) && (
                 <IntroText
                   subheading={sub}
@@ -158,7 +158,7 @@ export function ContactUsBlock({
           )}
 
           {mapUrl && (
-            <div className="overflow-hidden rounded-xl border border-border bg-card">
+            <div className="overflow-hidden rounded-xl border border-border bg-card w-full">
               <iframe
                 src={mapUrl}
                 title={location || 'Location map'}
