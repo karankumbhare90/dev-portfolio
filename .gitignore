@@ -11,6 +11,16 @@ node_modules/
 out/
 build/
 dist/
+tsconfig.tsbuildinfo
+
+# payload local uploads
+media/
+
+# testing & coverage
+coverage/
+.vitest/
+playwright-report/
+test-results/
 
 # env files
 .env
