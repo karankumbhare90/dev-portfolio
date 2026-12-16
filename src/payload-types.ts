@@ -229,7 +229,7 @@ export interface Page {
             buttons?:
               | {
                   label: string;
-                  linkType?: ('internal' | 'external') | null;
+                  linkType?: ('internal' | 'global' | 'external') | null;
                   internalLink?:
                     | ({
                         relationTo: 'pages';
@@ -247,6 +247,7 @@ export interface Page {
                         relationTo: 'media';
                         value: number | Media;
                       } | null);
+                  globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
                   link?: string | null;
                   linkTitle?: string | null;
                   buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
@@ -418,7 +419,7 @@ export interface Page {
             buttons?:
               | {
                   label: string;
-                  linkType?: ('internal' | 'external') | null;
+                  linkType?: ('internal' | 'global' | 'external') | null;
                   internalLink?:
                     | ({
                         relationTo: 'pages';
@@ -436,6 +437,7 @@ export interface Page {
                         relationTo: 'media';
                         value: number | Media;
                       } | null);
+                  globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
                   link?: string | null;
                   linkTitle?: string | null;
                   buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
@@ -534,7 +536,7 @@ export interface Page {
             buttons?:
               | {
                   label: string;
-                  linkType?: ('internal' | 'external') | null;
+                  linkType?: ('internal' | 'global' | 'external') | null;
                   internalLink?:
                     | ({
                         relationTo: 'pages';
@@ -552,6 +554,7 @@ export interface Page {
                         relationTo: 'media';
                         value: number | Media;
                       } | null);
+                  globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
                   link?: string | null;
                   linkTitle?: string | null;
                   buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
@@ -696,7 +699,7 @@ export interface Page {
                   link?:
                     | {
                         label: string;
-                        linkType?: ('internal' | 'external') | null;
+                        linkType?: ('internal' | 'global' | 'external') | null;
                         internalLink?:
                           | ({
                               relationTo: 'pages';
@@ -714,6 +717,7 @@ export interface Page {
                               relationTo: 'media';
                               value: number | Media;
                             } | null);
+                        globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
                         link?: string | null;
                         linkTitle?: string | null;
                         openInNewTab?: boolean | null;
@@ -822,7 +826,7 @@ export interface Page {
             buttons?:
               | {
                   label: string;
-                  linkType?: ('internal' | 'external') | null;
+                  linkType?: ('internal' | 'global' | 'external') | null;
                   internalLink?:
                     | ({
                         relationTo: 'pages';
@@ -840,6 +844,7 @@ export interface Page {
                         relationTo: 'media';
                         value: number | Media;
                       } | null);
+                  globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
                   link?: string | null;
                   linkTitle?: string | null;
                   buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
@@ -929,7 +934,7 @@ export interface Page {
             buttons?:
               | {
                   label: string;
-                  linkType?: ('internal' | 'external') | null;
+                  linkType?: ('internal' | 'global' | 'external') | null;
                   internalLink?:
                     | ({
                         relationTo: 'pages';
@@ -947,6 +952,7 @@ export interface Page {
                         relationTo: 'media';
                         value: number | Media;
                       } | null);
+                  globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
                   link?: string | null;
                   linkTitle?: string | null;
                   buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
@@ -1125,7 +1131,7 @@ export interface Page {
             buttons?:
               | {
                   label: string;
-                  linkType?: ('internal' | 'external') | null;
+                  linkType?: ('internal' | 'global' | 'external') | null;
                   internalLink?:
                     | ({
                         relationTo: 'pages';
@@ -1143,6 +1149,7 @@ export interface Page {
                         relationTo: 'media';
                         value: number | Media;
                       } | null);
+                  globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
                   link?: string | null;
                   linkTitle?: string | null;
                   buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
@@ -1225,7 +1232,7 @@ export interface Page {
             buttons?:
               | {
                   label: string;
-                  linkType?: ('internal' | 'external') | null;
+                  linkType?: ('internal' | 'global' | 'external') | null;
                   internalLink?:
                     | ({
                         relationTo: 'pages';
@@ -1243,6 +1250,7 @@ export interface Page {
                         relationTo: 'media';
                         value: number | Media;
                       } | null);
+                  globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
                   link?: string | null;
                   linkTitle?: string | null;
                   buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
@@ -1340,7 +1348,7 @@ export interface Page {
             buttons?:
               | {
                   label: string;
-                  linkType?: ('internal' | 'external') | null;
+                  linkType?: ('internal' | 'global' | 'external') | null;
                   internalLink?:
                     | ({
                         relationTo: 'pages';
@@ -1358,6 +1366,7 @@ export interface Page {
                         relationTo: 'media';
                         value: number | Media;
                       } | null);
+                  globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
                   link?: string | null;
                   linkTitle?: string | null;
                   buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
@@ -1437,10 +1446,11 @@ export interface Page {
             heading?: string | null;
             headingSize?: ('h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
             description?: string | null;
+            limit?: number | null;
             buttons?:
               | {
                   label: string;
-                  linkType?: ('internal' | 'external') | null;
+                  linkType?: ('internal' | 'global' | 'external') | null;
                   internalLink?:
                     | ({
                         relationTo: 'pages';
@@ -1458,6 +1468,123 @@ export interface Page {
                         relationTo: 'media';
                         value: number | Media;
                       } | null);
+                  globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
+                  link?: string | null;
+                  linkTitle?: string | null;
+                  buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
+                  buttonIcon?:
+                    | (
+                        | 'Github'
+                        | 'Linkedin'
+                        | 'Code2'
+                        | 'Globe'
+                        | 'Mail'
+                        | 'Phone'
+                        | 'MapPin'
+                        | 'ExternalLink'
+                        | 'ArrowRight'
+                        | 'FileText'
+                        | 'Briefcase'
+                        | 'Folder'
+                        | 'Layers'
+                        | 'Terminal'
+                        | 'Cpu'
+                        | 'Zap'
+                        | 'Shield'
+                        | 'Twitter'
+                        | 'Youtube'
+                        | 'Instagram'
+                        | 'Atom'
+                        | 'Triangle'
+                        | 'Wind'
+                        | 'Braces'
+                        | 'FileCode'
+                        | 'Database'
+                        | 'Server'
+                        | 'ShoppingBag'
+                        | 'GitBranch'
+                        | 'Package'
+                        | 'Palette'
+                        | 'Layout'
+                        | 'Cloud'
+                        | 'Wrench'
+                        | 'Sparkles'
+                        | 'Blocks'
+                        | 'Send'
+                        | 'Code'
+                        | 'HardDrive'
+                        | 'Leaf'
+                        | 'Box'
+                        | 'Figma'
+                        | 'Compass'
+                        | 'FlaskConical'
+                        | 'Network'
+                        | 'Settings'
+                        | 'Workflow'
+                        | 'Rocket'
+                        | 'Lock'
+                        | 'Store'
+                        | 'Accessibility'
+                        | 'Award'
+                        | 'GraduationCap'
+                      )
+                    | null;
+                  buttonIconPosition?: ('left' | 'right') | null;
+                  openInNewTab?: boolean | null;
+                  id?: string | null;
+                }[]
+              | null;
+            backgroundColor?: ('cream' | 'white') | null;
+            textAlign?: ('left' | 'center' | 'right') | null;
+            hideComponent?: boolean | null;
+            customClass?: string | null;
+            sectionId?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'blogListing';
+          }
+        | {
+            subheading?: string | null;
+            heading?: string | null;
+            headingSize?: ('h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+            description?: string | null;
+            content?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            buttons?:
+              | {
+                  label: string;
+                  linkType?: ('internal' | 'global' | 'external') | null;
+                  internalLink?:
+                    | ({
+                        relationTo: 'pages';
+                        value: number | Page;
+                      } | null)
+                    | ({
+                        relationTo: 'blog-posts';
+                        value: number | BlogPost;
+                      } | null)
+                    | ({
+                        relationTo: 'projects';
+                        value: number | Project;
+                      } | null)
+                    | ({
+                        relationTo: 'media';
+                        value: number | Media;
+                      } | null);
+                  globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
                   link?: string | null;
                   linkTitle?: string | null;
                   buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
@@ -1618,7 +1745,7 @@ export interface BlogPost {
             buttons?:
               | {
                   label: string;
-                  linkType?: ('internal' | 'external') | null;
+                  linkType?: ('internal' | 'global' | 'external') | null;
                   internalLink?:
                     | ({
                         relationTo: 'pages';
@@ -1636,6 +1763,7 @@ export interface BlogPost {
                         relationTo: 'media';
                         value: number | Media;
                       } | null);
+                  globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
                   link?: string | null;
                   linkTitle?: string | null;
                   buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
@@ -1807,7 +1935,7 @@ export interface BlogPost {
             buttons?:
               | {
                   label: string;
-                  linkType?: ('internal' | 'external') | null;
+                  linkType?: ('internal' | 'global' | 'external') | null;
                   internalLink?:
                     | ({
                         relationTo: 'pages';
@@ -1825,6 +1953,7 @@ export interface BlogPost {
                         relationTo: 'media';
                         value: number | Media;
                       } | null);
+                  globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
                   link?: string | null;
                   linkTitle?: string | null;
                   buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
@@ -1923,7 +2052,7 @@ export interface BlogPost {
             buttons?:
               | {
                   label: string;
-                  linkType?: ('internal' | 'external') | null;
+                  linkType?: ('internal' | 'global' | 'external') | null;
                   internalLink?:
                     | ({
                         relationTo: 'pages';
@@ -1941,6 +2070,7 @@ export interface BlogPost {
                         relationTo: 'media';
                         value: number | Media;
                       } | null);
+                  globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
                   link?: string | null;
                   linkTitle?: string | null;
                   buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
@@ -2085,7 +2215,7 @@ export interface BlogPost {
                   link?:
                     | {
                         label: string;
-                        linkType?: ('internal' | 'external') | null;
+                        linkType?: ('internal' | 'global' | 'external') | null;
                         internalLink?:
                           | ({
                               relationTo: 'pages';
@@ -2103,6 +2233,7 @@ export interface BlogPost {
                               relationTo: 'media';
                               value: number | Media;
                             } | null);
+                        globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
                         link?: string | null;
                         linkTitle?: string | null;
                         openInNewTab?: boolean | null;
@@ -2211,7 +2342,7 @@ export interface BlogPost {
             buttons?:
               | {
                   label: string;
-                  linkType?: ('internal' | 'external') | null;
+                  linkType?: ('internal' | 'global' | 'external') | null;
                   internalLink?:
                     | ({
                         relationTo: 'pages';
@@ -2229,6 +2360,7 @@ export interface BlogPost {
                         relationTo: 'media';
                         value: number | Media;
                       } | null);
+                  globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
                   link?: string | null;
                   linkTitle?: string | null;
                   buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
@@ -2318,7 +2450,7 @@ export interface BlogPost {
             buttons?:
               | {
                   label: string;
-                  linkType?: ('internal' | 'external') | null;
+                  linkType?: ('internal' | 'global' | 'external') | null;
                   internalLink?:
                     | ({
                         relationTo: 'pages';
@@ -2336,6 +2468,7 @@ export interface BlogPost {
                         relationTo: 'media';
                         value: number | Media;
                       } | null);
+                  globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
                   link?: string | null;
                   linkTitle?: string | null;
                   buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
@@ -2514,7 +2647,7 @@ export interface BlogPost {
             buttons?:
               | {
                   label: string;
-                  linkType?: ('internal' | 'external') | null;
+                  linkType?: ('internal' | 'global' | 'external') | null;
                   internalLink?:
                     | ({
                         relationTo: 'pages';
@@ -2532,6 +2665,7 @@ export interface BlogPost {
                         relationTo: 'media';
                         value: number | Media;
                       } | null);
+                  globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
                   link?: string | null;
                   linkTitle?: string | null;
                   buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
@@ -2614,7 +2748,7 @@ export interface BlogPost {
             buttons?:
               | {
                   label: string;
-                  linkType?: ('internal' | 'external') | null;
+                  linkType?: ('internal' | 'global' | 'external') | null;
                   internalLink?:
                     | ({
                         relationTo: 'pages';
@@ -2632,6 +2766,7 @@ export interface BlogPost {
                         relationTo: 'media';
                         value: number | Media;
                       } | null);
+                  globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
                   link?: string | null;
                   linkTitle?: string | null;
                   buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
@@ -2729,7 +2864,7 @@ export interface BlogPost {
             buttons?:
               | {
                   label: string;
-                  linkType?: ('internal' | 'external') | null;
+                  linkType?: ('internal' | 'global' | 'external') | null;
                   internalLink?:
                     | ({
                         relationTo: 'pages';
@@ -2747,6 +2882,7 @@ export interface BlogPost {
                         relationTo: 'media';
                         value: number | Media;
                       } | null);
+                  globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
                   link?: string | null;
                   linkTitle?: string | null;
                   buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
@@ -2934,7 +3070,7 @@ export interface Project {
             buttons?:
               | {
                   label: string;
-                  linkType?: ('internal' | 'external') | null;
+                  linkType?: ('internal' | 'global' | 'external') | null;
                   internalLink?:
                     | ({
                         relationTo: 'pages';
@@ -2952,6 +3088,7 @@ export interface Project {
                         relationTo: 'media';
                         value: number | Media;
                       } | null);
+                  globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
                   link?: string | null;
                   linkTitle?: string | null;
                   buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
@@ -3123,7 +3260,7 @@ export interface Project {
             buttons?:
               | {
                   label: string;
-                  linkType?: ('internal' | 'external') | null;
+                  linkType?: ('internal' | 'global' | 'external') | null;
                   internalLink?:
                     | ({
                         relationTo: 'pages';
@@ -3141,6 +3278,7 @@ export interface Project {
                         relationTo: 'media';
                         value: number | Media;
                       } | null);
+                  globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
                   link?: string | null;
                   linkTitle?: string | null;
                   buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
@@ -3239,7 +3377,7 @@ export interface Project {
             buttons?:
               | {
                   label: string;
-                  linkType?: ('internal' | 'external') | null;
+                  linkType?: ('internal' | 'global' | 'external') | null;
                   internalLink?:
                     | ({
                         relationTo: 'pages';
@@ -3257,6 +3395,7 @@ export interface Project {
                         relationTo: 'media';
                         value: number | Media;
                       } | null);
+                  globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
                   link?: string | null;
                   linkTitle?: string | null;
                   buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
@@ -3401,7 +3540,7 @@ export interface Project {
                   link?:
                     | {
                         label: string;
-                        linkType?: ('internal' | 'external') | null;
+                        linkType?: ('internal' | 'global' | 'external') | null;
                         internalLink?:
                           | ({
                               relationTo: 'pages';
@@ -3419,6 +3558,7 @@ export interface Project {
                               relationTo: 'media';
                               value: number | Media;
                             } | null);
+                        globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
                         link?: string | null;
                         linkTitle?: string | null;
                         openInNewTab?: boolean | null;
@@ -3527,7 +3667,7 @@ export interface Project {
             buttons?:
               | {
                   label: string;
-                  linkType?: ('internal' | 'external') | null;
+                  linkType?: ('internal' | 'global' | 'external') | null;
                   internalLink?:
                     | ({
                         relationTo: 'pages';
@@ -3545,6 +3685,7 @@ export interface Project {
                         relationTo: 'media';
                         value: number | Media;
                       } | null);
+                  globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
                   link?: string | null;
                   linkTitle?: string | null;
                   buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
@@ -3634,7 +3775,7 @@ export interface Project {
             buttons?:
               | {
                   label: string;
-                  linkType?: ('internal' | 'external') | null;
+                  linkType?: ('internal' | 'global' | 'external') | null;
                   internalLink?:
                     | ({
                         relationTo: 'pages';
@@ -3652,6 +3793,7 @@ export interface Project {
                         relationTo: 'media';
                         value: number | Media;
                       } | null);
+                  globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
                   link?: string | null;
                   linkTitle?: string | null;
                   buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
@@ -3830,7 +3972,7 @@ export interface Project {
             buttons?:
               | {
                   label: string;
-                  linkType?: ('internal' | 'external') | null;
+                  linkType?: ('internal' | 'global' | 'external') | null;
                   internalLink?:
                     | ({
                         relationTo: 'pages';
@@ -3848,6 +3990,7 @@ export interface Project {
                         relationTo: 'media';
                         value: number | Media;
                       } | null);
+                  globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
                   link?: string | null;
                   linkTitle?: string | null;
                   buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
@@ -3930,7 +4073,7 @@ export interface Project {
             buttons?:
               | {
                   label: string;
-                  linkType?: ('internal' | 'external') | null;
+                  linkType?: ('internal' | 'global' | 'external') | null;
                   internalLink?:
                     | ({
                         relationTo: 'pages';
@@ -3948,6 +4091,7 @@ export interface Project {
                         relationTo: 'media';
                         value: number | Media;
                       } | null);
+                  globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
                   link?: string | null;
                   linkTitle?: string | null;
                   buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
@@ -4235,6 +4379,7 @@ export interface PagesSelect<T extends boolean = true> {
                     label?: T;
                     linkType?: T;
                     internalLink?: T;
+                    globalPage?: T;
                     link?: T;
                     linkTitle?: T;
                     buttonStyle?: T;
@@ -4283,6 +4428,7 @@ export interface PagesSelect<T extends boolean = true> {
                     label?: T;
                     linkType?: T;
                     internalLink?: T;
+                    globalPage?: T;
                     link?: T;
                     linkTitle?: T;
                     buttonStyle?: T;
@@ -4314,6 +4460,7 @@ export interface PagesSelect<T extends boolean = true> {
                     label?: T;
                     linkType?: T;
                     internalLink?: T;
+                    globalPage?: T;
                     link?: T;
                     linkTitle?: T;
                     buttonStyle?: T;
@@ -4350,6 +4497,7 @@ export interface PagesSelect<T extends boolean = true> {
                           label?: T;
                           linkType?: T;
                           internalLink?: T;
+                          globalPage?: T;
                           link?: T;
                           linkTitle?: T;
                           openInNewTab?: T;
@@ -4404,6 +4552,7 @@ export interface PagesSelect<T extends boolean = true> {
                     label?: T;
                     linkType?: T;
                     internalLink?: T;
+                    globalPage?: T;
                     link?: T;
                     linkTitle?: T;
                     buttonStyle?: T;
@@ -4440,6 +4589,7 @@ export interface PagesSelect<T extends boolean = true> {
                     label?: T;
                     linkType?: T;
                     internalLink?: T;
+                    globalPage?: T;
                     link?: T;
                     linkTitle?: T;
                     buttonStyle?: T;
@@ -4510,6 +4660,7 @@ export interface PagesSelect<T extends boolean = true> {
                     label?: T;
                     linkType?: T;
                     internalLink?: T;
+                    globalPage?: T;
                     link?: T;
                     linkTitle?: T;
                     buttonStyle?: T;
@@ -4539,6 +4690,7 @@ export interface PagesSelect<T extends boolean = true> {
                     label?: T;
                     linkType?: T;
                     internalLink?: T;
+                    globalPage?: T;
                     link?: T;
                     linkTitle?: T;
                     buttonStyle?: T;
@@ -4584,6 +4736,38 @@ export interface PagesSelect<T extends boolean = true> {
                     label?: T;
                     linkType?: T;
                     internalLink?: T;
+                    globalPage?: T;
+                    link?: T;
+                    linkTitle?: T;
+                    buttonStyle?: T;
+                    buttonIcon?: T;
+                    buttonIconPosition?: T;
+                    openInNewTab?: T;
+                    id?: T;
+                  };
+              backgroundColor?: T;
+              textAlign?: T;
+              hideComponent?: T;
+              customClass?: T;
+              sectionId?: T;
+              id?: T;
+              blockName?: T;
+            };
+        blogListing?:
+          | T
+          | {
+              subheading?: T;
+              heading?: T;
+              headingSize?: T;
+              description?: T;
+              limit?: T;
+              buttons?:
+                | T
+                | {
+                    label?: T;
+                    linkType?: T;
+                    internalLink?: T;
+                    globalPage?: T;
                     link?: T;
                     linkTitle?: T;
                     buttonStyle?: T;
@@ -4607,12 +4791,14 @@ export interface PagesSelect<T extends boolean = true> {
               heading?: T;
               headingSize?: T;
               description?: T;
+              content?: T;
               buttons?:
                 | T
                 | {
                     label?: T;
                     linkType?: T;
                     internalLink?: T;
+                    globalPage?: T;
                     link?: T;
                     linkTitle?: T;
                     buttonStyle?: T;
@@ -4691,6 +4877,7 @@ export interface BlogPostsSelect<T extends boolean = true> {
                     label?: T;
                     linkType?: T;
                     internalLink?: T;
+                    globalPage?: T;
                     link?: T;
                     linkTitle?: T;
                     buttonStyle?: T;
@@ -4739,6 +4926,7 @@ export interface BlogPostsSelect<T extends boolean = true> {
                     label?: T;
                     linkType?: T;
                     internalLink?: T;
+                    globalPage?: T;
                     link?: T;
                     linkTitle?: T;
                     buttonStyle?: T;
@@ -4770,6 +4958,7 @@ export interface BlogPostsSelect<T extends boolean = true> {
                     label?: T;
                     linkType?: T;
                     internalLink?: T;
+                    globalPage?: T;
                     link?: T;
                     linkTitle?: T;
                     buttonStyle?: T;
@@ -4806,6 +4995,7 @@ export interface BlogPostsSelect<T extends boolean = true> {
                           label?: T;
                           linkType?: T;
                           internalLink?: T;
+                          globalPage?: T;
                           link?: T;
                           linkTitle?: T;
                           openInNewTab?: T;
@@ -4860,6 +5050,7 @@ export interface BlogPostsSelect<T extends boolean = true> {
                     label?: T;
                     linkType?: T;
                     internalLink?: T;
+                    globalPage?: T;
                     link?: T;
                     linkTitle?: T;
                     buttonStyle?: T;
@@ -4896,6 +5087,7 @@ export interface BlogPostsSelect<T extends boolean = true> {
                     label?: T;
                     linkType?: T;
                     internalLink?: T;
+                    globalPage?: T;
                     link?: T;
                     linkTitle?: T;
                     buttonStyle?: T;
@@ -4966,6 +5158,7 @@ export interface BlogPostsSelect<T extends boolean = true> {
                     label?: T;
                     linkType?: T;
                     internalLink?: T;
+                    globalPage?: T;
                     link?: T;
                     linkTitle?: T;
                     buttonStyle?: T;
@@ -4995,6 +5188,7 @@ export interface BlogPostsSelect<T extends boolean = true> {
                     label?: T;
                     linkType?: T;
                     internalLink?: T;
+                    globalPage?: T;
                     link?: T;
                     linkTitle?: T;
                     buttonStyle?: T;
@@ -5040,6 +5234,7 @@ export interface BlogPostsSelect<T extends boolean = true> {
                     label?: T;
                     linkType?: T;
                     internalLink?: T;
+                    globalPage?: T;
                     link?: T;
                     linkTitle?: T;
                     buttonStyle?: T;
@@ -5146,6 +5341,7 @@ export interface ProjectsSelect<T extends boolean = true> {
                     label?: T;
                     linkType?: T;
                     internalLink?: T;
+                    globalPage?: T;
                     link?: T;
                     linkTitle?: T;
                     buttonStyle?: T;
@@ -5194,6 +5390,7 @@ export interface ProjectsSelect<T extends boolean = true> {
                     label?: T;
                     linkType?: T;
                     internalLink?: T;
+                    globalPage?: T;
                     link?: T;
                     linkTitle?: T;
                     buttonStyle?: T;
@@ -5225,6 +5422,7 @@ export interface ProjectsSelect<T extends boolean = true> {
                     label?: T;
                     linkType?: T;
                     internalLink?: T;
+                    globalPage?: T;
                     link?: T;
                     linkTitle?: T;
                     buttonStyle?: T;
@@ -5261,6 +5459,7 @@ export interface ProjectsSelect<T extends boolean = true> {
                           label?: T;
                           linkType?: T;
                           internalLink?: T;
+                          globalPage?: T;
                           link?: T;
                           linkTitle?: T;
                           openInNewTab?: T;
@@ -5315,6 +5514,7 @@ export interface ProjectsSelect<T extends boolean = true> {
                     label?: T;
                     linkType?: T;
                     internalLink?: T;
+                    globalPage?: T;
                     link?: T;
                     linkTitle?: T;
                     buttonStyle?: T;
@@ -5351,6 +5551,7 @@ export interface ProjectsSelect<T extends boolean = true> {
                     label?: T;
                     linkType?: T;
                     internalLink?: T;
+                    globalPage?: T;
                     link?: T;
                     linkTitle?: T;
                     buttonStyle?: T;
@@ -5421,6 +5622,7 @@ export interface ProjectsSelect<T extends boolean = true> {
                     label?: T;
                     linkType?: T;
                     internalLink?: T;
+                    globalPage?: T;
                     link?: T;
                     linkTitle?: T;
                     buttonStyle?: T;
@@ -5450,6 +5652,7 @@ export interface ProjectsSelect<T extends boolean = true> {
                     label?: T;
                     linkType?: T;
                     internalLink?: T;
+                    globalPage?: T;
                     link?: T;
                     linkTitle?: T;
                     buttonStyle?: T;
@@ -5632,7 +5835,7 @@ export interface Navigation {
   mainLinks?:
     | {
         label: string;
-        linkType?: ('internal' | 'external') | null;
+        linkType?: ('internal' | 'global' | 'external') | null;
         internalLink?:
           | ({
               relationTo: 'pages';
@@ -5650,6 +5853,7 @@ export interface Navigation {
               relationTo: 'media';
               value: number | Media;
             } | null);
+        globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
         link?: string | null;
         linkTitle?: string | null;
         openInNewTab?: boolean | null;
@@ -5659,7 +5863,7 @@ export interface Navigation {
   topHeaderLinks?:
     | {
         label: string;
-        linkType?: ('internal' | 'external') | null;
+        linkType?: ('internal' | 'global' | 'external') | null;
         internalLink?:
           | ({
               relationTo: 'pages';
@@ -5677,6 +5881,7 @@ export interface Navigation {
               relationTo: 'media';
               value: number | Media;
             } | null);
+        globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
         link?: string | null;
         linkTitle?: string | null;
         buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
@@ -5802,7 +6007,7 @@ export interface Navigation {
               | 'GraduationCap'
             )
           | null;
-        linkType?: ('internal' | 'external') | null;
+        linkType?: ('internal' | 'global' | 'external') | null;
         internalLink?:
           | ({
               relationTo: 'pages';
@@ -5820,6 +6025,7 @@ export interface Navigation {
               relationTo: 'media';
               value: number | Media;
             } | null);
+        globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
         link?: string | null;
         linkTitle?: string | null;
         openInNewTab?: boolean | null;
@@ -5846,7 +6052,7 @@ export interface Footer {
         links?:
           | {
               label: string;
-              linkType?: ('internal' | 'external') | null;
+              linkType?: ('internal' | 'global' | 'external') | null;
               internalLink?:
                 | ({
                     relationTo: 'pages';
@@ -5864,6 +6070,7 @@ export interface Footer {
                     relationTo: 'media';
                     value: number | Media;
                   } | null);
+              globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
               link?: string | null;
               linkTitle?: string | null;
               openInNewTab?: boolean | null;
@@ -5877,7 +6084,7 @@ export interface Footer {
   footerRightLinks?:
     | {
         label: string;
-        linkType?: ('internal' | 'external') | null;
+        linkType?: ('internal' | 'global' | 'external') | null;
         internalLink?:
           | ({
               relationTo: 'pages';
@@ -5895,6 +6102,7 @@ export interface Footer {
               relationTo: 'media';
               value: number | Media;
             } | null);
+        globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
         link?: string | null;
         linkTitle?: string | null;
         openInNewTab?: boolean | null;
@@ -5938,7 +6146,7 @@ export interface HomePage {
             buttons?:
               | {
                   label: string;
-                  linkType?: ('internal' | 'external') | null;
+                  linkType?: ('internal' | 'global' | 'external') | null;
                   internalLink?:
                     | ({
                         relationTo: 'pages';
@@ -5956,6 +6164,7 @@ export interface HomePage {
                         relationTo: 'media';
                         value: number | Media;
                       } | null);
+                  globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
                   link?: string | null;
                   linkTitle?: string | null;
                   buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
@@ -6127,7 +6336,7 @@ export interface HomePage {
             buttons?:
               | {
                   label: string;
-                  linkType?: ('internal' | 'external') | null;
+                  linkType?: ('internal' | 'global' | 'external') | null;
                   internalLink?:
                     | ({
                         relationTo: 'pages';
@@ -6145,6 +6354,7 @@ export interface HomePage {
                         relationTo: 'media';
                         value: number | Media;
                       } | null);
+                  globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
                   link?: string | null;
                   linkTitle?: string | null;
                   buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
@@ -6243,7 +6453,7 @@ export interface HomePage {
             buttons?:
               | {
                   label: string;
-                  linkType?: ('internal' | 'external') | null;
+                  linkType?: ('internal' | 'global' | 'external') | null;
                   internalLink?:
                     | ({
                         relationTo: 'pages';
@@ -6261,6 +6471,7 @@ export interface HomePage {
                         relationTo: 'media';
                         value: number | Media;
                       } | null);
+                  globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
                   link?: string | null;
                   linkTitle?: string | null;
                   buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
@@ -6405,7 +6616,7 @@ export interface HomePage {
                   link?:
                     | {
                         label: string;
-                        linkType?: ('internal' | 'external') | null;
+                        linkType?: ('internal' | 'global' | 'external') | null;
                         internalLink?:
                           | ({
                               relationTo: 'pages';
@@ -6423,6 +6634,7 @@ export interface HomePage {
                               relationTo: 'media';
                               value: number | Media;
                             } | null);
+                        globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
                         link?: string | null;
                         linkTitle?: string | null;
                         openInNewTab?: boolean | null;
@@ -6531,7 +6743,7 @@ export interface HomePage {
             buttons?:
               | {
                   label: string;
-                  linkType?: ('internal' | 'external') | null;
+                  linkType?: ('internal' | 'global' | 'external') | null;
                   internalLink?:
                     | ({
                         relationTo: 'pages';
@@ -6549,6 +6761,7 @@ export interface HomePage {
                         relationTo: 'media';
                         value: number | Media;
                       } | null);
+                  globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
                   link?: string | null;
                   linkTitle?: string | null;
                   buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
@@ -6638,7 +6851,7 @@ export interface HomePage {
             buttons?:
               | {
                   label: string;
-                  linkType?: ('internal' | 'external') | null;
+                  linkType?: ('internal' | 'global' | 'external') | null;
                   internalLink?:
                     | ({
                         relationTo: 'pages';
@@ -6656,6 +6869,7 @@ export interface HomePage {
                         relationTo: 'media';
                         value: number | Media;
                       } | null);
+                  globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
                   link?: string | null;
                   linkTitle?: string | null;
                   buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
@@ -6834,7 +7048,7 @@ export interface HomePage {
             buttons?:
               | {
                   label: string;
-                  linkType?: ('internal' | 'external') | null;
+                  linkType?: ('internal' | 'global' | 'external') | null;
                   internalLink?:
                     | ({
                         relationTo: 'pages';
@@ -6852,6 +7066,7 @@ export interface HomePage {
                         relationTo: 'media';
                         value: number | Media;
                       } | null);
+                  globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
                   link?: string | null;
                   linkTitle?: string | null;
                   buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
@@ -6934,7 +7149,7 @@ export interface HomePage {
             buttons?:
               | {
                   label: string;
-                  linkType?: ('internal' | 'external') | null;
+                  linkType?: ('internal' | 'global' | 'external') | null;
                   internalLink?:
                     | ({
                         relationTo: 'pages';
@@ -6952,6 +7167,7 @@ export interface HomePage {
                         relationTo: 'media';
                         value: number | Media;
                       } | null);
+                  globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
                   link?: string | null;
                   linkTitle?: string | null;
                   buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
@@ -7049,7 +7265,7 @@ export interface HomePage {
             buttons?:
               | {
                   label: string;
-                  linkType?: ('internal' | 'external') | null;
+                  linkType?: ('internal' | 'global' | 'external') | null;
                   internalLink?:
                     | ({
                         relationTo: 'pages';
@@ -7067,6 +7283,7 @@ export interface HomePage {
                         relationTo: 'media';
                         value: number | Media;
                       } | null);
+                  globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
                   link?: string | null;
                   linkTitle?: string | null;
                   buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
@@ -7146,10 +7363,11 @@ export interface HomePage {
             heading?: string | null;
             headingSize?: ('h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
             description?: string | null;
+            limit?: number | null;
             buttons?:
               | {
                   label: string;
-                  linkType?: ('internal' | 'external') | null;
+                  linkType?: ('internal' | 'global' | 'external') | null;
                   internalLink?:
                     | ({
                         relationTo: 'pages';
@@ -7167,6 +7385,123 @@ export interface HomePage {
                         relationTo: 'media';
                         value: number | Media;
                       } | null);
+                  globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
+                  link?: string | null;
+                  linkTitle?: string | null;
+                  buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
+                  buttonIcon?:
+                    | (
+                        | 'Github'
+                        | 'Linkedin'
+                        | 'Code2'
+                        | 'Globe'
+                        | 'Mail'
+                        | 'Phone'
+                        | 'MapPin'
+                        | 'ExternalLink'
+                        | 'ArrowRight'
+                        | 'FileText'
+                        | 'Briefcase'
+                        | 'Folder'
+                        | 'Layers'
+                        | 'Terminal'
+                        | 'Cpu'
+                        | 'Zap'
+                        | 'Shield'
+                        | 'Twitter'
+                        | 'Youtube'
+                        | 'Instagram'
+                        | 'Atom'
+                        | 'Triangle'
+                        | 'Wind'
+                        | 'Braces'
+                        | 'FileCode'
+                        | 'Database'
+                        | 'Server'
+                        | 'ShoppingBag'
+                        | 'GitBranch'
+                        | 'Package'
+                        | 'Palette'
+                        | 'Layout'
+                        | 'Cloud'
+                        | 'Wrench'
+                        | 'Sparkles'
+                        | 'Blocks'
+                        | 'Send'
+                        | 'Code'
+                        | 'HardDrive'
+                        | 'Leaf'
+                        | 'Box'
+                        | 'Figma'
+                        | 'Compass'
+                        | 'FlaskConical'
+                        | 'Network'
+                        | 'Settings'
+                        | 'Workflow'
+                        | 'Rocket'
+                        | 'Lock'
+                        | 'Store'
+                        | 'Accessibility'
+                        | 'Award'
+                        | 'GraduationCap'
+                      )
+                    | null;
+                  buttonIconPosition?: ('left' | 'right') | null;
+                  openInNewTab?: boolean | null;
+                  id?: string | null;
+                }[]
+              | null;
+            backgroundColor?: ('cream' | 'white') | null;
+            textAlign?: ('left' | 'center' | 'right') | null;
+            hideComponent?: boolean | null;
+            customClass?: string | null;
+            sectionId?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'blogListing';
+          }
+        | {
+            subheading?: string | null;
+            heading?: string | null;
+            headingSize?: ('h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+            description?: string | null;
+            content?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            buttons?:
+              | {
+                  label: string;
+                  linkType?: ('internal' | 'global' | 'external') | null;
+                  internalLink?:
+                    | ({
+                        relationTo: 'pages';
+                        value: number | Page;
+                      } | null)
+                    | ({
+                        relationTo: 'blog-posts';
+                        value: number | BlogPost;
+                      } | null)
+                    | ({
+                        relationTo: 'projects';
+                        value: number | Project;
+                      } | null)
+                    | ({
+                        relationTo: 'media';
+                        value: number | Media;
+                      } | null);
+                  globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
                   link?: string | null;
                   linkTitle?: string | null;
                   buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
@@ -7299,7 +7634,7 @@ export interface BlogLandingPage {
             buttons?:
               | {
                   label: string;
-                  linkType?: ('internal' | 'external') | null;
+                  linkType?: ('internal' | 'global' | 'external') | null;
                   internalLink?:
                     | ({
                         relationTo: 'pages';
@@ -7317,6 +7652,7 @@ export interface BlogLandingPage {
                         relationTo: 'media';
                         value: number | Media;
                       } | null);
+                  globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
                   link?: string | null;
                   linkTitle?: string | null;
                   buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
@@ -7488,7 +7824,7 @@ export interface BlogLandingPage {
             buttons?:
               | {
                   label: string;
-                  linkType?: ('internal' | 'external') | null;
+                  linkType?: ('internal' | 'global' | 'external') | null;
                   internalLink?:
                     | ({
                         relationTo: 'pages';
@@ -7506,6 +7842,7 @@ export interface BlogLandingPage {
                         relationTo: 'media';
                         value: number | Media;
                       } | null);
+                  globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
                   link?: string | null;
                   linkTitle?: string | null;
                   buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
@@ -7604,7 +7941,7 @@ export interface BlogLandingPage {
             buttons?:
               | {
                   label: string;
-                  linkType?: ('internal' | 'external') | null;
+                  linkType?: ('internal' | 'global' | 'external') | null;
                   internalLink?:
                     | ({
                         relationTo: 'pages';
@@ -7622,6 +7959,7 @@ export interface BlogLandingPage {
                         relationTo: 'media';
                         value: number | Media;
                       } | null);
+                  globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
                   link?: string | null;
                   linkTitle?: string | null;
                   buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
@@ -7766,7 +8104,7 @@ export interface BlogLandingPage {
                   link?:
                     | {
                         label: string;
-                        linkType?: ('internal' | 'external') | null;
+                        linkType?: ('internal' | 'global' | 'external') | null;
                         internalLink?:
                           | ({
                               relationTo: 'pages';
@@ -7784,6 +8122,7 @@ export interface BlogLandingPage {
                               relationTo: 'media';
                               value: number | Media;
                             } | null);
+                        globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
                         link?: string | null;
                         linkTitle?: string | null;
                         openInNewTab?: boolean | null;
@@ -7892,7 +8231,7 @@ export interface BlogLandingPage {
             buttons?:
               | {
                   label: string;
-                  linkType?: ('internal' | 'external') | null;
+                  linkType?: ('internal' | 'global' | 'external') | null;
                   internalLink?:
                     | ({
                         relationTo: 'pages';
@@ -7910,6 +8249,7 @@ export interface BlogLandingPage {
                         relationTo: 'media';
                         value: number | Media;
                       } | null);
+                  globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
                   link?: string | null;
                   linkTitle?: string | null;
                   buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
@@ -7999,7 +8339,7 @@ export interface BlogLandingPage {
             buttons?:
               | {
                   label: string;
-                  linkType?: ('internal' | 'external') | null;
+                  linkType?: ('internal' | 'global' | 'external') | null;
                   internalLink?:
                     | ({
                         relationTo: 'pages';
@@ -8017,6 +8357,7 @@ export interface BlogLandingPage {
                         relationTo: 'media';
                         value: number | Media;
                       } | null);
+                  globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
                   link?: string | null;
                   linkTitle?: string | null;
                   buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
@@ -8195,7 +8536,7 @@ export interface BlogLandingPage {
             buttons?:
               | {
                   label: string;
-                  linkType?: ('internal' | 'external') | null;
+                  linkType?: ('internal' | 'global' | 'external') | null;
                   internalLink?:
                     | ({
                         relationTo: 'pages';
@@ -8213,6 +8554,7 @@ export interface BlogLandingPage {
                         relationTo: 'media';
                         value: number | Media;
                       } | null);
+                  globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
                   link?: string | null;
                   linkTitle?: string | null;
                   buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
@@ -8295,7 +8637,7 @@ export interface BlogLandingPage {
             buttons?:
               | {
                   label: string;
-                  linkType?: ('internal' | 'external') | null;
+                  linkType?: ('internal' | 'global' | 'external') | null;
                   internalLink?:
                     | ({
                         relationTo: 'pages';
@@ -8313,6 +8655,7 @@ export interface BlogLandingPage {
                         relationTo: 'media';
                         value: number | Media;
                       } | null);
+                  globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
                   link?: string | null;
                   linkTitle?: string | null;
                   buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
@@ -8410,7 +8753,7 @@ export interface BlogLandingPage {
             buttons?:
               | {
                   label: string;
-                  linkType?: ('internal' | 'external') | null;
+                  linkType?: ('internal' | 'global' | 'external') | null;
                   internalLink?:
                     | ({
                         relationTo: 'pages';
@@ -8428,6 +8771,7 @@ export interface BlogLandingPage {
                         relationTo: 'media';
                         value: number | Media;
                       } | null);
+                  globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
                   link?: string | null;
                   linkTitle?: string | null;
                   buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
@@ -8567,7 +8911,7 @@ export interface ProjectListingPage {
             buttons?:
               | {
                   label: string;
-                  linkType?: ('internal' | 'external') | null;
+                  linkType?: ('internal' | 'global' | 'external') | null;
                   internalLink?:
                     | ({
                         relationTo: 'pages';
@@ -8585,6 +8929,7 @@ export interface ProjectListingPage {
                         relationTo: 'media';
                         value: number | Media;
                       } | null);
+                  globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
                   link?: string | null;
                   linkTitle?: string | null;
                   buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
@@ -8756,7 +9101,7 @@ export interface ProjectListingPage {
             buttons?:
               | {
                   label: string;
-                  linkType?: ('internal' | 'external') | null;
+                  linkType?: ('internal' | 'global' | 'external') | null;
                   internalLink?:
                     | ({
                         relationTo: 'pages';
@@ -8774,6 +9119,7 @@ export interface ProjectListingPage {
                         relationTo: 'media';
                         value: number | Media;
                       } | null);
+                  globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
                   link?: string | null;
                   linkTitle?: string | null;
                   buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
@@ -8872,7 +9218,7 @@ export interface ProjectListingPage {
             buttons?:
               | {
                   label: string;
-                  linkType?: ('internal' | 'external') | null;
+                  linkType?: ('internal' | 'global' | 'external') | null;
                   internalLink?:
                     | ({
                         relationTo: 'pages';
@@ -8890,6 +9236,7 @@ export interface ProjectListingPage {
                         relationTo: 'media';
                         value: number | Media;
                       } | null);
+                  globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
                   link?: string | null;
                   linkTitle?: string | null;
                   buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
@@ -9034,7 +9381,7 @@ export interface ProjectListingPage {
                   link?:
                     | {
                         label: string;
-                        linkType?: ('internal' | 'external') | null;
+                        linkType?: ('internal' | 'global' | 'external') | null;
                         internalLink?:
                           | ({
                               relationTo: 'pages';
@@ -9052,6 +9399,7 @@ export interface ProjectListingPage {
                               relationTo: 'media';
                               value: number | Media;
                             } | null);
+                        globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
                         link?: string | null;
                         linkTitle?: string | null;
                         openInNewTab?: boolean | null;
@@ -9160,7 +9508,7 @@ export interface ProjectListingPage {
             buttons?:
               | {
                   label: string;
-                  linkType?: ('internal' | 'external') | null;
+                  linkType?: ('internal' | 'global' | 'external') | null;
                   internalLink?:
                     | ({
                         relationTo: 'pages';
@@ -9178,6 +9526,7 @@ export interface ProjectListingPage {
                         relationTo: 'media';
                         value: number | Media;
                       } | null);
+                  globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
                   link?: string | null;
                   linkTitle?: string | null;
                   buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
@@ -9267,7 +9616,7 @@ export interface ProjectListingPage {
             buttons?:
               | {
                   label: string;
-                  linkType?: ('internal' | 'external') | null;
+                  linkType?: ('internal' | 'global' | 'external') | null;
                   internalLink?:
                     | ({
                         relationTo: 'pages';
@@ -9285,6 +9634,7 @@ export interface ProjectListingPage {
                         relationTo: 'media';
                         value: number | Media;
                       } | null);
+                  globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
                   link?: string | null;
                   linkTitle?: string | null;
                   buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
@@ -9463,7 +9813,7 @@ export interface ProjectListingPage {
             buttons?:
               | {
                   label: string;
-                  linkType?: ('internal' | 'external') | null;
+                  linkType?: ('internal' | 'global' | 'external') | null;
                   internalLink?:
                     | ({
                         relationTo: 'pages';
@@ -9481,6 +9831,7 @@ export interface ProjectListingPage {
                         relationTo: 'media';
                         value: number | Media;
                       } | null);
+                  globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
                   link?: string | null;
                   linkTitle?: string | null;
                   buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
@@ -9563,7 +9914,7 @@ export interface ProjectListingPage {
             buttons?:
               | {
                   label: string;
-                  linkType?: ('internal' | 'external') | null;
+                  linkType?: ('internal' | 'global' | 'external') | null;
                   internalLink?:
                     | ({
                         relationTo: 'pages';
@@ -9581,6 +9932,7 @@ export interface ProjectListingPage {
                         relationTo: 'media';
                         value: number | Media;
                       } | null);
+                  globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
                   link?: string | null;
                   linkTitle?: string | null;
                   buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
@@ -9678,7 +10030,7 @@ export interface ProjectListingPage {
             buttons?:
               | {
                   label: string;
-                  linkType?: ('internal' | 'external') | null;
+                  linkType?: ('internal' | 'global' | 'external') | null;
                   internalLink?:
                     | ({
                         relationTo: 'pages';
@@ -9696,6 +10048,7 @@ export interface ProjectListingPage {
                         relationTo: 'media';
                         value: number | Media;
                       } | null);
+                  globalPage?: ('/' | '/projects' | '/blog' | '/resume' | '/sitemap') | null;
                   link?: string | null;
                   linkTitle?: string | null;
                   buttonStyle?: ('primary' | 'secondary' | 'ghost') | null;
@@ -9888,6 +10241,7 @@ export interface NavigationSelect<T extends boolean = true> {
         label?: T;
         linkType?: T;
         internalLink?: T;
+        globalPage?: T;
         link?: T;
         linkTitle?: T;
         openInNewTab?: T;
@@ -9899,6 +10253,7 @@ export interface NavigationSelect<T extends boolean = true> {
         label?: T;
         linkType?: T;
         internalLink?: T;
+        globalPage?: T;
         link?: T;
         linkTitle?: T;
         buttonStyle?: T;
@@ -9914,6 +10269,7 @@ export interface NavigationSelect<T extends boolean = true> {
         icon?: T;
         linkType?: T;
         internalLink?: T;
+        globalPage?: T;
         link?: T;
         linkTitle?: T;
         openInNewTab?: T;
@@ -9943,6 +10299,7 @@ export interface FooterSelect<T extends boolean = true> {
               label?: T;
               linkType?: T;
               internalLink?: T;
+              globalPage?: T;
               link?: T;
               linkTitle?: T;
               openInNewTab?: T;
@@ -9957,6 +10314,7 @@ export interface FooterSelect<T extends boolean = true> {
         label?: T;
         linkType?: T;
         internalLink?: T;
+        globalPage?: T;
         link?: T;
         linkTitle?: T;
         openInNewTab?: T;
@@ -9991,6 +10349,7 @@ export interface HomePageSelect<T extends boolean = true> {
                     label?: T;
                     linkType?: T;
                     internalLink?: T;
+                    globalPage?: T;
                     link?: T;
                     linkTitle?: T;
                     buttonStyle?: T;
@@ -10039,6 +10398,7 @@ export interface HomePageSelect<T extends boolean = true> {
                     label?: T;
                     linkType?: T;
                     internalLink?: T;
+                    globalPage?: T;
                     link?: T;
                     linkTitle?: T;
                     buttonStyle?: T;
@@ -10070,6 +10430,7 @@ export interface HomePageSelect<T extends boolean = true> {
                     label?: T;
                     linkType?: T;
                     internalLink?: T;
+                    globalPage?: T;
                     link?: T;
                     linkTitle?: T;
                     buttonStyle?: T;
@@ -10106,6 +10467,7 @@ export interface HomePageSelect<T extends boolean = true> {
                           label?: T;
                           linkType?: T;
                           internalLink?: T;
+                          globalPage?: T;
                           link?: T;
                           linkTitle?: T;
                           openInNewTab?: T;
@@ -10160,6 +10522,7 @@ export interface HomePageSelect<T extends boolean = true> {
                     label?: T;
                     linkType?: T;
                     internalLink?: T;
+                    globalPage?: T;
                     link?: T;
                     linkTitle?: T;
                     buttonStyle?: T;
@@ -10196,6 +10559,7 @@ export interface HomePageSelect<T extends boolean = true> {
                     label?: T;
                     linkType?: T;
                     internalLink?: T;
+                    globalPage?: T;
                     link?: T;
                     linkTitle?: T;
                     buttonStyle?: T;
@@ -10266,6 +10630,7 @@ export interface HomePageSelect<T extends boolean = true> {
                     label?: T;
                     linkType?: T;
                     internalLink?: T;
+                    globalPage?: T;
                     link?: T;
                     linkTitle?: T;
                     buttonStyle?: T;
@@ -10295,6 +10660,7 @@ export interface HomePageSelect<T extends boolean = true> {
                     label?: T;
                     linkType?: T;
                     internalLink?: T;
+                    globalPage?: T;
                     link?: T;
                     linkTitle?: T;
                     buttonStyle?: T;
@@ -10340,6 +10706,38 @@ export interface HomePageSelect<T extends boolean = true> {
                     label?: T;
                     linkType?: T;
                     internalLink?: T;
+                    globalPage?: T;
+                    link?: T;
+                    linkTitle?: T;
+                    buttonStyle?: T;
+                    buttonIcon?: T;
+                    buttonIconPosition?: T;
+                    openInNewTab?: T;
+                    id?: T;
+                  };
+              backgroundColor?: T;
+              textAlign?: T;
+              hideComponent?: T;
+              customClass?: T;
+              sectionId?: T;
+              id?: T;
+              blockName?: T;
+            };
+        blogListing?:
+          | T
+          | {
+              subheading?: T;
+              heading?: T;
+              headingSize?: T;
+              description?: T;
+              limit?: T;
+              buttons?:
+                | T
+                | {
+                    label?: T;
+                    linkType?: T;
+                    internalLink?: T;
+                    globalPage?: T;
                     link?: T;
                     linkTitle?: T;
                     buttonStyle?: T;
@@ -10363,12 +10761,14 @@ export interface HomePageSelect<T extends boolean = true> {
               heading?: T;
               headingSize?: T;
               description?: T;
+              content?: T;
               buttons?:
                 | T
                 | {
                     label?: T;
                     linkType?: T;
                     internalLink?: T;
+                    globalPage?: T;
                     link?: T;
                     linkTitle?: T;
                     buttonStyle?: T;
@@ -10434,6 +10834,7 @@ export interface BlogLandingPageSelect<T extends boolean = true> {
                     label?: T;
                     linkType?: T;
                     internalLink?: T;
+                    globalPage?: T;
                     link?: T;
                     linkTitle?: T;
                     buttonStyle?: T;
@@ -10482,6 +10883,7 @@ export interface BlogLandingPageSelect<T extends boolean = true> {
                     label?: T;
                     linkType?: T;
                     internalLink?: T;
+                    globalPage?: T;
                     link?: T;
                     linkTitle?: T;
                     buttonStyle?: T;
@@ -10513,6 +10915,7 @@ export interface BlogLandingPageSelect<T extends boolean = true> {
                     label?: T;
                     linkType?: T;
                     internalLink?: T;
+                    globalPage?: T;
                     link?: T;
                     linkTitle?: T;
                     buttonStyle?: T;
@@ -10549,6 +10952,7 @@ export interface BlogLandingPageSelect<T extends boolean = true> {
                           label?: T;
                           linkType?: T;
                           internalLink?: T;
+                          globalPage?: T;
                           link?: T;
                           linkTitle?: T;
                           openInNewTab?: T;
@@ -10603,6 +11007,7 @@ export interface BlogLandingPageSelect<T extends boolean = true> {
                     label?: T;
                     linkType?: T;
                     internalLink?: T;
+                    globalPage?: T;
                     link?: T;
                     linkTitle?: T;
                     buttonStyle?: T;
@@ -10639,6 +11044,7 @@ export interface BlogLandingPageSelect<T extends boolean = true> {
                     label?: T;
                     linkType?: T;
                     internalLink?: T;
+                    globalPage?: T;
                     link?: T;
                     linkTitle?: T;
                     buttonStyle?: T;
@@ -10709,6 +11115,7 @@ export interface BlogLandingPageSelect<T extends boolean = true> {
                     label?: T;
                     linkType?: T;
                     internalLink?: T;
+                    globalPage?: T;
                     link?: T;
                     linkTitle?: T;
                     buttonStyle?: T;
@@ -10738,6 +11145,7 @@ export interface BlogLandingPageSelect<T extends boolean = true> {
                     label?: T;
                     linkType?: T;
                     internalLink?: T;
+                    globalPage?: T;
                     link?: T;
                     linkTitle?: T;
                     buttonStyle?: T;
@@ -10783,6 +11191,7 @@ export interface BlogLandingPageSelect<T extends boolean = true> {
                     label?: T;
                     linkType?: T;
                     internalLink?: T;
+                    globalPage?: T;
                     link?: T;
                     linkTitle?: T;
                     buttonStyle?: T;
@@ -10855,6 +11264,7 @@ export interface ProjectListingPageSelect<T extends boolean = true> {
                     label?: T;
                     linkType?: T;
                     internalLink?: T;
+                    globalPage?: T;
                     link?: T;
                     linkTitle?: T;
                     buttonStyle?: T;
@@ -10903,6 +11313,7 @@ export interface ProjectListingPageSelect<T extends boolean = true> {
                     label?: T;
                     linkType?: T;
                     internalLink?: T;
+                    globalPage?: T;
                     link?: T;
                     linkTitle?: T;
                     buttonStyle?: T;
@@ -10934,6 +11345,7 @@ export interface ProjectListingPageSelect<T extends boolean = true> {
                     label?: T;
                     linkType?: T;
                     internalLink?: T;
+                    globalPage?: T;
                     link?: T;
                     linkTitle?: T;
                     buttonStyle?: T;
@@ -10970,6 +11382,7 @@ export interface ProjectListingPageSelect<T extends boolean = true> {
                           label?: T;
                           linkType?: T;
                           internalLink?: T;
+                          globalPage?: T;
                           link?: T;
                           linkTitle?: T;
                           openInNewTab?: T;
@@ -11024,6 +11437,7 @@ export interface ProjectListingPageSelect<T extends boolean = true> {
                     label?: T;
                     linkType?: T;
                     internalLink?: T;
+                    globalPage?: T;
                     link?: T;
                     linkTitle?: T;
                     buttonStyle?: T;
@@ -11060,6 +11474,7 @@ export interface ProjectListingPageSelect<T extends boolean = true> {
                     label?: T;
                     linkType?: T;
                     internalLink?: T;
+                    globalPage?: T;
                     link?: T;
                     linkTitle?: T;
                     buttonStyle?: T;
@@ -11130,6 +11545,7 @@ export interface ProjectListingPageSelect<T extends boolean = true> {
                     label?: T;
                     linkType?: T;
                     internalLink?: T;
+                    globalPage?: T;
                     link?: T;
                     linkTitle?: T;
                     buttonStyle?: T;
@@ -11159,6 +11575,7 @@ export interface ProjectListingPageSelect<T extends boolean = true> {
                     label?: T;
                     linkType?: T;
                     internalLink?: T;
+                    globalPage?: T;
                     link?: T;
                     linkTitle?: T;
                     buttonStyle?: T;
@@ -11204,6 +11621,7 @@ export interface ProjectListingPageSelect<T extends boolean = true> {
                     label?: T;
                     linkType?: T;
                     internalLink?: T;
+                    globalPage?: T;
                     link?: T;
                     linkTitle?: T;
                     buttonStyle?: T;

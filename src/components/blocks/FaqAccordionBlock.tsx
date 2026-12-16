@@ -66,11 +66,11 @@ export function FaqAccordionBlock({
           )}
 
       {validItems.length > 0 && (
-        <div className="divide-y divide-border overflow-hidden max-w-5xl mx-auto rounded-xl border border-border bg-card">
+        <div className="content-wrap divide-y divide-border overflow-hidden max-w-5xl mx-auto rounded-xl border border-border bg-card">
           {validItems.map((item, idx) => {
             const isOpen = openIndex === idx
             return (
-              <div key={`faq-${idx}`}>
+              <div key={`faq-${idx}`} className='w-full text-left'>
                 <button
                   type="button"
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
