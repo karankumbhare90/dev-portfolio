@@ -100,7 +100,7 @@ export function ContactUsBlock({
           {recaptchaSiteKey && (
             <Script
               src={`https://www.google.com/recaptcha/api.js?render=${recaptchaSiteKey}`}
-              strategy="afterInteractive"
+              strategy="lazyOnload"
               onLoad={refreshRecaptchaToken}
             />
           )}
