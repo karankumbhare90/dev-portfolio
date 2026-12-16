@@ -74,7 +74,7 @@ export const getBlogPostsCached = unstable_cache(
       const payload = await getPayload({ config })
       const res = await payload.find({
         collection: 'blog-posts',
-        sort: '-publishedDate',
+        sort: 'sortOrder',
         limit: 12,
         depth: 1,
       })
@@ -95,7 +95,7 @@ export const getProjectsCached = unstable_cache(
         collection: 'projects',
         limit: 20,
         depth: 2,
-        sort: '-createdAt',
+        sort: 'sortOrder',
       })
       return res.docs
     } catch {
