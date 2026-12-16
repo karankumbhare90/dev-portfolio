@@ -6,7 +6,15 @@ import { OpenSourceBlock } from '@/components/blocks/OpenSourceBlock'
 
 describe('OpenSource block & component', () => {
   it('defines subheading, heading, headingSize, description, highlights, and profiles', () => {
-    const fieldNames = OpenSource.fields.map((f) => ('name' in f ? f.name : '')).filter(Boolean)
+    const tabsField = OpenSource.fields.find((f) => f.type === 'tabs')
+    expect(tabsField).toBeDefined()
+    const contentTab =
+      tabsField && tabsField.type === 'tabs'
+        ? tabsField.tabs.find((t) => 'label' in t && t.label === 'Content')
+        : undefined
+    const fieldNames = (contentTab?.fields || [])
+      .map((f) => ('name' in f ? f.name : ''))
+      .filter(Boolean)
     expect(fieldNames).toEqual(
       expect.arrayContaining([
         'subheading',

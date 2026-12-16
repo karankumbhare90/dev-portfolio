@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { Heading, Text } from '@/components/ui/Typography'
 import { ICON_MAP } from '@/lib/icons'
 import { resolvePickerUrl, type PickerLinkItem } from '@/lib/links'
+import { getBackgroundColor, getCustomClass, getTextAlignment } from '@/lib/blockUtils'
 
 export interface CtaButtonItem extends PickerLinkItem {
   buttonStyle?: 'primary' | 'secondary' | 'ghost' | null
@@ -16,6 +17,10 @@ export interface CtaBannerBlockProps {
   description?: string | null
   textAlign?: 'left' | 'center' | 'right' | null
   buttons?: CtaButtonItem[] | null
+  backgroundColor?: string | null
+  hideComponent?: boolean | null
+  customClass?: string | null
+  sectionId?: string | null
 }
 
 export function CtaBannerBlock({
@@ -24,7 +29,12 @@ export function CtaBannerBlock({
   description,
   textAlign = 'left',
   buttons,
+  backgroundColor,
+  hideComponent,
+  customClass,
+  sectionId,
 }: CtaBannerBlockProps) {
+  if (hideComponent) return null
   const title = heading?.trim()
   const desc = description?.trim()
   const validButtons = (buttons ?? []).filter((b) => Boolean(b?.label?.trim())).slice(0, 2)
@@ -37,8 +47,13 @@ export function CtaBannerBlock({
 
   if (isSoftCard) {
     return (
-      <section className="container-app py-8 md:py-12">
-        <div className={`flex flex-col rounded-xl border border-border bg-accent-soft p-6 md:p-10 ${alignClass}`}>
+      <section
+        id={sectionId?.trim() || undefined}
+        className={`cta-banner ${getBackgroundColor(backgroundColor)} ${getTextAlignment(textAlign)} ${getCustomClass(customClass)}`.trim()}
+      >
+        <div className="inner-wrap">
+          <div className="container container-app">
+            <div className={`flex flex-col rounded-xl border border-border bg-accent-soft p-6 md:p-10 ${alignClass}`}>
           {title && <Heading as={headingSize || 'h2'}>{title}</Heading>}
           {desc && (
             <Text variant="description" className="mt-2 max-w-2xl">
@@ -77,14 +92,21 @@ export function CtaBannerBlock({
               })}
             </div>
           )}
+            </div>
+          </div>
         </div>
       </section>
     )
   }
 
   return (
-    <section className="container-app py-8 md:py-12">
-      <div className="flex flex-col justify-between gap-6 rounded-xl bg-navy p-6 md:flex-row md:items-center md:p-10">
+    <section
+      id={sectionId?.trim() || undefined}
+      className={`cta-banner ${getBackgroundColor(backgroundColor)} ${getTextAlignment(textAlign)} ${getCustomClass(customClass)}`.trim()}
+    >
+      <div className="inner-wrap">
+        <div className="container container-app">
+          <div className="flex flex-col justify-between gap-6 rounded-xl bg-navy p-6 md:flex-row md:items-center md:p-10">
         <div>
           {title && (
             <Heading as={headingSize || 'h2'} className="text-white">
@@ -125,6 +147,8 @@ export function CtaBannerBlock({
             })}
           </div>
         )}
+          </div>
+        </div>
       </div>
     </section>
   )

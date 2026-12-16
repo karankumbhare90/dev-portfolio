@@ -2,6 +2,9 @@ import React from 'react'
 import { Briefcase, GraduationCap } from 'lucide-react'
 import { Card } from '@/components/ui/Card'
 import { Heading, Text } from '@/components/ui/Typography'
+import { IntroText } from '@/components/IntroText'
+import { IntroLinks, type IntroLinkItem } from '@/components/IntroLinks'
+import { getBackgroundColor, getCustomClass, getTextAlignment } from '@/lib/blockUtils'
 import { ICON_MAP } from '@/lib/icons'
 
 export interface TimelineEntry {
@@ -26,6 +29,12 @@ export interface TimelineBlockProps {
   educationTitle?: string | null
   educationItems?: TimelineEntry[] | null
   achievements?: AchievementItem[] | null
+  buttons?: IntroLinkItem[] | null
+  backgroundColor?: string | null
+  textAlign?: string | null
+  hideComponent?: boolean | null
+  customClass?: string | null
+  sectionId?: string | null
 }
 
 export function TimelineBlock({
@@ -38,7 +47,14 @@ export function TimelineBlock({
   educationTitle,
   educationItems,
   achievements,
+  buttons,
+  backgroundColor,
+  textAlign,
+  hideComponent,
+  customClass,
+  sectionId,
 }: TimelineBlockProps) {
+  if (hideComponent) return null
   const sub = subheading?.trim()
   const title = heading?.trim()
   const desc = description?.trim()
@@ -53,17 +69,25 @@ export function TimelineBlock({
   }
 
   return (
-    <section className="container-app py-8 md:py-12" id="experience">
-      {(sub || title || desc) && (
-        <div className="mb-8 space-y-2">
-          {sub && <Heading as="h6">{sub}</Heading>}
-          {title && <Heading as={headingSize || 'h2'}>{title}</Heading>}
-          {desc && <Text variant="description">{desc}</Text>}
-        </div>
-      )}
+    <section
+      id={sectionId?.trim() || undefined}
+      className={`timeline ${getBackgroundColor(backgroundColor)} ${getTextAlignment(textAlign)} ${getCustomClass(customClass)}`.trim()}
+    >
+      <div className="inner-wrap">
+        <div className="container container-app">
+          {(sub || title || desc) && (
+            <IntroText
+              subheading={sub}
+              heading={title}
+              headingSize={headingSize}
+              description={desc}
+              textAlign={textAlign}
+              className="mb-0"
+            />
+          )}
 
       {(expList.length > 0 || eduList.length > 0) && (
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div className="content-wrap grid grid-cols-1 gap-6 lg:grid-cols-2 text-left">
           {expList.length > 0 && (
             <Card>
               <div className="mb-5 flex items-center gap-2 text-ink">
@@ -131,7 +155,7 @@ export function TimelineBlock({
       )}
 
       {achList.length > 0 && (
-        <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3 text-left">
           {achList.map((item, idx) => {
             const IconComp = item.icon ? ICON_MAP[item.icon] : undefined
             return (
@@ -158,6 +182,9 @@ export function TimelineBlock({
           })}
         </div>
       )}
+          <IntroLinks links={buttons} textAlign={textAlign} />
+        </div>
+      </div>
     </section>
   )
 }

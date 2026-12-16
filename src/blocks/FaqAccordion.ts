@@ -1,4 +1,7 @@
 import type { Block } from 'payload'
+import { _introText } from '@/fields/introText'
+import { _introLinks } from '@/fields/introLinks'
+import { componentSettingsTab } from '@/fields/componentSettings'
 
 export const FaqAccordion: Block = {
   slug: 'faqAccordion',
@@ -8,51 +11,35 @@ export const FaqAccordion: Block = {
   },
   fields: [
     {
-      name: 'subheading',
-      label: 'Subheading',
-      type: 'text',
-    },
-    {
-      name: 'heading',
-      label: 'Heading',
-      type: 'text',
-    },
-    {
-      name: 'headingSize',
-      label: 'Heading Size',
-      type: 'select',
-      defaultValue: 'h2',
-      options: [
-        { label: 'H1', value: 'h1' },
-        { label: 'H2', value: 'h2' },
-        { label: 'H3', value: 'h3' },
-        { label: 'H4', value: 'h4' },
-        { label: 'H5', value: 'h5' },
-        { label: 'H6', value: 'h6' },
-      ],
-    },
-    {
-      name: 'description',
-      label: 'Description',
-      type: 'textarea',
-    },
-    {
-      name: 'items',
-      label: 'FAQ Items',
-      type: 'array',
-      fields: [
+      type: 'tabs',
+      tabs: [
         {
-          name: 'question',
-          label: 'Question',
-          type: 'text',
-          required: true,
+          label: 'Content',
+          fields: [
+            ..._introText(),
+            {
+              name: 'items',
+              label: 'FAQ Items',
+              type: 'array',
+              fields: [
+                {
+                  name: 'question',
+                  label: 'Question',
+                  type: 'text',
+                  required: true,
+                },
+                {
+                  name: 'answer',
+                  label: 'Answer',
+                  type: 'textarea',
+                  required: true,
+                },
+              ],
+            },
+            _introLinks(),
+          ],
         },
-        {
-          name: 'answer',
-          label: 'Answer',
-          type: 'textarea',
-          required: true,
-        },
+        componentSettingsTab({ defaultTextAlign: 'center' }),
       ],
     },
   ],

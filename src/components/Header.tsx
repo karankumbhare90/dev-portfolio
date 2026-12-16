@@ -36,7 +36,7 @@ export function Header({ siteName, logoUrl, navLinks, topHeaderLinks }: HeaderPr
 
   return (
     <header className="sticky top-0 z-40 h-14 border-b border-border bg-card shadow-sm lg:h-16">
-      <div className="container mx-auto px-5 flex h-full items-center justify-between">
+      <div className="container container-app mx-auto flex h-full items-center justify-between">
         {logo ? (
           <Link href="/" className="inline-flex items-center">
             <Image

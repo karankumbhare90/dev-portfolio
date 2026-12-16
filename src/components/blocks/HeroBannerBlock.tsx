@@ -1,5 +1,6 @@
 import React from 'react'
 import Link from 'next/link'
+import { getBackgroundColor, getCustomClass, getTextAlignment } from '@/lib/blockUtils'
 import {
   ArrowRight,
   Atom,
@@ -129,6 +130,11 @@ export interface HeroBannerProps {
   fileBadge?: string | null
   fileCode?: string | null
   technologies?: HeroTechItem[] | null
+  backgroundColor?: string | null
+  textAlign?: string | null
+  hideComponent?: boolean | null
+  customClass?: string | null
+  sectionId?: string | null
 }
 
 export function HeroBannerBlock({
@@ -142,7 +148,13 @@ export function HeroBannerBlock({
   fileBadge,
   fileCode,
   technologies,
+  backgroundColor,
+  textAlign,
+  hideComponent,
+  customClass,
+  sectionId,
 }: HeroBannerProps) {
+  if (hideComponent) return null
   const badge = availabilityBadge?.trim()
   const eyebrow = label?.trim()
   const title = heading?.trim()
@@ -155,17 +167,23 @@ export function HeroBannerBlock({
   const hasCodeCard = Boolean(codeTitle || code)
 
   return (
-    <section className="border-b border-border bg-gradient-to-b from-background to-card">
-      <div className="container-app py-12 md:py-16">
-        {badge && (
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-success-border bg-success-bg px-3 py-1 text-[12px] font-medium text-success">
-            <span className="h-2 w-2 rounded-full bg-success" aria-hidden="true" />
-            {badge}
-          </div>
-        )}
+    <section
+      id={sectionId?.trim() || undefined}
+      className={`hero-banner ${getBackgroundColor(backgroundColor)} ${getCustomClass(customClass)}`.trim()}
+    >
+      <div className="inner-wrap">
+        <div className="container container-app">
+          {badge && (
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-success-border bg-success-bg px-3 py-1 text-[12px] font-medium text-success">
+              <span className="h-2 w-2 rounded-full bg-success" aria-hidden="true" />
+              {badge}
+            </div>
+          )}
 
-        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-          <div className={hasCodeCard ? 'lg:col-span-7' : 'lg:col-span-12'}>
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+            <div
+              className={`${hasCodeCard ? 'lg:col-span-7' : 'lg:col-span-12'} ${getTextAlignment(textAlign)}`}
+            >
             {eyebrow && <Heading as="h6">{eyebrow}</Heading>}
             {title && (
               <Heading as={headingSize || 'h1'} hero={headingSize === 'h1' || !headingSize} className="mt-2">
@@ -233,11 +251,15 @@ export function HeroBannerBlock({
         {validTechs.length > 0 && (
           <div className="relative mt-10 overflow-hidden border-t border-border pt-6">
             <div
-              className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-card to-transparent"
+              className={`pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r ${
+                backgroundColor === 'white' ? 'from-card' : 'from-background'
+              } to-transparent`}
               aria-hidden="true"
             />
             <div
-              className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-card to-transparent"
+              className={`pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l ${
+                backgroundColor === 'white' ? 'from-card' : 'from-background'
+              } to-transparent`}
               aria-hidden="true"
             />
             <div
@@ -259,6 +281,7 @@ export function HeroBannerBlock({
             </div>
           </div>
         )}
+        </div>
       </div>
     </section>
   )

@@ -6,7 +6,8 @@ import { Mail, MapPin, Phone } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { FormField, Input, Textarea } from '@/components/ui/Input'
-import { Heading, Text } from '@/components/ui/Typography'
+import { IntroText } from '@/components/IntroText'
+import { getBackgroundColor, getCustomClass, getTextAlignment } from '@/lib/blockUtils'
 import { isSafeUrl } from '@/lib/security'
 import { submitContactForm, type ContactActionState } from '@/app/actions/contact'
 
@@ -30,6 +31,11 @@ export interface ContactUsBlockProps {
   description?: string | null
   contactInfo?: ContactInfoData | null
   socialLinks?: ContactSocialLink[] | null
+  backgroundColor?: string | null
+  textAlign?: string | null
+  hideComponent?: boolean | null
+  customClass?: string | null
+  sectionId?: string | null
 }
 
 const INITIAL_STATE: ContactActionState = {
@@ -44,6 +50,11 @@ export function ContactUsBlock({
   description,
   contactInfo,
   socialLinks,
+  backgroundColor,
+  textAlign,
+  hideComponent,
+  customClass,
+  sectionId,
 }: ContactUsBlockProps) {
   const [state, formAction, isPending] = useActionState(submitContactForm, INITIAL_STATE)
   const recaptchaSiteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY?.trim()
@@ -77,24 +88,33 @@ export function ContactUsBlock({
   const mapUrl = rawMapUrl && isSafeUrl(rawMapUrl) ? rawMapUrl : null
   const validSocials = (socialLinks ?? []).filter((s) => Boolean(s?.label?.trim()))
 
+  if (hideComponent) return null
+
   return (
-    <section className="container-app py-8 md:py-12" id="contact">
-      {recaptchaSiteKey && (
-        <Script
-          src={`https://www.google.com/recaptcha/api.js?render=${recaptchaSiteKey}`}
-          strategy="afterInteractive"
-          onLoad={refreshRecaptchaToken}
-        />
-      )}
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-        <div className="space-y-5 lg:col-span-5">
-          {(sub || title || desc) && (
-            <div className="space-y-2">
-              {sub && <Heading as="h6">{sub}</Heading>}
-              {title && <Heading as={headingSize || 'h2'}>{title}</Heading>}
-              {desc && <Text variant="description">{desc}</Text>}
-            </div>
+    <section
+      id={sectionId?.trim() || undefined}
+      className={`contact-us ${getBackgroundColor(backgroundColor)} ${getTextAlignment(textAlign)} ${getCustomClass(customClass)}`.trim()}
+    >
+      <div className="inner-wrap">
+        <div className="container container-app">
+          {recaptchaSiteKey && (
+            <Script
+              src={`https://www.google.com/recaptcha/api.js?render=${recaptchaSiteKey}`}
+              strategy="afterInteractive"
+              onLoad={refreshRecaptchaToken}
+            />
           )}
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+            <div className="w-full">
+              {(sub || title || desc) && (
+                <IntroText
+                  subheading={sub}
+                  heading={title}
+                  headingSize={headingSize}
+                  description={desc}
+                  textAlign={textAlign}
+                />
+              )}
 
           {(email || phone || location) && (
             <ul className="space-y-2.5 text-[14px]">
@@ -150,7 +170,7 @@ export function ContactUsBlock({
           )}
         </div>
 
-        <div className="lg:col-span-7">
+        <div className="w-full">
           <Card>
             <form action={formAction} className="space-y-4" noValidate>
               <input ref={tokenInputRef} type="hidden" name="recaptchaToken" defaultValue="" />
@@ -210,6 +230,8 @@ export function ContactUsBlock({
               </Button>
             </form>
           </Card>
+        </div>
+      </div>
         </div>
       </div>
     </section>

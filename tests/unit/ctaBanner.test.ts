@@ -6,7 +6,13 @@ import { CtaBannerBlock } from '@/components/blocks/CtaBannerBlock'
 
 describe('CtaBanner block & component', () => {
   it('defines heading, headingSize, description, textAlign, and buttons', () => {
-    const fieldNames = CtaBanner.fields.map((f) => ('name' in f ? f.name : '')).filter(Boolean)
+    const tabsField = CtaBanner.fields.find((f) => f.type === 'tabs')
+    expect(tabsField).toBeDefined()
+    const allFields =
+      tabsField && tabsField.type === 'tabs'
+        ? tabsField.tabs.flatMap((t) => ('fields' in t ? t.fields : []))
+        : []
+    const fieldNames = allFields.map((f) => ('name' in f ? f.name : '')).filter(Boolean)
     expect(fieldNames).toEqual(
       expect.arrayContaining(['heading', 'headingSize', 'description', 'textAlign', 'buttons']),
     )

@@ -77,79 +77,83 @@ export default async function ProjectDetailPage({
 
   return (
     <>
-      <article className="container-app space-y-8 py-8 md:py-12">
-        <header className="space-y-4">
-          <Link
-            href="/projects"
-            className="inline-flex items-center gap-1.5 text-[14px] font-medium text-ink hover:underline"
-          >
-            <ArrowLeft size={16} strokeWidth={1.8} aria-hidden="true" />
-            Back to Projects
-          </Link>
-          <div className="flex flex-wrap items-center gap-3">
-            <Heading as="h6">CASE STUDY</Heading>
-            <Badge variant={statusVariant}>
-              {project.status === 'Live' ? (
-                <CheckCircle2 size={14} strokeWidth={1.8} aria-hidden="true" />
-              ) : project.status === 'Code Only' ? (
-                <Code2 size={14} strokeWidth={1.8} aria-hidden="true" />
-              ) : (
-                <Clock size={14} strokeWidth={1.8} aria-hidden="true" />
+      <article className="container-app space-y-8">
+        <div className="inner-wrap">
+          <div className="flex flex-col items-start justify-start gap-8">
+            <header className="w-full flex flex-col items-start justify-start gap-4">
+              <Link
+                href="/projects"
+                className="inline-flex items-center gap-1.5 text-[14px] font-medium text-ink hover:underline"
+              >
+                <ArrowLeft size={16} strokeWidth={1.8} aria-hidden="true" />
+                Back to Projects
+              </Link>
+              <div className="flex flex-wrap items-center gap-3">
+                <Heading as="h6">CASE STUDY</Heading>
+                <Badge variant={statusVariant}>
+                  {project.status === 'Live' ? (
+                    <CheckCircle2 size={14} strokeWidth={1.8} aria-hidden="true" />
+                  ) : project.status === 'Code Only' ? (
+                    <Code2 size={14} strokeWidth={1.8} aria-hidden="true" />
+                  ) : (
+                    <Clock size={14} strokeWidth={1.8} aria-hidden="true" />
+                  )}
+                  {project.status}
+                </Badge>
+                {categoryName && <TechTag>{categoryName}</TechTag>}
+              </div>
+              <Heading as="h1" hero>
+                {project.title}
+              </Heading>
+              {(project.techTags ?? []).length > 0 && (
+                <div className="flex flex-wrap gap-2">
+                  {(project.techTags ?? []).map((t, i) => (
+                    <TechTag key={`${t.tag}-${i}`}>{t.tag}</TechTag>
+                  ))}
+                </div>
               )}
-              {project.status}
-            </Badge>
-            {categoryName && <TechTag>{categoryName}</TechTag>}
-          </div>
-          <Heading as="h1" hero>
-            {project.title}
-          </Heading>
-          {(project.techTags ?? []).length > 0 && (
-            <div className="flex flex-wrap gap-2">
-              {(project.techTags ?? []).map((t, i) => (
-                <TechTag key={`${t.tag}-${i}`}>{t.tag}</TechTag>
-              ))}
-            </div>
-          )}
-          {(liveHref || githubHref) && (
-            <div className="flex flex-wrap items-center gap-5 text-[14px]">
-              {liveHref && (
-                <a
-                  href={liveHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 font-medium text-accent hover:underline"
-                >
-                  View Live <ExternalLink size={14} strokeWidth={1.8} />
-                </a>
+              {(liveHref || githubHref) && (
+                <div className="flex flex-wrap items-center gap-5 text-[14px]">
+                  {liveHref && (
+                    <a
+                      href={liveHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 font-medium text-accent hover:underline"
+                    >
+                      View Live <ExternalLink size={14} strokeWidth={1.8} />
+                    </a>
+                  )}
+                  {githubHref && (
+                    <a
+                      href={githubHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 font-medium text-accent hover:underline"
+                    >
+                      <Github size={14} strokeWidth={1.8} /> GitHub
+                    </a>
+                  )}
+                </div>
               )}
-              {githubHref && (
-                <a
-                  href={githubHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 font-medium text-accent hover:underline"
-                >
-                  <Github size={14} strokeWidth={1.8} /> GitHub
-                </a>
-              )}
-            </div>
-          )}
-        </header>
+            </header>
 
-        <ProjectGallerySlider images={images} />
+            <ProjectGallerySlider images={images} />
 
-        {caseStudySections.length > 0 && (
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {caseStudySections.map((sec) => (
-              <Card key={sec.title}>
-                <Heading as="h2">{sec.title}</Heading>
-                <Text variant="description" className="mt-2 whitespace-pre-line">
-                  {sec.body?.trim()}
-                </Text>
-              </Card>
-            ))}
+            {caseStudySections.length > 0 && (
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                {caseStudySections.map((sec) => (
+                  <Card key={sec.title}>
+                    <Heading as="h2">{sec.title}</Heading>
+                    <Text variant="description" className="mt-2 whitespace-pre-line">
+                      {sec.body?.trim()}
+                    </Text>
+                  </Card>
+                ))}
+              </div>
+            )}
           </div>
-        )}
+        </div>
       </article>
 
       <RenderBlocks blocks={(project.blocks ?? []) as PageBlock[]} />

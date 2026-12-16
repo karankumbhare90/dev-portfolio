@@ -2,6 +2,8 @@ import React from 'react'
 import Link from 'next/link'
 import { Card } from '@/components/ui/Card'
 import { Heading, Text } from '@/components/ui/Typography'
+import { IntroText } from '@/components/IntroText'
+import { getBackgroundColor, getCustomClass, getTextAlignment } from '@/lib/blockUtils'
 import { ICON_MAP } from '@/lib/icons'
 import { resolvePickerUrl, type PickerLinkItem } from '@/lib/siteData'
 
@@ -18,6 +20,11 @@ export interface ServicesGridProps {
   headingSize?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | null
   description?: string | null
   cards?: ServiceCardItem[] | null
+  backgroundColor?: string | null
+  textAlign?: string | null
+  hideComponent?: boolean | null
+  customClass?: string | null
+  sectionId?: string | null
 }
 
 export function ServicesGridBlock({
@@ -26,7 +33,13 @@ export function ServicesGridBlock({
   headingSize = 'h2',
   description,
   cards,
+  backgroundColor,
+  textAlign,
+  hideComponent,
+  customClass,
+  sectionId,
 }: ServicesGridProps) {
+  if (hideComponent) return null
   const sub = subheading?.trim()
   const title = heading?.trim()
   const desc = description?.trim()
@@ -37,17 +50,25 @@ export function ServicesGridBlock({
   if (!sub && !title && !desc && validCards.length === 0) return null
 
   return (
-    <section className="container-app py-8 md:py-12 pt-0!">
-      {(sub || title || desc) && (
-        <div className="mb-8 space-y-2">
-          {sub && <Heading as="h6">{sub}</Heading>}
-          {title && <Heading as={headingSize || 'h2'}>{title}</Heading>}
-          {desc && <Text variant="description">{desc}</Text>}
-        </div>
-      )}
+    <section
+      id={sectionId?.trim() || undefined}
+      className={`services-grid ${getBackgroundColor(backgroundColor)} ${getTextAlignment(textAlign)} ${getCustomClass(customClass)}`.trim()}
+    >
+      <div className="inner-wrap">
+        <div className="container container-app">
+          {(sub || title || desc) && (
+            <IntroText
+              subheading={sub}
+              heading={title}
+              headingSize={headingSize}
+              description={desc}
+              textAlign={textAlign}
+              className="mb-0"
+            />
+          )}
 
       {validCards.length > 0 && (
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="content-wrap grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {validCards.map((card, idx) => {
             const IconComp = card.icon ? ICON_MAP[card.icon] : undefined
             return (
@@ -82,6 +103,8 @@ export function ServicesGridBlock({
           })}
         </div>
       )}
+        </div>
+      </div>
     </section>
   )
 }

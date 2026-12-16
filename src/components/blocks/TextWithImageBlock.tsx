@@ -2,7 +2,9 @@ import React from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { CheckCircle2 } from 'lucide-react'
-import { Heading, Text } from '@/components/ui/Typography'
+import { IntroText } from '@/components/IntroText'
+import { IntroLinks, type IntroLinkItem } from '@/components/IntroLinks'
+import { getBackgroundColor, getCustomClass, getTextAlignment } from '@/lib/blockUtils'
 import { ICON_MAP } from '@/lib/icons'
 import { resolvePickerUrl, type PickerLinkItem } from '@/lib/links'
 
@@ -22,6 +24,11 @@ export interface TextWithImageProps {
   description?: string | null
   checklistItems?: string[] | null
   buttons?: TextWithImageButton[] | null
+  backgroundColor?: string | null
+  textAlign?: string | null
+  hideComponent?: boolean | null
+  customClass?: string | null
+  sectionId?: string | null
 }
 
 export function TextWithImageBlock({
@@ -34,7 +41,13 @@ export function TextWithImageBlock({
   description,
   checklistItems,
   buttons,
+  backgroundColor,
+  textAlign,
+  hideComponent,
+  customClass,
+  sectionId,
 }: TextWithImageProps) {
+  if (hideComponent) return null
   const img = imageUrl?.trim()
   const sub = subheading?.trim()
   const title = heading?.trim()
@@ -47,8 +60,13 @@ export function TextWithImageBlock({
   }
 
   return (
-    <section className="container-app py-8 md:py-12 pt-0!" id="about">
-      <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+    <section
+      id={sectionId?.trim() || undefined}
+      className={`text-with-image ${getBackgroundColor(backgroundColor)} ${getTextAlignment(textAlign)} ${getCustomClass(customClass)}`.trim()}
+    >
+      <div className="inner-wrap">
+        <div className="container container-app">
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
         {img && (
           <div className={`lg:col-span-5 ${imagePosition === 'right' ? 'lg:order-2' : ''}`.trim()}>
             <div className="overflow-hidden rounded-xl border border-border bg-card">
@@ -64,20 +82,16 @@ export function TextWithImageBlock({
         )}
 
         <div className={`${img ? 'lg:col-span-7' : 'lg:col-span-12'} ${img && imagePosition === 'right' ? 'lg:order-1' : ''}`.trim()}>
-          {sub && <Heading as="h6">{sub}</Heading>}
-          {title && (
-            <Heading as={headingSize || 'h2'} className="mt-2">
-              {title}
-            </Heading>
-          )}
-          {desc && (
-            <Text variant="description" className="mt-3">
-              {desc}
-            </Text>
-          )}
+          <IntroText
+            subheading={sub}
+            heading={title}
+            headingSize={headingSize}
+            description={desc}
+            textAlign={textAlign}
+          />
 
           {items.length > 0 && (
-            <ul className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <ul className="rich-text-content mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {items.map((item, idx) => (
                 <li key={`${item}-${idx}`} className="flex items-start gap-2 text-[14px] text-foreground">
                   <CheckCircle2
@@ -92,38 +106,9 @@ export function TextWithImageBlock({
             </ul>
           )}
 
-          {validButtons.length > 0 && (
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              {validButtons.map((btn) => {
-                const href = resolvePickerUrl(btn)
-                const styleClass =
-                  btn.buttonStyle === 'secondary'
-                    ? 'inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-border bg-card px-4 text-[14px] font-semibold text-ink transition-colors hover:bg-background'
-                    : btn.buttonStyle === 'ghost'
-                      ? 'inline-flex h-10 items-center justify-center gap-2 rounded-lg px-3 text-[14px] font-medium text-ink transition-colors hover:bg-navy-50'
-                      : 'inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-accent px-4 text-[14px] font-semibold text-white transition-colors hover:bg-accent-hover'
-                const BtnIcon = btn.buttonIcon ? ICON_MAP[btn.buttonIcon] : undefined
-                const iconPos = btn.buttonIconPosition || 'left'
-                return (
-                  <Link
-                    key={`${btn.label}-${href}`}
-                    href={href}
-                    target={btn.openInNewTab ? '_blank' : undefined}
-                    rel={btn.openInNewTab ? 'noopener noreferrer' : undefined}
-                    className={styleClass}
-                  >
-                    {BtnIcon && iconPos === 'left' && (
-                      <BtnIcon size={16} strokeWidth={1.8} aria-hidden="true" />
-                    )}
-                    {btn.label}
-                    {BtnIcon && iconPos === 'right' && (
-                      <BtnIcon size={16} strokeWidth={1.8} aria-hidden="true" />
-                    )}
-                  </Link>
-                )
-              })}
-            </div>
-          )}
+          <IntroLinks links={validButtons as IntroLinkItem[]} textAlign={textAlign} />
+        </div>
+      </div>
         </div>
       </div>
     </section>

@@ -6,7 +6,15 @@ import { HeroBannerBlock } from '@/components/blocks/HeroBannerBlock'
 
 describe('HeroBanner block & component', () => {
   it('defines all required fields in HeroBanner Payload block', () => {
-    const fieldNames = HeroBanner.fields.map((f) => ('name' in f ? f.name : '')).filter(Boolean)
+    const tabsField = HeroBanner.fields.find((f) => f.type === 'tabs')
+    expect(tabsField).toBeDefined()
+    const contentTab =
+      tabsField && tabsField.type === 'tabs'
+        ? tabsField.tabs.find((t) => 'label' in t && t.label === 'Content')
+        : undefined
+    const fieldNames = (contentTab?.fields || [])
+      .map((f) => ('name' in f ? f.name : ''))
+      .filter(Boolean)
     expect(fieldNames).toEqual(
       expect.arrayContaining([
         'availabilityBadge',
@@ -93,7 +101,7 @@ describe('HeroBanner block & component', () => {
       }),
     )
     expect(html).toContain('animate-marquee')
-    expect(html).toContain('from-card to-transparent')
+    expect(html).toContain('from-background to-transparent')
     expect(html).toContain('animation-duration:16s')
   })
 })

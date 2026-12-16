@@ -1,4 +1,6 @@
 import type { Block } from 'payload'
+import { _introLinks } from '@/fields/introLinks'
+import { componentSettingsTab } from '@/fields/componentSettings'
 
 export const StatsCounters: Block = {
   slug: 'statsCounters',
@@ -8,10 +10,16 @@ export const StatsCounters: Block = {
   },
   fields: [
     {
-      name: 'heading',
-      label: 'Heading',
-      type: 'text',
-    },
+      type: 'tabs',
+      tabs: [
+        {
+          label: 'Content',
+          fields: [
+            {
+              name: 'heading',
+              label: 'Heading',
+              type: 'text',
+            },
     {
       name: 'headingSize',
       label: 'Heading Size',
@@ -62,6 +70,12 @@ export const StatsCounters: Block = {
           label: 'Content',
           type: 'text',
         },
+      ],
+    },
+            _introLinks(),
+          ],
+        },
+        componentSettingsTab(),
       ],
     },
   ],

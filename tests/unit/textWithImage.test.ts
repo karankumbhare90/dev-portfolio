@@ -6,7 +6,15 @@ import { TextWithImageBlock } from '@/components/blocks/TextWithImageBlock'
 
 describe('TextWithImage block & component', () => {
   it('defines image, subheading, heading, headingSize, description, content, and buttons', () => {
-    const fieldNames = TextWithImage.fields.map((f) => ('name' in f ? f.name : '')).filter(Boolean)
+    const tabsField = TextWithImage.fields.find((f) => f.type === 'tabs')
+    expect(tabsField).toBeDefined()
+    const contentTab =
+      tabsField && tabsField.type === 'tabs'
+        ? tabsField.tabs.find((t) => 'label' in t && t.label === 'Content')
+        : undefined
+    const fieldNames = (contentTab?.fields || [])
+      .map((f) => ('name' in f ? f.name : ''))
+      .filter(Boolean)
     expect(fieldNames).toEqual(
       expect.arrayContaining([
         'image',
