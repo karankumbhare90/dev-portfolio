@@ -197,6 +197,17 @@
 
 /* Custom Classes */
 
+.content-wrap { 
+  @apply mt-6 md:mt-7 lg:mt-8;
+}
+
+.content-wrap-margin-top-0 .content-wrap{
+  @apply mt-0;
+}
+
+.border-top { @apply border-t border-border; }
+.border-bottom { @apply border-b border-border; }
+
 .inner-wrap {
   @apply py-10 md:py-12 lg:py-16;
 }
@@ -236,3 +247,11 @@
 .padding-top-bottom-72 .inner-wrap { @apply py-10 md:py-14 lg:py-[72px]; }
 .padding-top-bottom-80 .inner-wrap { @apply py-12 md:py-16 lg:py-20; }
 .padding-top-bottom-96 .inner-wrap { @apply py-12 md:py-16 lg:py-24; }
+
+/* Shared Rich Text Content */
+.rich-text-content p {
+  @apply mb-3 text-sm leading-relaxed text-muted sm:text-[15px];
+}
+.rich-text-content a {
+  @apply text-accent underline-offset-4 hover:underline;
+}

@@ -7,6 +7,8 @@ import { CheckCircle2, Clock, Code2 } from 'lucide-react'
 import { Badge, TechTag } from '@/components/ui/Badge'
 import { Card } from '@/components/ui/Card'
 import { Heading, Text } from '@/components/ui/Typography'
+import { IntroText } from '@/components/IntroText'
+import { getBackgroundColor, getCustomClass, getTextAlignment } from '@/lib/blockUtils'
 import { ICON_MAP } from '@/lib/icons'
 import { resolvePickerUrl, type PickerLinkItem } from '@/lib/links'
 
@@ -36,6 +38,11 @@ export interface ProjectListingBlockProps {
   limit?: number | null
   buttons?: ProjectListingButton[] | null
   projects?: ProjectListingItem[] | null
+  backgroundColor?: string | null
+  textAlign?: string | null
+  hideComponent?: boolean | null
+  customClass?: string | null
+  sectionId?: string | null
 }
 
 export function ProjectListingBlock({
@@ -46,8 +53,14 @@ export function ProjectListingBlock({
   limit = 4,
   buttons,
   projects,
+  backgroundColor,
+  textAlign,
+  hideComponent,
+  customClass,
+  sectionId,
 }: ProjectListingBlockProps) {
   const [activeCategory, setActiveCategory] = useState<string>('All')
+  if (hideComponent) return null
   const sub = subheading?.trim()
   const title = heading?.trim()
   const desc = description?.trim()
@@ -69,14 +82,22 @@ export function ProjectListingBlock({
   if (!sub && !title && !desc && allProjects.length === 0 && !btn) return null
 
   return (
-    <section className="container-app py-8 md:py-12">
-      {(sub || title || desc) && (
-        <div className="mb-6 space-y-2">
-          {sub && <Heading as="h6">{sub}</Heading>}
-          {title && <Heading as={headingSize || 'h2'}>{title}</Heading>}
-          {desc && <Text variant="description">{desc}</Text>}
-        </div>
-      )}
+    <section
+      id={sectionId?.trim() || undefined}
+      className={`project-listing ${getBackgroundColor(backgroundColor)} ${getTextAlignment(textAlign)} ${getCustomClass(customClass)}`.trim()}
+    >
+      <div className="inner-wrap">
+        <div className="container container-app">
+          {(sub || title || desc) && (
+            <IntroText
+              subheading={sub}
+              heading={title}
+              headingSize={headingSize}
+              description={desc}
+              textAlign={textAlign}
+              className="mb-6"
+            />
+          )}
 
       {categories.length > 0 && (
         <div className="mb-6 flex flex-wrap items-center gap-2">
@@ -198,6 +219,8 @@ export function ProjectListingBlock({
           })()}
         </div>
       )}
+        </div>
+      </div>
     </section>
   )
 }

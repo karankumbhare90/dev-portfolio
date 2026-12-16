@@ -8,7 +8,7 @@ const HEADING_STYLES: Record<HeadingLevel, string> = {
   h3: 'text-[18px] leading-[26px] font-semibold text-ink',
   h4: 'text-[16px] leading-[24px] font-semibold text-ink',
   h5: 'text-[14px] leading-[22px] font-semibold text-ink',
-  h6: 'text-[12px] leading-[18px] font-semibold uppercase tracking-[0.06em] text-muted',
+  h6: 'text-[12px] leading-[18px] font-semibold uppercase tracking-[0.06em] text-accent',
 }
 
 export interface HeadingProps extends React.HTMLAttributes<HTMLHeadingElement> {

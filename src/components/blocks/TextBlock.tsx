@@ -1,7 +1,7 @@
 import React from 'react'
 import { IntroText } from '@/components/IntroText'
 import { IntroLinks, type IntroLinkItem } from '@/components/IntroLinks'
-import { getBackgroundColor, getCustomClass } from '@/lib/blockUtils'
+import { getBackgroundColor, getCustomClass, getTextAlignment } from '@/lib/blockUtils'
 
 export interface TextBlockProps {
   subheading?: string | null
@@ -13,6 +13,7 @@ export interface TextBlockProps {
   textAlign?: string | null
   hideComponent?: boolean | null
   customClass?: string | null
+  sectionId?: string | null
 }
 
 export function TextBlock({
@@ -25,15 +26,17 @@ export function TextBlock({
   textAlign,
   hideComponent,
   customClass,
+  sectionId,
 }: TextBlockProps) {
   if (hideComponent) return null
 
   return (
     <section
-      className={`${getBackgroundColor(backgroundColor)} ${getCustomClass(customClass)}`.trim()}
+      id={sectionId?.trim() || undefined}
+      className={`${getBackgroundColor(backgroundColor)} ${getTextAlignment(textAlign)} ${getCustomClass(customClass)}`.trim()}
     >
       <div className="inner-wrap">
-        <div className="container mx-auto px-5">
+        <div className="container-app mx-auto px-5">
           <IntroText
             subheading={subheading}
             heading={heading}

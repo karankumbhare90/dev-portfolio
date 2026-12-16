@@ -1,5 +1,7 @@
 import type { Block } from 'payload'
 import { LUCIDE_ICON_OPTIONS } from '@/fields/multiUrlPicker'
+import { _introText } from '@/fields/introText'
+import { componentSettingsTab } from '@/fields/componentSettings'
 
 export const OpenSource: Block = {
   slug: 'openSource',
@@ -9,38 +11,16 @@ export const OpenSource: Block = {
   },
   fields: [
     {
-      name: 'subheading',
-      label: 'Subheading',
-      type: 'text',
-    },
-    {
-      name: 'heading',
-      label: 'Heading',
-      type: 'text',
-    },
-    {
-      name: 'headingSize',
-      label: 'Heading Size',
-      type: 'select',
-      defaultValue: 'h2',
-      options: [
-        { label: 'H1', value: 'h1' },
-        { label: 'H2', value: 'h2' },
-        { label: 'H3', value: 'h3' },
-        { label: 'H4', value: 'h4' },
-        { label: 'H5', value: 'h5' },
-        { label: 'H6', value: 'h6' },
-      ],
-    },
-    {
-      name: 'description',
-      label: 'Description',
-      type: 'textarea',
-    },
-    {
-      name: 'highlights',
-      label: 'Highlight Cards (Top Row)',
-      type: 'array',
+      type: 'tabs',
+      tabs: [
+        {
+          label: 'Content',
+          fields: [
+            ..._introText(),
+            {
+              name: 'highlights',
+              label: 'Highlight Cards (Top Row)',
+              type: 'array',
       fields: [
         { name: 'label', label: 'Label (Eyebrow)', type: 'text' },
         { name: 'title', label: 'Title', type: 'text', required: true },
@@ -65,6 +45,11 @@ export const OpenSource: Block = {
         { name: 'handle', label: 'Handle / URL Text', type: 'text' },
         { name: 'buttonLabel', label: 'Button Label', type: 'text', defaultValue: 'View Profile' },
         { name: 'url', label: 'URL', type: 'text', required: true },
+      ],
+    },
+          ],
+        },
+        componentSettingsTab(),
       ],
     },
   ],

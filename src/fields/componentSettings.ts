@@ -18,6 +18,7 @@ export function componentSettingsTab(options: ComponentSettingsOptions = {}): Ta
     fields: [
       {
         name: 'backgroundColor',
+        dbName: 'bg_color',
         label: 'Background Color',
         type: 'select',
         defaultValue: defaultBackgroundColor,
@@ -28,6 +29,7 @@ export function componentSettingsTab(options: ComponentSettingsOptions = {}): Ta
       },
       {
         name: 'textAlign',
+        dbName: 'txt_align',
         label: 'Text Alignment',
         type: 'select',
         defaultValue: defaultTextAlign,
@@ -46,6 +48,11 @@ export function componentSettingsTab(options: ComponentSettingsOptions = {}): Ta
       {
         name: 'customClass',
         label: 'Custom Class',
+        type: 'text',
+      },
+      {
+        name: 'sectionId',
+        label: 'Section ID',
         type: 'text',
       },
       ...extraFields,

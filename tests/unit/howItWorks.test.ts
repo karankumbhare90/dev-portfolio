@@ -6,7 +6,15 @@ import { HowItWorksBlock } from '@/components/blocks/HowItWorksBlock'
 
 describe('HowItWorks block & component', () => {
   it('defines subheading, heading, headingSize, description, and steps', () => {
-    const fieldNames = HowItWorks.fields.map((f) => ('name' in f ? f.name : '')).filter(Boolean)
+    const tabsField = HowItWorks.fields.find((f) => f.type === 'tabs')
+    expect(tabsField).toBeDefined()
+    const contentTab =
+      tabsField && tabsField.type === 'tabs'
+        ? tabsField.tabs.find((t) => 'label' in t && t.label === 'Content')
+        : undefined
+    const fieldNames = (contentTab?.fields || [])
+      .map((f) => ('name' in f ? f.name : ''))
+      .filter(Boolean)
     expect(fieldNames).toEqual(
       expect.arrayContaining(['subheading', 'heading', 'headingSize', 'description', 'steps']),
     )

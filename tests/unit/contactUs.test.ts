@@ -7,7 +7,15 @@ import { submitContactForm } from '@/app/actions/contact'
 
 describe('ContactUs block, component & server action', () => {
   it('defines subheading, heading, headingSize, and description', () => {
-    const fieldNames = ContactUs.fields.map((f) => ('name' in f ? f.name : '')).filter(Boolean)
+    const tabsField = ContactUs.fields.find((f) => f.type === 'tabs')
+    expect(tabsField).toBeDefined()
+    const contentTab =
+      tabsField && tabsField.type === 'tabs'
+        ? tabsField.tabs.find((t) => 'label' in t && t.label === 'Content')
+        : undefined
+    const fieldNames = (contentTab?.fields || [])
+      .map((f) => ('name' in f ? f.name : ''))
+      .filter(Boolean)
     expect(fieldNames).toEqual(
       expect.arrayContaining(['subheading', 'heading', 'headingSize', 'description']),
     )

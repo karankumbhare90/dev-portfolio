@@ -1,5 +1,6 @@
 import type { Block } from 'payload'
 import { LUCIDE_ICON_OPTIONS, multiUrlPicker } from '@/fields/multiUrlPicker'
+import { componentSettingsTab } from '@/fields/componentSettings'
 
 export const HeroBanner: Block = {
   slug: 'heroBanner',
@@ -9,10 +10,16 @@ export const HeroBanner: Block = {
   },
   fields: [
     {
-      name: 'availabilityBadge',
-      label: 'Availability Badge',
-      type: 'text',
-    },
+      type: 'tabs',
+      tabs: [
+        {
+          label: 'Content',
+          fields: [
+            {
+              name: 'availabilityBadge',
+              label: 'Availability Badge',
+              type: 'text',
+            },
     {
       name: 'label',
       label: 'Label (Eyebrow)',
@@ -85,6 +92,11 @@ export const HeroBanner: Block = {
             isClearable: true,
           },
         },
+      ],
+    },
+          ],
+        },
+        componentSettingsTab(),
       ],
     },
   ],

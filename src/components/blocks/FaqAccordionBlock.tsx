@@ -2,7 +2,9 @@
 
 import React, { useState } from 'react'
 import { ChevronDown } from 'lucide-react'
-import { Heading, Text } from '@/components/ui/Typography'
+import { IntroText } from '@/components/IntroText'
+import { IntroLinks, type IntroLinkItem } from '@/components/IntroLinks'
+import { getBackgroundColor, getCustomClass, getTextAlignment } from '@/lib/blockUtils'
 
 export interface FaqItem {
   question?: string | null
@@ -15,6 +17,12 @@ export interface FaqAccordionBlockProps {
   headingSize?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | null
   description?: string | null
   items?: FaqItem[] | null
+  buttons?: IntroLinkItem[] | null
+  backgroundColor?: string | null
+  textAlign?: string | null
+  hideComponent?: boolean | null
+  customClass?: string | null
+  sectionId?: string | null
 }
 
 export function FaqAccordionBlock({
@@ -23,8 +31,15 @@ export function FaqAccordionBlock({
   headingSize = 'h2',
   description,
   items,
+  buttons,
+  backgroundColor,
+  textAlign = 'center',
+  hideComponent,
+  customClass,
+  sectionId,
 }: FaqAccordionBlockProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0)
+  if (hideComponent) return null
   const sub = subheading?.trim()
   const title = heading?.trim()
   const desc = description?.trim()
@@ -33,14 +48,22 @@ export function FaqAccordionBlock({
   if (!sub && !title && !desc && validItems.length === 0) return null
 
   return (
-    <section className="container-app py-8 md:py-12">
-      {(sub || title || desc) && (
-        <div className="mb-8 space-y-2 text-center">
-          {sub && <Heading as="h6">{sub}</Heading>}
-          {title && <Heading as={headingSize || 'h2'}>{title}</Heading>}
-          {desc && <Text variant="description">{desc}</Text>}
-        </div>
-      )}
+    <section
+      id={sectionId?.trim() || undefined}
+      className={`faq-accordion ${getBackgroundColor(backgroundColor)} ${getTextAlignment(textAlign)} ${getCustomClass(customClass)}`.trim()}
+    >
+      <div className="inner-wrap">
+        <div className="container container-app">
+          {(sub || title || desc) && (
+            <IntroText
+              subheading={sub}
+              heading={title}
+              headingSize={headingSize}
+              description={desc}
+              textAlign={textAlign}
+              className="mb-0"
+            />
+          )}
 
       {validItems.length > 0 && (
         <div className="divide-y divide-border overflow-hidden max-w-5xl mx-auto rounded-xl border border-border bg-card">
@@ -72,6 +95,9 @@ export function FaqAccordionBlock({
           })}
         </div>
       )}
+          <IntroLinks links={buttons} textAlign={textAlign} />
+        </div>
+      </div>
     </section>
   )
 }

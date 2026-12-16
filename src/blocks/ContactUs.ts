@@ -1,4 +1,6 @@
 import type { Block } from 'payload'
+import { _introText } from '@/fields/introText'
+import { componentSettingsTab } from '@/fields/componentSettings'
 
 export const ContactUs: Block = {
   slug: 'contactUs',
@@ -8,33 +10,14 @@ export const ContactUs: Block = {
   },
   fields: [
     {
-      name: 'subheading',
-      label: 'Subheading',
-      type: 'text',
-    },
-    {
-      name: 'heading',
-      label: 'Heading',
-      type: 'text',
-    },
-    {
-      name: 'headingSize',
-      label: 'Heading Size',
-      type: 'select',
-      defaultValue: 'h2',
-      options: [
-        { label: 'H1', value: 'h1' },
-        { label: 'H2', value: 'h2' },
-        { label: 'H3', value: 'h3' },
-        { label: 'H4', value: 'h4' },
-        { label: 'H5', value: 'h5' },
-        { label: 'H6', value: 'h6' },
+      type: 'tabs',
+      tabs: [
+        {
+          label: 'Content',
+          fields: [..._introText()],
+        },
+        componentSettingsTab(),
       ],
-    },
-    {
-      name: 'description',
-      label: 'Description',
-      type: 'textarea',
     },
   ],
 }

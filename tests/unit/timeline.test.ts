@@ -6,7 +6,15 @@ import { TimelineBlock } from '@/components/blocks/TimelineBlock'
 
 describe('Timeline block & component', () => {
   it('defines experience, education, and achievements fields', () => {
-    const fieldNames = Timeline.fields.map((f) => ('name' in f ? f.name : '')).filter(Boolean)
+    const tabsField = Timeline.fields.find((f) => f.type === 'tabs')
+    expect(tabsField).toBeDefined()
+    const contentTab =
+      tabsField && tabsField.type === 'tabs'
+        ? tabsField.tabs.find((t) => 'label' in t && t.label === 'Content')
+        : undefined
+    const fieldNames = (contentTab?.fields || [])
+      .map((f) => ('name' in f ? f.name : ''))
+      .filter(Boolean)
     expect(fieldNames).toEqual(
       expect.arrayContaining([
         'subheading',

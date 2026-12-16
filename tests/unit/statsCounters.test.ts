@@ -6,7 +6,15 @@ import { StatsCountersBlock } from '@/components/blocks/StatsCountersBlock'
 
 describe('StatsCounters block & component', () => {
   it('defines heading, headingSize, subheading, description, content, and cards in Payload block', () => {
-    const fieldNames = StatsCounters.fields.map((f) => ('name' in f ? f.name : '')).filter(Boolean)
+    const tabsField = StatsCounters.fields.find((f) => f.type === 'tabs')
+    expect(tabsField).toBeDefined()
+    const contentTab =
+      tabsField && tabsField.type === 'tabs'
+        ? tabsField.tabs.find((t) => 'label' in t && t.label === 'Content')
+        : undefined
+    const fieldNames = (contentTab?.fields || [])
+      .map((f) => ('name' in f ? f.name : ''))
+      .filter(Boolean)
     expect(fieldNames).toEqual([
       'heading',
       'headingSize',
@@ -14,6 +22,7 @@ describe('StatsCounters block & component', () => {
       'description',
       'content',
       'cards',
+      'buttons',
     ])
   })
 
