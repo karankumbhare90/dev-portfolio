@@ -1,6 +1,6 @@
 import React from 'react'
 import { Card } from '@/components/ui/Card'
-import { Heading, Text } from '@/components/ui/Typography'
+import { Heading } from '@/components/ui/Typography'
 import { IntroText } from '@/components/IntroText'
 import { getBackgroundColor, getCustomClass, getTextAlignment } from '@/lib/blockUtils'
 import { ICON_MAP } from '@/lib/icons'
