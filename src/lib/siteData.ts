@@ -68,6 +68,25 @@ export const getResumeCached = unstable_cache(
   { revalidate: 60, tags: ['resume'] },
 )
 
+export const getBlogPostsCached = unstable_cache(
+  async () => {
+    try {
+      const payload = await getPayload({ config })
+      const res = await payload.find({
+        collection: 'blog-posts',
+        sort: '-publishedDate',
+        limit: 12,
+        depth: 1,
+      })
+      return res.docs || []
+    } catch {
+      return []
+    }
+  },
+  ['blog-posts'],
+  { revalidate: 60, tags: ['blog-posts'] },
+)
+
 export const getProjectsCached = unstable_cache(
   async () => {
     try {

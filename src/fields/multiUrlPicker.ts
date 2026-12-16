@@ -99,6 +99,7 @@ export function multiUrlPicker(
       defaultValue: 'internal',
       options: [
         { label: 'Internal (Page / Media)', value: 'internal' },
+        { label: 'Global / Built-in Page', value: 'global' },
         { label: 'External URL', value: 'external' },
       ],
       admin: {
@@ -111,7 +112,24 @@ export function multiUrlPicker(
       type: 'relationship',
       relationTo: ['pages', 'blog-posts', 'projects', 'media'],
       admin: {
-        condition: (_, siblingData) => siblingData?.linkType !== 'external',
+        condition: (_, siblingData) =>
+          siblingData?.linkType === 'internal' || !siblingData?.linkType,
+      },
+    },
+    {
+      name: 'globalPage',
+      dbName: 'gp',
+      label: 'Global / Built-in Page',
+      type: 'select',
+      options: [
+        { label: 'Home (/)', value: '/' },
+        { label: 'Projects (/projects)', value: '/projects' },
+        { label: 'Blog (/blog)', value: '/blog' },
+        { label: 'Resume (/resume)', value: '/resume' },
+        { label: 'Sitemap (/sitemap)', value: '/sitemap' },
+      ],
+      admin: {
+        condition: (_, siblingData) => siblingData?.linkType === 'global',
       },
     },
     {

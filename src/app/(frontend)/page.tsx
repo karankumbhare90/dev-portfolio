@@ -5,17 +5,42 @@ import {
   getHomePageCached,
   getNavigationCached,
   getProjectsCached,
+  getBlogPostsCached,
   resolvePickerUrl,
   type PickerLinkItem,
 } from '@/lib/siteData'
 
 export default async function HomePage() {
-  const [homePage, settings, navigation, rawProjects] = await Promise.all([
+  const [homePage, settings, navigation, rawProjects, rawBlogPosts] = await Promise.all([
     getHomePageCached(),
     getGlobalSettingsCached(),
     getNavigationCached(),
     getProjectsCached(),
+    getBlogPostsCached(),
   ])
+
+  const blogPosts = rawBlogPosts.map((b) => {
+    const post = b as unknown as Record<string, unknown>
+    const listingImg =
+      post.listingImage && typeof post.listingImage === 'object' && 'url' in post.listingImage
+        ? (post.listingImage as { url?: string; alt?: string })
+        : null
+    const coverImg =
+      post.coverImage && typeof post.coverImage === 'object' && 'url' in post.coverImage
+        ? (post.coverImage as { url?: string; alt?: string })
+        : null
+    const img = listingImg || coverImg
+    return {
+      id: post.id as string | number,
+      title: typeof post.title === 'string' ? post.title : '',
+      slug: typeof post.slug === 'string' ? post.slug : '',
+      excerpt: typeof post.excerpt === 'string' ? post.excerpt : null,
+      publishedDate: typeof post.publishedDate === 'string' ? post.publishedDate : null,
+      readTime: typeof post.readTime === 'string' ? post.readTime : null,
+      coverUrl: img?.url ?? null,
+      coverAlt: img?.alt ?? (typeof post.title === 'string' ? post.title : ''),
+    }
+  })
 
   const projects = rawProjects.map((p) => {
     const cover =
@@ -54,6 +79,7 @@ export default async function HomePage() {
       }}
       socialLinks={socialLinks}
       projects={projects}
+      blogPosts={blogPosts}
     />
   )
 }

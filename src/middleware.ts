@@ -6,6 +6,10 @@ const API_LIMIT = { limit: 60, windowMs: 60_000 }
 const PAGE_LIMIT = { limit: 180, windowMs: 60_000 }
 
 export function middleware(request: NextRequest) {
+  if (process.env.NODE_ENV === 'development') {
+    return NextResponse.next()
+  }
+
   const { pathname } = request.nextUrl
   const ip = getClientIp(request.headers)
   const isApiOrAdmin = pathname.startsWith('/api') || pathname.startsWith('/admin')

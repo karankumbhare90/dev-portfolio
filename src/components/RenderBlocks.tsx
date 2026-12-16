@@ -26,6 +26,7 @@ import {
   type ProjectListingItem,
 } from '@/components/blocks/ProjectListingBlock'
 import { TextBlock } from '@/components/blocks/TextBlock'
+import { BlogListingBlock, type BlogListingItem } from '@/components/blocks/BlogListingBlock'
 
 interface LexicalNode {
   text?: string
@@ -109,11 +110,13 @@ export function RenderBlocks({
   contactInfo,
   socialLinks,
   projects,
+  blogPosts,
 }: {
   blocks?: PageBlock[] | null
   contactInfo?: ContactInfoData | null
   socialLinks?: ContactSocialLink[] | null
   projects?: ProjectListingItem[] | null
+  blogPosts?: BlogListingItem[] | null
 }) {
   if (!blocks || blocks.length === 0) return null
 
@@ -300,6 +303,16 @@ export function RenderBlocks({
             <TextBlock
               key={block.id || index}
               {...(block as unknown as React.ComponentProps<typeof TextBlock>)}
+            />
+          )
+        }
+
+        if (block.blockType === 'blogListing') {
+          return (
+            <BlogListingBlock
+              key={block.id || index}
+              {...(block as unknown as React.ComponentProps<typeof BlogListingBlock>)}
+              posts={blogPosts}
             />
           )
         }
