@@ -116,6 +116,15 @@ export const BlogPosts: CollectionConfig = {
   },
   fields: [
     {
+      name: 'sortOrder',
+      label: 'Sort Order',
+      type: 'number',
+      defaultValue: 0,
+      admin: {
+        position: 'sidebar',
+      },
+    },
+    {
       type: 'tabs',
       tabs: [
         {

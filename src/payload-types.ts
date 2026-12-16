@@ -195,6 +195,7 @@ export interface Media {
  */
 export interface Page {
   id: number;
+  sortOrder?: number | null;
   title: string;
   slug: string;
   parent?: (number | null) | Page;
@@ -1686,6 +1687,7 @@ export interface Page {
  */
 export interface BlogPost {
   id: number;
+  sortOrder?: number | null;
   title: string;
   slug: string;
   category?: (number | BlogCategory)[] | null;
@@ -2995,6 +2997,7 @@ export interface BlogCategory {
  */
 export interface Project {
   id: number;
+  sortOrder?: number | null;
   title: string;
   slug: string;
   parent?: (number | null) | Page;
@@ -4353,6 +4356,7 @@ export interface MediaSelect<T extends boolean = true> {
  * via the `definition` "pages_select".
  */
 export interface PagesSelect<T extends boolean = true> {
+  sortOrder?: T;
   title?: T;
   slug?: T;
   parent?: T;
@@ -4840,6 +4844,7 @@ export interface PagesSelect<T extends boolean = true> {
  * via the `definition` "blog-posts_select".
  */
 export interface BlogPostsSelect<T extends boolean = true> {
+  sortOrder?: T;
   title?: T;
   slug?: T;
   category?: T;
@@ -5286,6 +5291,7 @@ export interface BlogCategoriesSelect<T extends boolean = true> {
  * via the `definition` "projects_select".
  */
 export interface ProjectsSelect<T extends boolean = true> {
+  sortOrder?: T;
   title?: T;
   slug?: T;
   parent?: T;
@@ -7603,6 +7609,7 @@ export interface HomePage {
  */
 export interface BlogLandingPage {
   id: number;
+  slug?: string | null;
   listingImage?: (number | null) | Media;
   listingTitle?: string | null;
   listingSummary?: string | null;
@@ -8873,6 +8880,7 @@ export interface BlogLandingPage {
  */
 export interface ProjectListingPage {
   id: number;
+  slug?: string | null;
   subheading?: string | null;
   heading?: string | null;
   description?: string | null;
@@ -10811,6 +10819,7 @@ export interface HomePageSelect<T extends boolean = true> {
  * via the `definition` "blog-landing-page_select".
  */
 export interface BlogLandingPageSelect<T extends boolean = true> {
+  slug?: T;
   listingImage?: T;
   listingTitle?: T;
   listingSummary?: T;
@@ -11234,6 +11243,7 @@ export interface BlogLandingPageSelect<T extends boolean = true> {
  * via the `definition` "project-listing-page_select".
  */
 export interface ProjectListingPageSelect<T extends boolean = true> {
+  slug?: T;
   subheading?: T;
   heading?: T;
   description?: T;

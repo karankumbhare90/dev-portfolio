@@ -29,6 +29,12 @@ export const BlogLandingPage: GlobalConfig = {
   },
   fields: [
     {
+      name: 'slug',
+      label: 'Slug',
+      type: 'text',
+      defaultValue: '/blog',
+    },
+    {
       type: 'tabs',
       tabs: [
         listingContentTab(),
