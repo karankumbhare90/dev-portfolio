@@ -80,9 +80,23 @@ export async function generateMetadata({ params }: BlogDetailPageProps): Promise
   const post = await getBlogPost(slug)
   if (!post) return { title: 'Post Not Found' }
   const p = post as unknown as Record<string, unknown>
+  const title =
+    (typeof p.metaTitle === 'string' && p.metaTitle.trim()) ||
+    `${typeof p.title === 'string' ? p.title : slug} — Karan Kumbhare`
+  const description =
+    (typeof p.metaDescription === 'string' && p.metaDescription.trim()) ||
+    (typeof p.excerpt === 'string' ? p.excerpt : undefined)
+  const noIndex = Boolean(p.noIndex)
+
   return {
-    title: `${typeof p.title === 'string' ? p.title : slug} — Karan Kumbhare`,
-    description: typeof p.excerpt === 'string' ? p.excerpt : undefined,
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      type: 'article',
+    },
+    ...(noIndex ? { robots: { index: false, follow: false } } : {}),
   }
 }
 
