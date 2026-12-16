@@ -29,6 +29,12 @@ export const ProjectListingPage: GlobalConfig = {
   },
   fields: [
     {
+      name: 'slug',
+      label: 'Slug',
+      type: 'text',
+      defaultValue: '/projects',
+    },
+    {
       type: 'tabs',
       tabs: [
         {

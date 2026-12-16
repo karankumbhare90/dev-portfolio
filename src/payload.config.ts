@@ -29,6 +29,9 @@ export default buildConfig({
     importMap: {
       baseDir: path.resolve(dirname),
     },
+    components: {
+      beforeNavLinks: ['@/components/admin/ContentTreeNav#ContentTreeNav'],
+    },
   },
   collections: [Users, Media, Pages, BlogPosts, BlogCategories, Projects, ProjectCategories],
   globals: [

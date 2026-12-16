@@ -35,6 +35,15 @@ export const Pages: CollectionConfig = {
   },
   fields: [
     {
+      name: 'sortOrder',
+      label: 'Sort Order',
+      type: 'number',
+      defaultValue: 0,
+      admin: {
+        position: 'sidebar',
+      },
+    },
+    {
       name: 'title',
       label: 'Title',
       type: 'text',
