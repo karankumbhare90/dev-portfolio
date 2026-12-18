@@ -7,6 +7,7 @@ import { CheckCircle2, Clock, Code2, Search } from 'lucide-react'
 import { Badge, TechTag } from '@/components/ui/Badge'
 import { Card } from '@/components/ui/Card'
 import { Heading, Text } from '@/components/ui/Typography'
+import { PageScripts } from '@/components/PageScripts'
 import { RenderBlocks, type PageBlock } from '@/components/RenderBlocks'
 import { sanitizeText } from '@/lib/security'
 
@@ -76,6 +77,11 @@ export default async function ProjectsListingRoute({
 
   return (
     <>
+      <PageScripts
+        headerScript={listingPage?.headerScript}
+        afterOpeningBodyScript={listingPage?.afterOpeningBodyScript}
+        beforeClosingBodyScript={listingPage?.beforeClosingBodyScript}
+      />
       <section className="container-app space-y-8">
         <div className='inner-wrap'>
           <header className="space-y-2">
