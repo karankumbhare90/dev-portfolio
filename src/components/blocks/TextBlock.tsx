@@ -48,11 +48,23 @@ export function TextBlock({
             textAlign={textAlign}
           />
           {Boolean(content) && (
-            <div className="rich-text-content mt-6">
+            <div className="rich-text-content content-wrap">
               <RichText
                 data={content as Parameters<typeof RichText>[0]['data']}
                 converters={({ defaultConverters }) => ({
                   ...defaultConverters,
+                  paragraph: (args) => {
+                    const children = args.node?.children
+                    const hasContent =
+                      Array.isArray(children) &&
+                      children.some((child: { type?: string; text?: string }) =>
+                        child.type === 'text' ? Boolean(child.text?.trim()) : child.type !== 'linebreak',
+                      )
+                    if (!hasContent) return null
+                    return typeof defaultConverters.paragraph === 'function'
+                      ? defaultConverters.paragraph(args)
+                      : <p>{args.nodesToJSX({ nodes: children })}</p>
+                  },
                   blocks: {
                     quoteCard: ({
                       node,
@@ -64,7 +76,7 @@ export function TextBlock({
                       const author = node.fields?.author?.trim()
                       if (!quote) return null
                       return (
-                        <div className="my-6 rounded-xl border border-border bg-card p-6 shadow-sm sm:p-8">
+                        <div className="rounded-xl border border-border bg-card p-6 shadow-sm sm:p-8">
                           {label && (
                             <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">
                               {label}
@@ -73,7 +85,7 @@ export function TextBlock({
                           <blockquote className="mt-2 text-base leading-relaxed font-normal text-ink sm:text-lg">
                             {quote}
                           </blockquote>
-                          {author && <p className="mt-3 text-xs text-muted">{author}</p>}
+                          {author && <p className="mt-3 text-xs text-muted mb-0">{author}</p>}
                         </div>
                       )
                     },
