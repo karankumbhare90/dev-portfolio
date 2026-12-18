@@ -102,6 +102,10 @@ export interface PageBlock {
   profiles?: OpenSourceProfileItem[] | null
   items?: FaqItem[] | null
   textAlign?: 'left' | 'center' | 'right' | null
+  backgroundColor?: string | null
+  hideComponent?: boolean | null
+  customClass?: string | null
+  sectionId?: string | null
   limit?: number | null
 }
 
@@ -155,6 +159,11 @@ export function RenderBlocks({
               }
               contentText={extractPlainText(block.content)}
               cards={block.cards}
+              backgroundColor={block.backgroundColor}
+              textAlign={block.textAlign}
+              hideComponent={block.hideComponent}
+              customClass={block.customClass}
+              sectionId={block.sectionId}
             />
           )
         }
