@@ -169,7 +169,7 @@ export function HeroBannerBlock({
   return (
     <section
       id={sectionId?.trim() || undefined}
-      className={`hero-banner ${getBackgroundColor(backgroundColor)} ${getCustomClass(customClass)}`.trim()}
+      className={`hero-banner ${getBackgroundColor(backgroundColor)} ${getTextAlignment(textAlign)} ${getCustomClass(customClass)}`.trim()}
     >
       <div className="inner-wrap">
         <div className="container container-app">
