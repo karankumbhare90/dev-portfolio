@@ -1,5 +1,6 @@
 import React from 'react'
 import { RenderBlocks, type PageBlock } from '@/components/RenderBlocks'
+import { PageScripts } from '@/components/PageScripts'
 import {
   getGlobalSettingsCached,
   getHomePageCached,
@@ -71,17 +72,24 @@ export default async function HomePage() {
     }))
 
   return (
-    <RenderBlocks
-      blocks={blocks}
-      contactInfo={{
-        email: settings?.emailAddress,
-        phone: settings?.mobileNumber || settings?.phoneNumber,
-        location: settings?.shortLocation,
-        mapIframeUrl: settings?.mapIframeUrl,
-      }}
-      socialLinks={socialLinks}
-      projects={projects}
-      blogPosts={blogPosts}
-    />
+    <>
+      <PageScripts
+        headerScript={homePage?.headerScript}
+        afterOpeningBodyScript={homePage?.afterOpeningBodyScript}
+        beforeClosingBodyScript={homePage?.beforeClosingBodyScript}
+      />
+      <RenderBlocks
+        blocks={blocks}
+        contactInfo={{
+          email: settings?.emailAddress,
+          phone: settings?.mobileNumber || settings?.phoneNumber,
+          location: settings?.shortLocation,
+          mapIframeUrl: settings?.mapIframeUrl,
+        }}
+        socialLinks={socialLinks}
+        projects={projects}
+        blogPosts={blogPosts}
+      />
+    </>
   )
 }
