@@ -4,6 +4,10 @@ import { StatsCountersBlock, type StatsCardItem } from '@/components/blocks/Stat
 import { TextWithImageBlock } from '@/components/blocks/TextWithImageBlock'
 import { ServicesGridBlock, type ServiceCardItem } from '@/components/blocks/ServicesGridBlock'
 import {
+  ToolsTechnologyBlock,
+  type ToolsCategoryCardItem,
+} from '@/components/blocks/ToolsTechnologyBlock'
+import {
   TimelineBlock,
   type AchievementItem,
   type TimelineEntry,
@@ -212,6 +216,27 @@ export function RenderBlocks({
                   : extractPlainText(block.description)
               }
               cards={block.cards as ServiceCardItem[] | null}
+              backgroundColor={block.backgroundColor}
+              textAlign={block.textAlign}
+              hideComponent={block.hideComponent}
+              customClass={block.customClass}
+              sectionId={block.sectionId}
+            />
+          )
+        }
+        if (block.blockType === 'toolsTechnology') {
+          return (
+            <ToolsTechnologyBlock
+              key={key}
+              subheading={block.subheading}
+              heading={block.heading}
+              headingSize={block.headingSize}
+              description={
+                typeof block.description === 'string'
+                  ? block.description
+                  : extractPlainText(block.description)
+              }
+              cards={block.cards as unknown as ToolsCategoryCardItem[] | null}
               backgroundColor={block.backgroundColor}
               textAlign={block.textAlign}
               hideComponent={block.hideComponent}

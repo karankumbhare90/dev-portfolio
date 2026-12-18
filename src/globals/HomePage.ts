@@ -9,6 +9,7 @@ import { HeroBanner } from '@/blocks/HeroBanner'
 import { StatsCounters } from '@/blocks/StatsCounters'
 import { TextWithImage } from '@/blocks/TextWithImage'
 import { ServicesGrid } from '@/blocks/ServicesGrid'
+import { ToolsTechnology } from '@/blocks/ToolsTechnology'
 import { Timeline } from '@/blocks/Timeline'
 import { HowItWorks } from '@/blocks/HowItWorks'
 import { OpenSource } from '@/blocks/OpenSource'
@@ -52,7 +53,7 @@ export const HomePage: GlobalConfig = {
               name: 'blocks',
               label: 'Block list',
               type: 'blocks',
-              blocks: [HeroBanner, StatsCounters, TextWithImage, ServicesGrid, Timeline, HowItWorks, OpenSource, FaqAccordion, CtaBanner, ContactUs, ProjectListing, BlogListing, Text],
+              blocks: [HeroBanner, StatsCounters, TextWithImage, ServicesGrid, ToolsTechnology, Timeline, HowItWorks, OpenSource, FaqAccordion, CtaBanner, ContactUs, ProjectListing, BlogListing, Text],
             },
           ],
         },

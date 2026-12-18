@@ -308,6 +308,16 @@ export interface Page {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -376,6 +386,16 @@ export interface Page {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   id?: string | null;
@@ -498,6 +518,16 @@ export interface Page {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -615,6 +645,16 @@ export interface Page {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -694,6 +734,16 @@ export interface Page {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   heading: string;
@@ -737,6 +787,170 @@ export interface Page {
             id?: string | null;
             blockName?: string | null;
             blockType: 'servicesGrid';
+          }
+        | {
+            subheading?: string | null;
+            heading?: string | null;
+            headingSize?: ('h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+            description?: string | null;
+            cards?:
+              | {
+                  icon?:
+                    | (
+                        | 'Github'
+                        | 'Linkedin'
+                        | 'Code2'
+                        | 'Globe'
+                        | 'Mail'
+                        | 'Phone'
+                        | 'MapPin'
+                        | 'ExternalLink'
+                        | 'ArrowRight'
+                        | 'FileText'
+                        | 'Briefcase'
+                        | 'Folder'
+                        | 'Layers'
+                        | 'Terminal'
+                        | 'Cpu'
+                        | 'Zap'
+                        | 'Shield'
+                        | 'Twitter'
+                        | 'Youtube'
+                        | 'Instagram'
+                        | 'Atom'
+                        | 'Triangle'
+                        | 'Wind'
+                        | 'Braces'
+                        | 'FileCode'
+                        | 'Database'
+                        | 'Server'
+                        | 'ShoppingBag'
+                        | 'GitBranch'
+                        | 'Package'
+                        | 'Palette'
+                        | 'Layout'
+                        | 'Cloud'
+                        | 'Wrench'
+                        | 'Sparkles'
+                        | 'Blocks'
+                        | 'Send'
+                        | 'Code'
+                        | 'HardDrive'
+                        | 'Leaf'
+                        | 'Box'
+                        | 'Figma'
+                        | 'Compass'
+                        | 'FlaskConical'
+                        | 'Network'
+                        | 'Settings'
+                        | 'Workflow'
+                        | 'Rocket'
+                        | 'Lock'
+                        | 'Store'
+                        | 'Accessibility'
+                        | 'Award'
+                        | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
+                      )
+                    | null;
+                  heading: string;
+                  tools?:
+                    | {
+                        icon?:
+                          | (
+                              | 'Github'
+                              | 'Linkedin'
+                              | 'Code2'
+                              | 'Globe'
+                              | 'Mail'
+                              | 'Phone'
+                              | 'MapPin'
+                              | 'ExternalLink'
+                              | 'ArrowRight'
+                              | 'FileText'
+                              | 'Briefcase'
+                              | 'Folder'
+                              | 'Layers'
+                              | 'Terminal'
+                              | 'Cpu'
+                              | 'Zap'
+                              | 'Shield'
+                              | 'Twitter'
+                              | 'Youtube'
+                              | 'Instagram'
+                              | 'Atom'
+                              | 'Triangle'
+                              | 'Wind'
+                              | 'Braces'
+                              | 'FileCode'
+                              | 'Database'
+                              | 'Server'
+                              | 'ShoppingBag'
+                              | 'GitBranch'
+                              | 'Package'
+                              | 'Palette'
+                              | 'Layout'
+                              | 'Cloud'
+                              | 'Wrench'
+                              | 'Sparkles'
+                              | 'Blocks'
+                              | 'Send'
+                              | 'Code'
+                              | 'HardDrive'
+                              | 'Leaf'
+                              | 'Box'
+                              | 'Figma'
+                              | 'Compass'
+                              | 'FlaskConical'
+                              | 'Network'
+                              | 'Settings'
+                              | 'Workflow'
+                              | 'Rocket'
+                              | 'Lock'
+                              | 'Store'
+                              | 'Accessibility'
+                              | 'Award'
+                              | 'GraduationCap'
+                              | 'Droplet'
+                              | 'FileJson'
+                              | 'FolderGit2'
+                              | 'LayoutGrid'
+                              | 'PanelTop'
+                              | 'PenTool'
+                              | 'Table'
+                              | 'Tags'
+                              | 'Wand2'
+                              | 'Waypoints'
+                            )
+                          | null;
+                        label: string;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  /**
+                   * e.g. Proficient, Working Knowledge
+                   */
+                  proficiency?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            backgroundColor?: ('cream' | 'white') | null;
+            textAlign?: ('left' | 'center' | 'right') | null;
+            hideComponent?: boolean | null;
+            customClass?: string | null;
+            sectionId?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'toolsTechnology';
           }
         | {
             subheading?: string | null;
@@ -818,6 +1032,16 @@ export interface Page {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   title: string;
@@ -905,6 +1129,16 @@ export interface Page {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -1013,6 +1247,16 @@ export interface Page {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -1100,6 +1344,16 @@ export interface Page {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   title: string;
@@ -1210,6 +1464,16 @@ export interface Page {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -1311,6 +1575,16 @@ export interface Page {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -1427,6 +1701,16 @@ export interface Page {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -1529,6 +1813,16 @@ export interface Page {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -1645,6 +1939,16 @@ export interface Page {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -1825,6 +2129,16 @@ export interface BlogPost {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -1893,6 +2207,16 @@ export interface BlogPost {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   id?: string | null;
@@ -2015,6 +2339,16 @@ export interface BlogPost {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -2132,6 +2466,16 @@ export interface BlogPost {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -2211,6 +2555,16 @@ export interface BlogPost {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   heading: string;
@@ -2254,6 +2608,170 @@ export interface BlogPost {
             id?: string | null;
             blockName?: string | null;
             blockType: 'servicesGrid';
+          }
+        | {
+            subheading?: string | null;
+            heading?: string | null;
+            headingSize?: ('h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+            description?: string | null;
+            cards?:
+              | {
+                  icon?:
+                    | (
+                        | 'Github'
+                        | 'Linkedin'
+                        | 'Code2'
+                        | 'Globe'
+                        | 'Mail'
+                        | 'Phone'
+                        | 'MapPin'
+                        | 'ExternalLink'
+                        | 'ArrowRight'
+                        | 'FileText'
+                        | 'Briefcase'
+                        | 'Folder'
+                        | 'Layers'
+                        | 'Terminal'
+                        | 'Cpu'
+                        | 'Zap'
+                        | 'Shield'
+                        | 'Twitter'
+                        | 'Youtube'
+                        | 'Instagram'
+                        | 'Atom'
+                        | 'Triangle'
+                        | 'Wind'
+                        | 'Braces'
+                        | 'FileCode'
+                        | 'Database'
+                        | 'Server'
+                        | 'ShoppingBag'
+                        | 'GitBranch'
+                        | 'Package'
+                        | 'Palette'
+                        | 'Layout'
+                        | 'Cloud'
+                        | 'Wrench'
+                        | 'Sparkles'
+                        | 'Blocks'
+                        | 'Send'
+                        | 'Code'
+                        | 'HardDrive'
+                        | 'Leaf'
+                        | 'Box'
+                        | 'Figma'
+                        | 'Compass'
+                        | 'FlaskConical'
+                        | 'Network'
+                        | 'Settings'
+                        | 'Workflow'
+                        | 'Rocket'
+                        | 'Lock'
+                        | 'Store'
+                        | 'Accessibility'
+                        | 'Award'
+                        | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
+                      )
+                    | null;
+                  heading: string;
+                  tools?:
+                    | {
+                        icon?:
+                          | (
+                              | 'Github'
+                              | 'Linkedin'
+                              | 'Code2'
+                              | 'Globe'
+                              | 'Mail'
+                              | 'Phone'
+                              | 'MapPin'
+                              | 'ExternalLink'
+                              | 'ArrowRight'
+                              | 'FileText'
+                              | 'Briefcase'
+                              | 'Folder'
+                              | 'Layers'
+                              | 'Terminal'
+                              | 'Cpu'
+                              | 'Zap'
+                              | 'Shield'
+                              | 'Twitter'
+                              | 'Youtube'
+                              | 'Instagram'
+                              | 'Atom'
+                              | 'Triangle'
+                              | 'Wind'
+                              | 'Braces'
+                              | 'FileCode'
+                              | 'Database'
+                              | 'Server'
+                              | 'ShoppingBag'
+                              | 'GitBranch'
+                              | 'Package'
+                              | 'Palette'
+                              | 'Layout'
+                              | 'Cloud'
+                              | 'Wrench'
+                              | 'Sparkles'
+                              | 'Blocks'
+                              | 'Send'
+                              | 'Code'
+                              | 'HardDrive'
+                              | 'Leaf'
+                              | 'Box'
+                              | 'Figma'
+                              | 'Compass'
+                              | 'FlaskConical'
+                              | 'Network'
+                              | 'Settings'
+                              | 'Workflow'
+                              | 'Rocket'
+                              | 'Lock'
+                              | 'Store'
+                              | 'Accessibility'
+                              | 'Award'
+                              | 'GraduationCap'
+                              | 'Droplet'
+                              | 'FileJson'
+                              | 'FolderGit2'
+                              | 'LayoutGrid'
+                              | 'PanelTop'
+                              | 'PenTool'
+                              | 'Table'
+                              | 'Tags'
+                              | 'Wand2'
+                              | 'Waypoints'
+                            )
+                          | null;
+                        label: string;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  /**
+                   * e.g. Proficient, Working Knowledge
+                   */
+                  proficiency?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            backgroundColor?: ('cream' | 'white') | null;
+            textAlign?: ('left' | 'center' | 'right') | null;
+            hideComponent?: boolean | null;
+            customClass?: string | null;
+            sectionId?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'toolsTechnology';
           }
         | {
             subheading?: string | null;
@@ -2335,6 +2853,16 @@ export interface BlogPost {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   title: string;
@@ -2422,6 +2950,16 @@ export interface BlogPost {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -2530,6 +3068,16 @@ export interface BlogPost {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -2617,6 +3165,16 @@ export interface BlogPost {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   title: string;
@@ -2727,6 +3285,16 @@ export interface BlogPost {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -2828,6 +3396,16 @@ export interface BlogPost {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -2944,6 +3522,16 @@ export interface BlogPost {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -3151,6 +3739,16 @@ export interface Project {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -3219,6 +3817,16 @@ export interface Project {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   id?: string | null;
@@ -3341,6 +3949,16 @@ export interface Project {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -3458,6 +4076,16 @@ export interface Project {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -3537,6 +4165,16 @@ export interface Project {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   heading: string;
@@ -3580,6 +4218,170 @@ export interface Project {
             id?: string | null;
             blockName?: string | null;
             blockType: 'servicesGrid';
+          }
+        | {
+            subheading?: string | null;
+            heading?: string | null;
+            headingSize?: ('h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+            description?: string | null;
+            cards?:
+              | {
+                  icon?:
+                    | (
+                        | 'Github'
+                        | 'Linkedin'
+                        | 'Code2'
+                        | 'Globe'
+                        | 'Mail'
+                        | 'Phone'
+                        | 'MapPin'
+                        | 'ExternalLink'
+                        | 'ArrowRight'
+                        | 'FileText'
+                        | 'Briefcase'
+                        | 'Folder'
+                        | 'Layers'
+                        | 'Terminal'
+                        | 'Cpu'
+                        | 'Zap'
+                        | 'Shield'
+                        | 'Twitter'
+                        | 'Youtube'
+                        | 'Instagram'
+                        | 'Atom'
+                        | 'Triangle'
+                        | 'Wind'
+                        | 'Braces'
+                        | 'FileCode'
+                        | 'Database'
+                        | 'Server'
+                        | 'ShoppingBag'
+                        | 'GitBranch'
+                        | 'Package'
+                        | 'Palette'
+                        | 'Layout'
+                        | 'Cloud'
+                        | 'Wrench'
+                        | 'Sparkles'
+                        | 'Blocks'
+                        | 'Send'
+                        | 'Code'
+                        | 'HardDrive'
+                        | 'Leaf'
+                        | 'Box'
+                        | 'Figma'
+                        | 'Compass'
+                        | 'FlaskConical'
+                        | 'Network'
+                        | 'Settings'
+                        | 'Workflow'
+                        | 'Rocket'
+                        | 'Lock'
+                        | 'Store'
+                        | 'Accessibility'
+                        | 'Award'
+                        | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
+                      )
+                    | null;
+                  heading: string;
+                  tools?:
+                    | {
+                        icon?:
+                          | (
+                              | 'Github'
+                              | 'Linkedin'
+                              | 'Code2'
+                              | 'Globe'
+                              | 'Mail'
+                              | 'Phone'
+                              | 'MapPin'
+                              | 'ExternalLink'
+                              | 'ArrowRight'
+                              | 'FileText'
+                              | 'Briefcase'
+                              | 'Folder'
+                              | 'Layers'
+                              | 'Terminal'
+                              | 'Cpu'
+                              | 'Zap'
+                              | 'Shield'
+                              | 'Twitter'
+                              | 'Youtube'
+                              | 'Instagram'
+                              | 'Atom'
+                              | 'Triangle'
+                              | 'Wind'
+                              | 'Braces'
+                              | 'FileCode'
+                              | 'Database'
+                              | 'Server'
+                              | 'ShoppingBag'
+                              | 'GitBranch'
+                              | 'Package'
+                              | 'Palette'
+                              | 'Layout'
+                              | 'Cloud'
+                              | 'Wrench'
+                              | 'Sparkles'
+                              | 'Blocks'
+                              | 'Send'
+                              | 'Code'
+                              | 'HardDrive'
+                              | 'Leaf'
+                              | 'Box'
+                              | 'Figma'
+                              | 'Compass'
+                              | 'FlaskConical'
+                              | 'Network'
+                              | 'Settings'
+                              | 'Workflow'
+                              | 'Rocket'
+                              | 'Lock'
+                              | 'Store'
+                              | 'Accessibility'
+                              | 'Award'
+                              | 'GraduationCap'
+                              | 'Droplet'
+                              | 'FileJson'
+                              | 'FolderGit2'
+                              | 'LayoutGrid'
+                              | 'PanelTop'
+                              | 'PenTool'
+                              | 'Table'
+                              | 'Tags'
+                              | 'Wand2'
+                              | 'Waypoints'
+                            )
+                          | null;
+                        label: string;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  /**
+                   * e.g. Proficient, Working Knowledge
+                   */
+                  proficiency?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            backgroundColor?: ('cream' | 'white') | null;
+            textAlign?: ('left' | 'center' | 'right') | null;
+            hideComponent?: boolean | null;
+            customClass?: string | null;
+            sectionId?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'toolsTechnology';
           }
         | {
             subheading?: string | null;
@@ -3661,6 +4463,16 @@ export interface Project {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   title: string;
@@ -3748,6 +4560,16 @@ export interface Project {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -3856,6 +4678,16 @@ export interface Project {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -3943,6 +4775,16 @@ export interface Project {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   title: string;
@@ -4053,6 +4895,16 @@ export interface Project {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -4154,6 +5006,16 @@ export interface Project {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -4509,6 +5371,36 @@ export interface PagesSelect<T extends boolean = true> {
                           openInNewTab?: T;
                           id?: T;
                         };
+                    id?: T;
+                  };
+              backgroundColor?: T;
+              textAlign?: T;
+              hideComponent?: T;
+              customClass?: T;
+              sectionId?: T;
+              id?: T;
+              blockName?: T;
+            };
+        toolsTechnology?:
+          | T
+          | {
+              subheading?: T;
+              heading?: T;
+              headingSize?: T;
+              description?: T;
+              cards?:
+                | T
+                | {
+                    icon?: T;
+                    heading?: T;
+                    tools?:
+                      | T
+                      | {
+                          icon?: T;
+                          label?: T;
+                          id?: T;
+                        };
+                    proficiency?: T;
                     id?: T;
                   };
               backgroundColor?: T;
@@ -5018,6 +5910,36 @@ export interface BlogPostsSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        toolsTechnology?:
+          | T
+          | {
+              subheading?: T;
+              heading?: T;
+              headingSize?: T;
+              description?: T;
+              cards?:
+                | T
+                | {
+                    icon?: T;
+                    heading?: T;
+                    tools?:
+                      | T
+                      | {
+                          icon?: T;
+                          label?: T;
+                          id?: T;
+                        };
+                    proficiency?: T;
+                    id?: T;
+                  };
+              backgroundColor?: T;
+              textAlign?: T;
+              hideComponent?: T;
+              customClass?: T;
+              sectionId?: T;
+              id?: T;
+              blockName?: T;
+            };
         timeline?:
           | T
           | {
@@ -5473,6 +6395,36 @@ export interface ProjectsSelect<T extends boolean = true> {
                           openInNewTab?: T;
                           id?: T;
                         };
+                    id?: T;
+                  };
+              backgroundColor?: T;
+              textAlign?: T;
+              hideComponent?: T;
+              customClass?: T;
+              sectionId?: T;
+              id?: T;
+              blockName?: T;
+            };
+        toolsTechnology?:
+          | T
+          | {
+              subheading?: T;
+              heading?: T;
+              headingSize?: T;
+              description?: T;
+              cards?:
+                | T
+                | {
+                    icon?: T;
+                    heading?: T;
+                    tools?:
+                      | T
+                      | {
+                          icon?: T;
+                          label?: T;
+                          id?: T;
+                        };
+                    proficiency?: T;
                     id?: T;
                   };
               backgroundColor?: T;
@@ -5948,6 +6900,16 @@ export interface Navigation {
               | 'Accessibility'
               | 'Award'
               | 'GraduationCap'
+              | 'Droplet'
+              | 'FileJson'
+              | 'FolderGit2'
+              | 'LayoutGrid'
+              | 'PanelTop'
+              | 'PenTool'
+              | 'Table'
+              | 'Tags'
+              | 'Wand2'
+              | 'Waypoints'
             )
           | null;
         buttonIconPosition?: ('left' | 'right') | null;
@@ -6013,6 +6975,16 @@ export interface Navigation {
               | 'Accessibility'
               | 'Award'
               | 'GraduationCap'
+              | 'Droplet'
+              | 'FileJson'
+              | 'FolderGit2'
+              | 'LayoutGrid'
+              | 'PanelTop'
+              | 'PenTool'
+              | 'Table'
+              | 'Tags'
+              | 'Wand2'
+              | 'Waypoints'
             )
           | null;
         linkType?: ('internal' | 'global' | 'external') | null;
@@ -6231,6 +7203,16 @@ export interface HomePage {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -6299,6 +7281,16 @@ export interface HomePage {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   id?: string | null;
@@ -6421,6 +7413,16 @@ export interface HomePage {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -6538,6 +7540,16 @@ export interface HomePage {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -6617,6 +7629,16 @@ export interface HomePage {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   heading: string;
@@ -6660,6 +7682,170 @@ export interface HomePage {
             id?: string | null;
             blockName?: string | null;
             blockType: 'servicesGrid';
+          }
+        | {
+            subheading?: string | null;
+            heading?: string | null;
+            headingSize?: ('h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+            description?: string | null;
+            cards?:
+              | {
+                  icon?:
+                    | (
+                        | 'Github'
+                        | 'Linkedin'
+                        | 'Code2'
+                        | 'Globe'
+                        | 'Mail'
+                        | 'Phone'
+                        | 'MapPin'
+                        | 'ExternalLink'
+                        | 'ArrowRight'
+                        | 'FileText'
+                        | 'Briefcase'
+                        | 'Folder'
+                        | 'Layers'
+                        | 'Terminal'
+                        | 'Cpu'
+                        | 'Zap'
+                        | 'Shield'
+                        | 'Twitter'
+                        | 'Youtube'
+                        | 'Instagram'
+                        | 'Atom'
+                        | 'Triangle'
+                        | 'Wind'
+                        | 'Braces'
+                        | 'FileCode'
+                        | 'Database'
+                        | 'Server'
+                        | 'ShoppingBag'
+                        | 'GitBranch'
+                        | 'Package'
+                        | 'Palette'
+                        | 'Layout'
+                        | 'Cloud'
+                        | 'Wrench'
+                        | 'Sparkles'
+                        | 'Blocks'
+                        | 'Send'
+                        | 'Code'
+                        | 'HardDrive'
+                        | 'Leaf'
+                        | 'Box'
+                        | 'Figma'
+                        | 'Compass'
+                        | 'FlaskConical'
+                        | 'Network'
+                        | 'Settings'
+                        | 'Workflow'
+                        | 'Rocket'
+                        | 'Lock'
+                        | 'Store'
+                        | 'Accessibility'
+                        | 'Award'
+                        | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
+                      )
+                    | null;
+                  heading: string;
+                  tools?:
+                    | {
+                        icon?:
+                          | (
+                              | 'Github'
+                              | 'Linkedin'
+                              | 'Code2'
+                              | 'Globe'
+                              | 'Mail'
+                              | 'Phone'
+                              | 'MapPin'
+                              | 'ExternalLink'
+                              | 'ArrowRight'
+                              | 'FileText'
+                              | 'Briefcase'
+                              | 'Folder'
+                              | 'Layers'
+                              | 'Terminal'
+                              | 'Cpu'
+                              | 'Zap'
+                              | 'Shield'
+                              | 'Twitter'
+                              | 'Youtube'
+                              | 'Instagram'
+                              | 'Atom'
+                              | 'Triangle'
+                              | 'Wind'
+                              | 'Braces'
+                              | 'FileCode'
+                              | 'Database'
+                              | 'Server'
+                              | 'ShoppingBag'
+                              | 'GitBranch'
+                              | 'Package'
+                              | 'Palette'
+                              | 'Layout'
+                              | 'Cloud'
+                              | 'Wrench'
+                              | 'Sparkles'
+                              | 'Blocks'
+                              | 'Send'
+                              | 'Code'
+                              | 'HardDrive'
+                              | 'Leaf'
+                              | 'Box'
+                              | 'Figma'
+                              | 'Compass'
+                              | 'FlaskConical'
+                              | 'Network'
+                              | 'Settings'
+                              | 'Workflow'
+                              | 'Rocket'
+                              | 'Lock'
+                              | 'Store'
+                              | 'Accessibility'
+                              | 'Award'
+                              | 'GraduationCap'
+                              | 'Droplet'
+                              | 'FileJson'
+                              | 'FolderGit2'
+                              | 'LayoutGrid'
+                              | 'PanelTop'
+                              | 'PenTool'
+                              | 'Table'
+                              | 'Tags'
+                              | 'Wand2'
+                              | 'Waypoints'
+                            )
+                          | null;
+                        label: string;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  /**
+                   * e.g. Proficient, Working Knowledge
+                   */
+                  proficiency?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            backgroundColor?: ('cream' | 'white') | null;
+            textAlign?: ('left' | 'center' | 'right') | null;
+            hideComponent?: boolean | null;
+            customClass?: string | null;
+            sectionId?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'toolsTechnology';
           }
         | {
             subheading?: string | null;
@@ -6741,6 +7927,16 @@ export interface HomePage {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   title: string;
@@ -6828,6 +8024,16 @@ export interface HomePage {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -6936,6 +8142,16 @@ export interface HomePage {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -7023,6 +8239,16 @@ export interface HomePage {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   title: string;
@@ -7133,6 +8359,16 @@ export interface HomePage {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -7234,6 +8470,16 @@ export interface HomePage {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -7350,6 +8596,16 @@ export interface HomePage {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -7452,6 +8708,16 @@ export interface HomePage {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -7568,6 +8834,16 @@ export interface HomePage {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -7720,6 +8996,16 @@ export interface BlogLandingPage {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -7788,6 +9074,16 @@ export interface BlogLandingPage {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   id?: string | null;
@@ -7910,6 +9206,16 @@ export interface BlogLandingPage {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -8027,6 +9333,16 @@ export interface BlogLandingPage {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -8106,6 +9422,16 @@ export interface BlogLandingPage {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   heading: string;
@@ -8149,6 +9475,170 @@ export interface BlogLandingPage {
             id?: string | null;
             blockName?: string | null;
             blockType: 'servicesGrid';
+          }
+        | {
+            subheading?: string | null;
+            heading?: string | null;
+            headingSize?: ('h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+            description?: string | null;
+            cards?:
+              | {
+                  icon?:
+                    | (
+                        | 'Github'
+                        | 'Linkedin'
+                        | 'Code2'
+                        | 'Globe'
+                        | 'Mail'
+                        | 'Phone'
+                        | 'MapPin'
+                        | 'ExternalLink'
+                        | 'ArrowRight'
+                        | 'FileText'
+                        | 'Briefcase'
+                        | 'Folder'
+                        | 'Layers'
+                        | 'Terminal'
+                        | 'Cpu'
+                        | 'Zap'
+                        | 'Shield'
+                        | 'Twitter'
+                        | 'Youtube'
+                        | 'Instagram'
+                        | 'Atom'
+                        | 'Triangle'
+                        | 'Wind'
+                        | 'Braces'
+                        | 'FileCode'
+                        | 'Database'
+                        | 'Server'
+                        | 'ShoppingBag'
+                        | 'GitBranch'
+                        | 'Package'
+                        | 'Palette'
+                        | 'Layout'
+                        | 'Cloud'
+                        | 'Wrench'
+                        | 'Sparkles'
+                        | 'Blocks'
+                        | 'Send'
+                        | 'Code'
+                        | 'HardDrive'
+                        | 'Leaf'
+                        | 'Box'
+                        | 'Figma'
+                        | 'Compass'
+                        | 'FlaskConical'
+                        | 'Network'
+                        | 'Settings'
+                        | 'Workflow'
+                        | 'Rocket'
+                        | 'Lock'
+                        | 'Store'
+                        | 'Accessibility'
+                        | 'Award'
+                        | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
+                      )
+                    | null;
+                  heading: string;
+                  tools?:
+                    | {
+                        icon?:
+                          | (
+                              | 'Github'
+                              | 'Linkedin'
+                              | 'Code2'
+                              | 'Globe'
+                              | 'Mail'
+                              | 'Phone'
+                              | 'MapPin'
+                              | 'ExternalLink'
+                              | 'ArrowRight'
+                              | 'FileText'
+                              | 'Briefcase'
+                              | 'Folder'
+                              | 'Layers'
+                              | 'Terminal'
+                              | 'Cpu'
+                              | 'Zap'
+                              | 'Shield'
+                              | 'Twitter'
+                              | 'Youtube'
+                              | 'Instagram'
+                              | 'Atom'
+                              | 'Triangle'
+                              | 'Wind'
+                              | 'Braces'
+                              | 'FileCode'
+                              | 'Database'
+                              | 'Server'
+                              | 'ShoppingBag'
+                              | 'GitBranch'
+                              | 'Package'
+                              | 'Palette'
+                              | 'Layout'
+                              | 'Cloud'
+                              | 'Wrench'
+                              | 'Sparkles'
+                              | 'Blocks'
+                              | 'Send'
+                              | 'Code'
+                              | 'HardDrive'
+                              | 'Leaf'
+                              | 'Box'
+                              | 'Figma'
+                              | 'Compass'
+                              | 'FlaskConical'
+                              | 'Network'
+                              | 'Settings'
+                              | 'Workflow'
+                              | 'Rocket'
+                              | 'Lock'
+                              | 'Store'
+                              | 'Accessibility'
+                              | 'Award'
+                              | 'GraduationCap'
+                              | 'Droplet'
+                              | 'FileJson'
+                              | 'FolderGit2'
+                              | 'LayoutGrid'
+                              | 'PanelTop'
+                              | 'PenTool'
+                              | 'Table'
+                              | 'Tags'
+                              | 'Wand2'
+                              | 'Waypoints'
+                            )
+                          | null;
+                        label: string;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  /**
+                   * e.g. Proficient, Working Knowledge
+                   */
+                  proficiency?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            backgroundColor?: ('cream' | 'white') | null;
+            textAlign?: ('left' | 'center' | 'right') | null;
+            hideComponent?: boolean | null;
+            customClass?: string | null;
+            sectionId?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'toolsTechnology';
           }
         | {
             subheading?: string | null;
@@ -8230,6 +9720,16 @@ export interface BlogLandingPage {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   title: string;
@@ -8317,6 +9817,16 @@ export interface BlogLandingPage {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -8425,6 +9935,16 @@ export interface BlogLandingPage {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -8512,6 +10032,16 @@ export interface BlogLandingPage {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   title: string;
@@ -8622,6 +10152,16 @@ export interface BlogLandingPage {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -8723,6 +10263,16 @@ export interface BlogLandingPage {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -8839,6 +10389,16 @@ export interface BlogLandingPage {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -8998,6 +10558,16 @@ export interface ProjectListingPage {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -9066,6 +10636,16 @@ export interface ProjectListingPage {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   id?: string | null;
@@ -9188,6 +10768,16 @@ export interface ProjectListingPage {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -9305,6 +10895,16 @@ export interface ProjectListingPage {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -9384,6 +10984,16 @@ export interface ProjectListingPage {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   heading: string;
@@ -9427,6 +11037,170 @@ export interface ProjectListingPage {
             id?: string | null;
             blockName?: string | null;
             blockType: 'servicesGrid';
+          }
+        | {
+            subheading?: string | null;
+            heading?: string | null;
+            headingSize?: ('h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+            description?: string | null;
+            cards?:
+              | {
+                  icon?:
+                    | (
+                        | 'Github'
+                        | 'Linkedin'
+                        | 'Code2'
+                        | 'Globe'
+                        | 'Mail'
+                        | 'Phone'
+                        | 'MapPin'
+                        | 'ExternalLink'
+                        | 'ArrowRight'
+                        | 'FileText'
+                        | 'Briefcase'
+                        | 'Folder'
+                        | 'Layers'
+                        | 'Terminal'
+                        | 'Cpu'
+                        | 'Zap'
+                        | 'Shield'
+                        | 'Twitter'
+                        | 'Youtube'
+                        | 'Instagram'
+                        | 'Atom'
+                        | 'Triangle'
+                        | 'Wind'
+                        | 'Braces'
+                        | 'FileCode'
+                        | 'Database'
+                        | 'Server'
+                        | 'ShoppingBag'
+                        | 'GitBranch'
+                        | 'Package'
+                        | 'Palette'
+                        | 'Layout'
+                        | 'Cloud'
+                        | 'Wrench'
+                        | 'Sparkles'
+                        | 'Blocks'
+                        | 'Send'
+                        | 'Code'
+                        | 'HardDrive'
+                        | 'Leaf'
+                        | 'Box'
+                        | 'Figma'
+                        | 'Compass'
+                        | 'FlaskConical'
+                        | 'Network'
+                        | 'Settings'
+                        | 'Workflow'
+                        | 'Rocket'
+                        | 'Lock'
+                        | 'Store'
+                        | 'Accessibility'
+                        | 'Award'
+                        | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
+                      )
+                    | null;
+                  heading: string;
+                  tools?:
+                    | {
+                        icon?:
+                          | (
+                              | 'Github'
+                              | 'Linkedin'
+                              | 'Code2'
+                              | 'Globe'
+                              | 'Mail'
+                              | 'Phone'
+                              | 'MapPin'
+                              | 'ExternalLink'
+                              | 'ArrowRight'
+                              | 'FileText'
+                              | 'Briefcase'
+                              | 'Folder'
+                              | 'Layers'
+                              | 'Terminal'
+                              | 'Cpu'
+                              | 'Zap'
+                              | 'Shield'
+                              | 'Twitter'
+                              | 'Youtube'
+                              | 'Instagram'
+                              | 'Atom'
+                              | 'Triangle'
+                              | 'Wind'
+                              | 'Braces'
+                              | 'FileCode'
+                              | 'Database'
+                              | 'Server'
+                              | 'ShoppingBag'
+                              | 'GitBranch'
+                              | 'Package'
+                              | 'Palette'
+                              | 'Layout'
+                              | 'Cloud'
+                              | 'Wrench'
+                              | 'Sparkles'
+                              | 'Blocks'
+                              | 'Send'
+                              | 'Code'
+                              | 'HardDrive'
+                              | 'Leaf'
+                              | 'Box'
+                              | 'Figma'
+                              | 'Compass'
+                              | 'FlaskConical'
+                              | 'Network'
+                              | 'Settings'
+                              | 'Workflow'
+                              | 'Rocket'
+                              | 'Lock'
+                              | 'Store'
+                              | 'Accessibility'
+                              | 'Award'
+                              | 'GraduationCap'
+                              | 'Droplet'
+                              | 'FileJson'
+                              | 'FolderGit2'
+                              | 'LayoutGrid'
+                              | 'PanelTop'
+                              | 'PenTool'
+                              | 'Table'
+                              | 'Tags'
+                              | 'Wand2'
+                              | 'Waypoints'
+                            )
+                          | null;
+                        label: string;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  /**
+                   * e.g. Proficient, Working Knowledge
+                   */
+                  proficiency?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            backgroundColor?: ('cream' | 'white') | null;
+            textAlign?: ('left' | 'center' | 'right') | null;
+            hideComponent?: boolean | null;
+            customClass?: string | null;
+            sectionId?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'toolsTechnology';
           }
         | {
             subheading?: string | null;
@@ -9508,6 +11282,16 @@ export interface ProjectListingPage {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   title: string;
@@ -9595,6 +11379,16 @@ export interface ProjectListingPage {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -9703,6 +11497,16 @@ export interface ProjectListingPage {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -9790,6 +11594,16 @@ export interface ProjectListingPage {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   title: string;
@@ -9900,6 +11714,16 @@ export interface ProjectListingPage {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -10001,6 +11825,16 @@ export interface ProjectListingPage {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -10117,6 +11951,16 @@ export interface ProjectListingPage {
                         | 'Accessibility'
                         | 'Award'
                         | 'GraduationCap'
+                        | 'Droplet'
+                        | 'FileJson'
+                        | 'FolderGit2'
+                        | 'LayoutGrid'
+                        | 'PanelTop'
+                        | 'PenTool'
+                        | 'Table'
+                        | 'Tags'
+                        | 'Wand2'
+                        | 'Waypoints'
                       )
                     | null;
                   buttonIconPosition?: ('left' | 'right') | null;
@@ -10483,6 +12327,36 @@ export interface HomePageSelect<T extends boolean = true> {
                           openInNewTab?: T;
                           id?: T;
                         };
+                    id?: T;
+                  };
+              backgroundColor?: T;
+              textAlign?: T;
+              hideComponent?: T;
+              customClass?: T;
+              sectionId?: T;
+              id?: T;
+              blockName?: T;
+            };
+        toolsTechnology?:
+          | T
+          | {
+              subheading?: T;
+              heading?: T;
+              headingSize?: T;
+              description?: T;
+              cards?:
+                | T
+                | {
+                    icon?: T;
+                    heading?: T;
+                    tools?:
+                      | T
+                      | {
+                          icon?: T;
+                          label?: T;
+                          id?: T;
+                        };
+                    proficiency?: T;
                     id?: T;
                   };
               backgroundColor?: T;
@@ -10979,6 +12853,36 @@ export interface BlogLandingPageSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        toolsTechnology?:
+          | T
+          | {
+              subheading?: T;
+              heading?: T;
+              headingSize?: T;
+              description?: T;
+              cards?:
+                | T
+                | {
+                    icon?: T;
+                    heading?: T;
+                    tools?:
+                      | T
+                      | {
+                          icon?: T;
+                          label?: T;
+                          id?: T;
+                        };
+                    proficiency?: T;
+                    id?: T;
+                  };
+              backgroundColor?: T;
+              textAlign?: T;
+              hideComponent?: T;
+              customClass?: T;
+              sectionId?: T;
+              id?: T;
+              blockName?: T;
+            };
         timeline?:
           | T
           | {
@@ -11400,6 +13304,36 @@ export interface ProjectListingPageSelect<T extends boolean = true> {
                           openInNewTab?: T;
                           id?: T;
                         };
+                    id?: T;
+                  };
+              backgroundColor?: T;
+              textAlign?: T;
+              hideComponent?: T;
+              customClass?: T;
+              sectionId?: T;
+              id?: T;
+              blockName?: T;
+            };
+        toolsTechnology?:
+          | T
+          | {
+              subheading?: T;
+              heading?: T;
+              headingSize?: T;
+              description?: T;
+              cards?:
+                | T
+                | {
+                    icon?: T;
+                    heading?: T;
+                    tools?:
+                      | T
+                      | {
+                          icon?: T;
+                          label?: T;
+                          id?: T;
+                        };
+                    proficiency?: T;
                     id?: T;
                   };
               backgroundColor?: T;
