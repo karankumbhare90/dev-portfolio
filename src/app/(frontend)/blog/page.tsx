@@ -74,9 +74,17 @@ export default async function BlogLandingPage({ searchParams }: BlogLandingPageP
   return (
     <>
       <PageScripts
-        headerScript={landing?.headerScript}
-        afterOpeningBodyScript={landing?.afterOpeningBodyScript}
-        beforeClosingBodyScript={landing?.beforeClosingBodyScript}
+        headerScript={typeof landing?.headerScript === 'string' ? landing.headerScript : null}
+        afterOpeningBodyScript={
+          typeof landing?.afterOpeningBodyScript === 'string'
+            ? landing.afterOpeningBodyScript
+            : null
+        }
+        beforeClosingBodyScript={
+          typeof landing?.beforeClosingBodyScript === 'string'
+            ? landing.beforeClosingBodyScript
+            : null
+        }
       />
       <section className="blog listing">
       <div className="inner-wrap">
