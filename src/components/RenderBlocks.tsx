@@ -142,6 +142,11 @@ export function RenderBlocks({
               fileBadge={block.fileBadge}
               fileCode={block.fileCode}
               technologies={block.technologies}
+              backgroundColor={block.backgroundColor}
+              textAlign={block.textAlign}
+              hideComponent={block.hideComponent}
+              customClass={block.customClass}
+              sectionId={block.sectionId}
             />
           )
         }
@@ -186,6 +191,11 @@ export function RenderBlocks({
               }
               checklistItems={extractListItems(block.content)}
               buttons={block.buttons}
+              backgroundColor={block.backgroundColor}
+              textAlign={block.textAlign}
+              hideComponent={block.hideComponent}
+              customClass={block.customClass}
+              sectionId={block.sectionId}
             />
           )
         }
@@ -202,6 +212,11 @@ export function RenderBlocks({
                   : extractPlainText(block.description)
               }
               cards={block.cards as ServiceCardItem[] | null}
+              backgroundColor={block.backgroundColor}
+              textAlign={block.textAlign}
+              hideComponent={block.hideComponent}
+              customClass={block.customClass}
+              sectionId={block.sectionId}
             />
           )
         }
@@ -222,6 +237,11 @@ export function RenderBlocks({
               educationTitle={block.educationTitle}
               educationItems={block.educationItems}
               achievements={block.achievements}
+              backgroundColor={block.backgroundColor}
+              textAlign={block.textAlign}
+              hideComponent={block.hideComponent}
+              customClass={block.customClass}
+              sectionId={block.sectionId}
             />
           )
         }
@@ -238,6 +258,11 @@ export function RenderBlocks({
                   : extractPlainText(block.description)
               }
               steps={block.steps}
+              backgroundColor={block.backgroundColor}
+              textAlign={block.textAlign}
+              hideComponent={block.hideComponent}
+              customClass={block.customClass}
+              sectionId={block.sectionId}
             />
           )
         }
@@ -255,6 +280,11 @@ export function RenderBlocks({
               }
               highlights={block.highlights}
               profiles={block.profiles}
+              backgroundColor={block.backgroundColor}
+              textAlign={block.textAlign}
+              hideComponent={block.hideComponent}
+              customClass={block.customClass}
+              sectionId={block.sectionId}
             />
           )
         }
@@ -271,6 +301,11 @@ export function RenderBlocks({
                   : extractPlainText(block.description)
               }
               items={block.items}
+              backgroundColor={block.backgroundColor}
+              textAlign={block.textAlign}
+              hideComponent={block.hideComponent}
+              customClass={block.customClass}
+              sectionId={block.sectionId}
             />
           )
         }
@@ -287,6 +322,10 @@ export function RenderBlocks({
               }
               textAlign={block.textAlign}
               buttons={block.buttons}
+              backgroundColor={block.backgroundColor}
+              hideComponent={block.hideComponent}
+              customClass={block.customClass}
+              sectionId={block.sectionId}
             />
           )
         }
@@ -304,6 +343,11 @@ export function RenderBlocks({
               }
               contactInfo={contactInfo}
               socialLinks={socialLinks}
+              backgroundColor={block.backgroundColor}
+              textAlign={block.textAlign}
+              hideComponent={block.hideComponent}
+              customClass={block.customClass}
+              sectionId={block.sectionId}
             />
           )
         }
