@@ -10,6 +10,7 @@ import { Card } from '@/components/ui/Card'
 import { Heading, Text } from '@/components/ui/Typography'
 import { ProjectGallerySlider, type GalleryImageItem } from '@/components/ProjectGallerySlider'
 import { RenderBlocks, type PageBlock } from '@/components/RenderBlocks'
+import { PageScripts } from '@/components/PageScripts'
 import { isSafeUrl } from '@/lib/security'
 
 const getProjectBySlugCached = (slug: string) =>
@@ -77,6 +78,11 @@ export default async function ProjectDetailPage({
 
   return (
     <>
+      <PageScripts
+        headerScript={project.headerScript}
+        afterOpeningBodyScript={project.afterOpeningBodyScript}
+        beforeClosingBodyScript={project.beforeClosingBodyScript}
+      />
       <article className="container-app space-y-8">
         <div className="inner-wrap">
           <div className="flex flex-col items-start justify-start gap-8">

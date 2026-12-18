@@ -6,6 +6,7 @@ import config from '@payload-config'
 import { Calendar, Clock, Search } from 'lucide-react'
 import { Card } from '@/components/ui/Card'
 import { Heading, Text } from '@/components/ui/Typography'
+import { PageScripts } from '@/components/PageScripts'
 
 export const dynamic = 'force-dynamic'
 
@@ -71,7 +72,13 @@ export default async function BlogLandingPage({ searchParams }: BlogLandingPageP
   })
 
   return (
-    <section className="blog listing">
+    <>
+      <PageScripts
+        headerScript={landing?.headerScript}
+        afterOpeningBodyScript={landing?.afterOpeningBodyScript}
+        beforeClosingBodyScript={landing?.beforeClosingBodyScript}
+      />
+      <section className="blog listing">
       <div className="inner-wrap">
         <div className="container-app">
           <div className="mb-8 border-b border-border pb-6">
@@ -231,5 +238,6 @@ export default async function BlogLandingPage({ searchParams }: BlogLandingPageP
         </div>
       </div>
     </section>
+    </>
   )
 }

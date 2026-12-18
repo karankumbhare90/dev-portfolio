@@ -7,6 +7,7 @@ import config from '@payload-config'
 import { ArrowLeft, Calendar, Clock, Layers } from 'lucide-react'
 import { RichText } from '@payloadcms/richtext-lexical/react'
 import { RenderBlocks } from '@/components/RenderBlocks'
+import { PageScripts } from '@/components/PageScripts'
 import { BlogToc, type TocHeading } from '@/components/BlogToc'
 
 interface BlogDetailPageProps {
@@ -142,7 +143,13 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
   const tocHeadings = extractTocHeadings(p.content)
 
   return (
-    <article className="mx-auto container-app px-4 py-10 sm:px-6 lg:px-8">
+    <>
+      <PageScripts
+        headerScript={typeof p.headerScript === 'string' ? p.headerScript : null}
+        afterOpeningBodyScript={typeof p.afterOpeningBodyScript === 'string' ? p.afterOpeningBodyScript : null}
+        beforeClosingBodyScript={typeof p.beforeClosingBodyScript === 'string' ? p.beforeClosingBodyScript : null}
+      />
+      <article className="mx-auto container-app px-4 py-10 sm:px-6 lg:px-8">
       <Link
         href="/blog"
         className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
@@ -383,5 +390,6 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
         </section>
       )}
     </article>
+    </>
   )
 }
