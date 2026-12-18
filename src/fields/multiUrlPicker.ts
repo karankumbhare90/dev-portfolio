@@ -54,6 +54,16 @@ export const LUCIDE_ICON_OPTIONS = [
   { label: 'Accessibility (A11y / UI)', value: 'Accessibility' },
   { label: 'Award (Achievement)', value: 'Award' },
   { label: 'GraduationCap (Education)', value: 'GraduationCap' },
+  { label: 'Droplet (Liquid)', value: 'Droplet' },
+  { label: 'FileJson (JSON Templates)', value: 'FileJson' },
+  { label: 'FolderGit2 (GitHub)', value: 'FolderGit2' },
+  { label: 'LayoutGrid (Grid / Prisma)', value: 'LayoutGrid' },
+  { label: 'PanelTop (Frontend)', value: 'PanelTop' },
+  { label: 'PenTool (Figma / Design)', value: 'PenTool' },
+  { label: 'Table (Prisma / Schema)', value: 'Table' },
+  { label: 'Tags (Metafields)', value: 'Tags' },
+  { label: 'Wand2 (Figma Make / AI)', value: 'Wand2' },
+  { label: 'Waypoints (REST APIs)', value: 'Waypoints' },
 ]
 
 export interface MultiUrlPickerOptions {
