@@ -8,6 +8,7 @@ import { ArrowLeft, Calendar, Clock, Layers } from 'lucide-react'
 import { RichText } from '@payloadcms/richtext-lexical/react'
 import { RenderBlocks } from '@/components/RenderBlocks'
 import { PageScripts } from '@/components/PageScripts'
+import { ScrollReveal } from '@/components/ScrollReveal'
 import { BlogToc, type TocHeading } from '@/components/BlogToc'
 
 interface BlogDetailPageProps {
@@ -149,6 +150,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
         afterOpeningBodyScript={typeof p.afterOpeningBodyScript === 'string' ? p.afterOpeningBodyScript : null}
         beforeClosingBodyScript={typeof p.beforeClosingBodyScript === 'string' ? p.beforeClosingBodyScript : null}
       />
+      <ScrollReveal immediate>
       <article className="mx-auto container-app px-4 py-10 sm:px-6 lg:px-8">
       <Link
         href="/blog"
@@ -390,6 +392,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
         </section>
       )}
     </article>
+      </ScrollReveal>
     </>
   )
 }

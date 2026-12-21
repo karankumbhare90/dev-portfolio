@@ -8,6 +8,7 @@ import { Badge, TechTag } from '@/components/ui/Badge'
 import { Card } from '@/components/ui/Card'
 import { Heading, Text } from '@/components/ui/Typography'
 import { PageScripts } from '@/components/PageScripts'
+import { ScrollReveal } from '@/components/ScrollReveal'
 import { RenderBlocks, type PageBlock } from '@/components/RenderBlocks'
 import { sanitizeText } from '@/lib/security'
 
@@ -82,6 +83,7 @@ export default async function ProjectsListingRoute({
         afterOpeningBodyScript={listingPage?.afterOpeningBodyScript}
         beforeClosingBodyScript={listingPage?.beforeClosingBodyScript}
       />
+      <ScrollReveal immediate>
       <section className="container-app space-y-8">
         <div className='inner-wrap'>
           <header className="space-y-2">
@@ -304,6 +306,7 @@ export default async function ProjectsListingRoute({
           )}
         </div>
       </section>
+      </ScrollReveal>
 
       <RenderBlocks blocks={(listingPage?.blocks ?? []) as PageBlock[]} />
     </>

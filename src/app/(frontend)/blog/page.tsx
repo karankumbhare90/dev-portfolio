@@ -7,6 +7,7 @@ import { Calendar, Clock, Search } from 'lucide-react'
 import { Card } from '@/components/ui/Card'
 import { Heading, Text } from '@/components/ui/Typography'
 import { PageScripts } from '@/components/PageScripts'
+import { ScrollReveal } from '@/components/ScrollReveal'
 
 export const dynamic = 'force-dynamic'
 
@@ -86,6 +87,7 @@ export default async function BlogLandingPage({ searchParams }: BlogLandingPageP
             : null
         }
       />
+      <ScrollReveal immediate>
       <section className="blog listing">
       <div className="inner-wrap">
         <div className="container-app">
@@ -246,6 +248,7 @@ export default async function BlogLandingPage({ searchParams }: BlogLandingPageP
         </div>
       </div>
     </section>
+      </ScrollReveal>
     </>
   )
 }
