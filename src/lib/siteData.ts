@@ -125,6 +125,11 @@ export interface PickerLinkItem {
 export function resolvePickerUrl(item: PickerLinkItem | null | undefined): string {
   if (!item) return '#'
 
+  if (item.linkType === 'global') {
+    const raw = (item as { globalPage?: string | null }).globalPage?.trim() || '/'
+    return isSafeUrl(raw) ? raw : '/'
+  }
+
   if (item.linkType === 'external') {
     const raw = item.link?.trim() || ''
     return isSafeUrl(raw) ? raw : '#'

@@ -9,6 +9,7 @@ import { Badge, TechTag } from '@/components/ui/Badge'
 import { Card } from '@/components/ui/Card'
 import { Heading, Text } from '@/components/ui/Typography'
 import { ProjectGallerySlider, type GalleryImageItem } from '@/components/ProjectGallerySlider'
+import { RichText } from '@payloadcms/richtext-lexical/react'
 import { RenderBlocks, type PageBlock } from '@/components/RenderBlocks'
 import { PageScripts } from '@/components/PageScripts'
 import { ScrollReveal } from '@/components/ScrollReveal'
@@ -147,6 +148,12 @@ export default async function ProjectDetailPage({
             </header>
 
             <ProjectGallerySlider images={images} />
+
+            {Boolean(project.content) && (
+              <div className="rich-text-content content-wrap w-full">
+                <RichText data={project.content as Parameters<typeof RichText>[0]['data']} />
+              </div>
+            )}
 
             {caseStudySections.length > 0 && (
               <div className="grid grid-cols-1 gap-6 md:grid-cols-2">

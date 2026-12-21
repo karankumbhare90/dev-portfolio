@@ -73,6 +73,11 @@ export const Projects: CollectionConfig = {
               type: 'richText',
             },
             {
+              name: 'content',
+              label: 'Content',
+              type: 'richText',
+            },
+            {
               name: 'status',
               label: 'Status',
               type: 'select',
