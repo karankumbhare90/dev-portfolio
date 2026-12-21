@@ -134,7 +134,8 @@ export async function submitContactForm(
           </div>
         `,
       })
-    } catch {
+    } catch (err) {
+      console.error('Contact form SMTP error:', err)
       return {
         status: 'error',
         message: 'Failed to send message. Please try again or email directly.',
