@@ -129,6 +129,9 @@ export default async function FrontendLayout({ children }: { children: React.Rea
   return (
     <html lang="en" className={inter.variable}>
       <body className="flex min-h-screen flex-col bg-background font-sans text-foreground">
+        <noscript>
+          <style>{`.reveal-section { opacity: 1 !important; transform: none !important; transition: none !important; }`}</style>
+        </noscript>
         <Header
           siteName={settings?.siteName}
           logoUrl={headerLogoUrl}

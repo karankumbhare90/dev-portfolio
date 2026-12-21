@@ -31,6 +31,7 @@ import {
 } from '@/components/blocks/ProjectListingBlock'
 import { TextBlock } from '@/components/blocks/TextBlock'
 import { BlogListingBlock, type BlogListingItem } from '@/components/blocks/BlogListingBlock'
+import { ScrollReveal } from '@/components/ScrollReveal'
 
 interface LexicalNode {
   text?: string
@@ -132,6 +133,7 @@ export function RenderBlocks({
     <>
       {blocks.map((block, index) => {
         const key = block.id || `${block.blockType}-${index}`
+        const content = (() => {
         if (block.blockType === 'heroBanner') {
           return (
             <HeroBannerBlock
@@ -414,6 +416,12 @@ export function RenderBlocks({
           )
         }
         return null
+        })()
+        return content ? (
+          <ScrollReveal key={key} immediate={index === 0}>
+            {content}
+          </ScrollReveal>
+        ) : null
       })}
     </>
   )
