@@ -149,9 +149,15 @@ export default async function ProjectDetailPage({
 
             <ProjectGallerySlider images={images} />
 
-            {Boolean(project.content) && (
+            {Boolean((project as unknown as { content?: unknown }).content) && (
               <div className="rich-text-content content-wrap w-full">
-                <RichText data={project.content as Parameters<typeof RichText>[0]['data']} />
+                <RichText
+                  data={
+                    (project as unknown as { content?: unknown }).content as Parameters<
+                      typeof RichText
+                    >[0]['data']
+                  }
+                />
               </div>
             )}
 
