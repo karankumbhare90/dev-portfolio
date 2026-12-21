@@ -109,7 +109,8 @@ export const getProjectsCached = unstable_cache(
 export interface PickerLinkItem {
   label?: string | null
   icon?: string | null
-  linkType?: 'internal' | 'external' | null
+  linkType?: 'internal' | 'global' | 'external' | null
+  globalPage?: string | null
   internalLink?: {
     relationTo?: string
     value?: { slug?: string | null; url?: string | null } | number | string | null
@@ -124,6 +125,11 @@ export interface PickerLinkItem {
  */
 export function resolvePickerUrl(item: PickerLinkItem | null | undefined): string {
   if (!item) return '#'
+
+  if (item.linkType === 'global') {
+    const raw = item.globalPage?.trim() || '/'
+    return isSafeUrl(raw) ? raw : '/'
+  }
 
   if (item.linkType === 'external') {
     const raw = item.link?.trim() || ''
