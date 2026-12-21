@@ -11,6 +11,7 @@ import { Heading, Text } from '@/components/ui/Typography'
 import { ProjectGallerySlider, type GalleryImageItem } from '@/components/ProjectGallerySlider'
 import { RenderBlocks, type PageBlock } from '@/components/RenderBlocks'
 import { PageScripts } from '@/components/PageScripts'
+import { ScrollReveal } from '@/components/ScrollReveal'
 import { isSafeUrl } from '@/lib/security'
 
 const getProjectBySlugCached = (slug: string) =>
@@ -83,6 +84,7 @@ export default async function ProjectDetailPage({
         afterOpeningBodyScript={project.afterOpeningBodyScript}
         beforeClosingBodyScript={project.beforeClosingBodyScript}
       />
+      <ScrollReveal immediate>
       <article className="container-app space-y-8">
         <div className="inner-wrap">
           <div className="flex flex-col items-start justify-start gap-8">
@@ -161,6 +163,7 @@ export default async function ProjectDetailPage({
           </div>
         </div>
       </article>
+      </ScrollReveal>
 
       <RenderBlocks blocks={(project.blocks ?? []) as PageBlock[]} />
     </>
