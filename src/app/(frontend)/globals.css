@@ -91,6 +91,13 @@
     color: var(--color-foreground);
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    scroll-padding-top: 3.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    html {
+      scroll-padding-top: 4rem;
+    }
   }
 
   body {
