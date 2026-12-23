@@ -16,7 +16,7 @@ export function ProjectGallerySlider({ images }: { images: GalleryImageItem[] })
 
   if (images.length === 1) {
     return (
-      <div className="overflow-hidden rounded-xl border border-border bg-card">
+      <div className="w-full overflow-hidden rounded-xl border border-border bg-card">
         <Image
           src={images[0].url}
           alt={images[0].alt}
@@ -34,7 +34,7 @@ export function ProjectGallerySlider({ images }: { images: GalleryImageItem[] })
   const next = () => setIndex((i) => (i === images.length - 1 ? 0 : i + 1))
 
   return (
-    <div className="relative overflow-hidden rounded-xl border border-border bg-card">
+    <div className="relative w-full overflow-hidden rounded-xl border border-border bg-card">
       <Image
         src={current.url}
         alt={current.alt}
